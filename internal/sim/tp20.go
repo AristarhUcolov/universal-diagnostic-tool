@@ -62,8 +62,9 @@ func (a *VAGApp) Handle(req []byte, t Transport, functional bool) [][]byte {
 func (b *CANBus) AttachTP20(module byte, app App) {
 	ep := b.Endpoint("tp20")
 	mux := can.NewMux(ep, nil)
-	sub := mux.Subscribe(func(f *can.Frame) bool { return !f.Ext && (f.ID == 0x200 || f.ID == 0x300) }, 1024)
-	const ecuTx = 0x740
+	// As on a real car: the module answers on 0x300 and listens on 0x740.
+	const ecuTx, ecuRx = 0x300, 0x740
+	sub := mux.Subscribe(func(f *can.Frame) bool { return !f.Ext && (f.ID == 0x200 || f.ID == ecuRx) }, 1024)
 	go func() {
 		ctx := context.Background()
 		var seqOut byte
@@ -76,7 +77,7 @@ func (b *CANBus) AttachTP20(module byte, app App) {
 				if err != nil {
 					return false
 				}
-				if f.ID == 0x300 && f.Len > 0 && f.Data[0]>>4 == 0xB {
+				if f.ID == ecuRx && f.Len > 0 && f.Data[0]>>4 == 0xB {
 					return true
 				}
 			}
@@ -98,7 +99,7 @@ func (b *CANBus) AttachTP20(module byte, app App) {
 			}
 			if f.ID == 0x200 {
 				if len(p) >= 7 && p[0] == module && p[1] == 0xC0 {
-					_ = mux.Send(ctx, can.NewFrame(0x200+uint32(module), false, []byte{0x00, 0xD0, 0x00, 0x03, byte(ecuTx & 0xFF), byte(ecuTx >> 8), 0x01}))
+					_ = mux.Send(ctx, can.NewFrame(0x200+uint32(module), false, []byte{0x00, 0xD0, byte(ecuTx & 0xFF), byte(ecuTx >> 8), byte(ecuRx & 0xFF), byte(ecuRx >> 8), 0x01}))
 					seqOut, partial = 0, nil
 				}
 				continue

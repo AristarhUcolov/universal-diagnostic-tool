@@ -4,6 +4,7 @@ import (
 	"math"
 	"reflect"
 	"testing"
+	"time"
 )
 
 func TestIdentifier(t *testing.T) {
@@ -80,5 +81,37 @@ func TestDMRoundTrip(t *testing.T) {
 	_, got = ParseDM([]byte{0x40, 0xFF, 0x64, 0x00, 0x01, 0x02, 0xFF, 0xFF})
 	if len(got) != 1 || got[0] != (DTC{SPN: 100, FMI: 1, OC: 2}) {
 		t.Errorf("oil pressure frame: %+v", got)
+	}
+}
+
+// TestTwoBitError: a 2-bit state of 10 means "error", not the value 2.
+func TestTwoBitError(t *testing.T) {
+	park := SPNByNumber(70) // parking brake, CCVS byte 1 bits 3-4
+	if v, ok := park.Decode([]byte{0x04, 0, 0, 0, 0, 0, 0, 0}); !ok || v != 1 {
+		t.Fatalf("set: %v %v", v, ok)
+	}
+	if _, ok := park.Decode([]byte{0x08, 0, 0, 0, 0, 0, 0, 0}); ok {
+		t.Fatal("10b is the error indicator")
+	}
+	if _, ok := park.Decode([]byte{0x0C, 0, 0, 0, 0, 0, 0, 0}); ok {
+		t.Fatal("11b is not available")
+	}
+}
+
+// TestBestSource: the same group from several controllers gives the
+// engine's valid value, and a source with "not available" is skipped.
+func TestBestSource(t *testing.T) {
+	speed := SPNByNumber(84) // wheel-based vehicle speed in CCVS (65265)
+	now := time.Now()
+	na := Message{PGN: 65265, Src: 0x17, Time: now, Data: []byte{0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}}
+	eng := Message{PGN: 65265, Src: 0x00, Time: now.Add(-time.Second), Data: []byte{0xFF, 0x00, 0x32, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}}
+	h := &Handler{latest: map[uint32]map[byte]Message{65265: {0x17: na, 0x00: eng}}}
+	v, ok := h.best(speed)
+	if !ok || v != 50 {
+		t.Fatalf("speed %v %v, want 50 from the engine", v, ok)
+	}
+	delete(h.latest[65265], 0x00)
+	if _, ok := h.best(speed); ok {
+		t.Fatal("only a not-available source: no value")
 	}
 }

@@ -53,11 +53,17 @@ func DefaultConfig(tx, rx uint32) Config {
 	return Config{TxID: tx, RxID: rx, Padding: 0x00, ExtAddr: -1, RxExtAddr: -1}
 }
 
+// obdNCr is the wait for the next consecutive frame of an OBD answer:
+// ISO 15765-4 gives control units 150 ms; the rest is room for USB
+// adapters. A lost frame then holds up live data for this long rather
+// than a second.
+const obdNCr = 300 * time.Millisecond
+
 // OBDFunctional returns the ISO 15765-4 configuration for functional
 // OBD-II requests: 7DF to all, answers 7E8-7EF (or the 29-bit
 // equivalents 18DB33F1 / 18DAF1xx).
 func OBDFunctional(ext bool) Config {
-	c := Config{Padding: 0x00, ExtAddr: -1, RxExtAddr: -1, Functional: true, Ext: ext}
+	c := Config{Padding: 0x00, ExtAddr: -1, RxExtAddr: -1, Functional: true, Ext: ext, NCr: obdNCr}
 	if ext {
 		c.TxID = 0x18DB33F1
 		for a := uint32(0); a < 256; a++ {
@@ -77,7 +83,7 @@ func OBDFunctional(ext bool) Config {
 // OBDPhysical returns the configuration for one OBD control unit found
 // at the given response identifier.
 func OBDPhysical(rx uint32, ext bool) Config {
-	c := Config{RxID: rx, Padding: 0x00, ExtAddr: -1, RxExtAddr: -1, Ext: ext}
+	c := Config{RxID: rx, Padding: 0x00, ExtAddr: -1, RxExtAddr: -1, Ext: ext, NCr: obdNCr}
 	if ext {
 		c.TxID = 0x18DA00F1 | (rx&0xFF)<<8
 	} else {
@@ -93,10 +99,14 @@ var (
 )
 
 type assembly struct {
-	total int
-	data  []byte
-	seq   byte
-	last  time.Time
+	total   int
+	data    []byte
+	seq     byte
+	inBlock int // consecutive frames since the last flow control
+	last    time.Time
+	first   time.Time     // when the first frame arrived
+	fcDelay time.Duration // from the first frame to our flow control
+	fcTo    uint32
 }
 
 // Conn is an ISO-TP connection; it implements diag.Channel.
@@ -109,6 +119,7 @@ type Conn struct {
 	pending map[uint32]*assembly
 	rxSet   map[uint32]bool
 	closed  bool
+	sentAt  time.Time // when the last request went out
 }
 
 // New opens an ISO-TP connection on the mux.
@@ -196,8 +207,11 @@ func (c *Conn) Send(ctx context.Context, data []byte) error {
 
 	// Single frame: classic PCI byte for up to 7 bytes, CAN FD escape
 	// (00 + length) for longer single frames.
+	// The classic form only while the frame stays within 8 bytes: a
+	// longer (CAN FD) frame needs the escape form (ISO 15765-2:2016).
+	c.sentAt = time.Now()
 	switch {
-	case len(data) <= room-1 && len(data) <= 7:
+	case len(data) <= room-1 && len(pre)+1+len(data) <= 8:
 		p := append(append([]byte(nil), pre...), byte(len(data)))
 		p = append(p, data...)
 		return c.mux.Send(ctx, c.frame(c.cfg.TxID, p))
@@ -330,12 +344,17 @@ func (c *Conn) process(ctx context.Context, f can.Frame) {
 			total = int(p[2])<<24 | int(p[3])<<16 | int(p[4])<<8 | int(p[5])
 			off = 6
 		}
-		a := &assembly{total: total, seq: 1, last: time.Now()}
+		now := time.Now()
+		a := &assembly{total: total, seq: 1, last: now, first: now, fcTo: c.cfg.FlowTx(f.ID)}
+		if !f.Time.IsZero() && f.Time.Before(now) {
+			a.first = f.Time
+		}
 		a.data = append(a.data, p[off:]...)
 		c.pending[f.ID] = a
 		fc := append([]byte(nil), c.prefix()...)
 		fc = append(fc, 0x30, c.cfg.BlockSize, c.cfg.STmin)
-		_ = c.mux.Send(ctx, c.frame(c.cfg.FlowTx(f.ID), fc))
+		_ = c.mux.Send(ctx, c.frame(a.fcTo, fc))
+		a.fcDelay = time.Since(a.first)
 	case 2: // consecutive frame
 		a := c.pending[f.ID]
 		if a == nil {
@@ -347,6 +366,7 @@ func (c *Conn) process(ctx context.Context, f can.Frame) {
 			return
 		}
 		a.seq++
+		a.inBlock++
 		a.last = time.Now()
 		a.data = append(a.data, p[1:]...)
 		if len(a.data) >= a.total {
@@ -354,7 +374,8 @@ func (c *Conn) process(ctx context.Context, f can.Frame) {
 			c.deliver(f, a.data[:a.total])
 			return
 		}
-		if c.cfg.BlockSize > 0 && (a.seq-1)%c.cfg.BlockSize == 0 {
+		if c.cfg.BlockSize > 0 && a.inBlock >= int(c.cfg.BlockSize) {
+			a.inBlock = 0
 			fc := append([]byte(nil), c.prefix()...)
 			fc = append(fc, 0x30, c.cfg.BlockSize, c.cfg.STmin)
 			_ = c.mux.Send(ctx, c.frame(c.cfg.FlowTx(f.ID), fc))
@@ -379,6 +400,7 @@ func (c *Conn) Recv(ctx context.Context, timeout time.Duration) (diag.Message, e
 	deadline := time.Now().Add(timeout)
 	for {
 		if len(c.ready) > 0 {
+			c.pump(ctx)
 			m := c.ready[0]
 			c.ready = c.ready[1:]
 			return m, nil
@@ -398,7 +420,11 @@ func (c *Conn) Recv(ctx context.Context, timeout time.Duration) (diag.Message, e
 			if errors.Is(err, can.ErrTimeout) {
 				for id, a := range c.pending {
 					if time.Since(a.last) > c.cfg.NCr {
-						journal.Warnf(c.log, "isotp", "message from %X incomplete (%d of %d bytes, timeout N_Cr)", id, len(a.data), a.total)
+						// The timing tells whether our flow control
+						// came too late (units wait 75 ms for it under
+						// ISO 15765-4) or the unit stopped by itself.
+						journal.Warnf(c.log, "isotp", "message from %X incomplete (%d of %d bytes, timeout N_Cr; first frame %d ms after the request, our flow control to %X %d ms after the first frame)",
+							id, len(a.data), a.total, a.first.Sub(c.sentAt).Milliseconds(), a.fcTo, a.fcDelay.Milliseconds())
 						delete(c.pending, id)
 					}
 				}
@@ -408,6 +434,19 @@ func (c *Conn) Recv(ctx context.Context, timeout time.Duration) (diag.Message, e
 				continue
 			}
 			return diag.Message{}, err
+		}
+		c.process(ctx, f)
+	}
+}
+
+// pump handles the frames that have already arrived, so that the first
+// frame of another control unit gets its flow control at once and not
+// only after the caller has dealt with this message.
+func (c *Conn) pump(ctx context.Context) {
+	for {
+		f, ok := c.sub.TryRecv()
+		if !ok {
+			return
 		}
 		c.process(ctx, f)
 	}

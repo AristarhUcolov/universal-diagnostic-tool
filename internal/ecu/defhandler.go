@@ -29,6 +29,8 @@ type DefHandler struct {
 	def    *Definition
 	proto  string // kwp2000, uds
 	name   string
+	role   i18n.Text // what the unit usually is (found by a scan)
+	notes  i18n.Text // notes for a unit without a description
 	mu     sync.Mutex
 	t      diag.Timing
 	params []Param
@@ -38,6 +40,8 @@ type DefHandler struct {
 	// after mu when both are needed.
 	amu  sync.Mutex
 	held map[string]*heldOutput
+
+	didSizes map[uint16]int // data lengths learnt by reading (guarded by mu)
 }
 
 // heldOutput is an output switched on by the tester and the timer that
@@ -71,14 +75,24 @@ func NewDefHandler(ch diag.Channel, def *Definition, proto, name string) *DefHan
 // Definition returns the definition in use (may be nil).
 func (h *DefHandler) Definition() *Definition { return h.def }
 
+// SetRole tells what the unit usually is (ABS, airbag…), as the system
+// scan guesses it from the address.
+func (h *DefHandler) SetRole(role i18n.Text) { h.role = role }
+
+// SetNotes sets the notes shown for a unit that has no description.
+func (h *DefHandler) SetNotes(notes i18n.Text) { h.notes = notes }
+
 func (h *DefHandler) Describe() Description {
 	info := h.ch.Info()
-	d := Description{ID: "ecu", Name: h.name, Protocol: info.Protocol, Address: fmt.Sprintf("0x%02X", info.Target),
+	d := Description{ID: "ecu", Name: h.name, Role: h.role, Notes: h.notes, Protocol: info.Protocol, Address: fmt.Sprintf("0x%02X", info.Target),
 		Status: "generic", Capabilities: []string{CapDTC, CapClear, CapRaw, CapBlocks, CapReset}}
 	if info.CAN {
 		d.Address = fmt.Sprintf("%X", info.Target)
 	}
-	if h.proto == "kwp2000" {
+	// The AvtoVAZ engine code table only fits the engine unit at 0x10;
+	// ABS, airbag or gearbox units get the generic SAE table, so that
+	// their manufacturer codes are not shown with engine meanings.
+	if h.proto == "kwp2000" && !info.CAN && info.Target == 0x10 {
 		d.Family = dtc.FamilyRuKWP
 	}
 	if h.def != nil {
@@ -89,6 +103,9 @@ func (h *DefHandler) Describe() Description {
 		if len(h.def.Actuators) > 0 {
 			d.Capabilities = append(d.Capabilities, CapActuators)
 		}
+	}
+	if h.udsCodes() {
+		d.Capabilities = append(d.Capabilities, CapDTCDetail)
 	}
 	return d
 }
@@ -246,12 +263,35 @@ func ParseDTCAnswer(format string, resp []byte) ([]dtc.DTC, error) {
 			dtc.ApplyKWPStatus(&d, resp[i+2])
 			out = append(out, d)
 		}
+	case "kawasaki":
+		// 53 n [code x]...: Kawasaki KDS. The first byte of each pair is
+		// read as the two-digit service code (BCD) that the dashboard also
+		// shows in self-diagnosis; the second byte is kept in the raw
+		// bytes. Not yet checked on a motorcycle.
+		if len(resp) < 2 || resp[0] != 0x53 {
+			return nil, fmt.Errorf("unexpected DTC answer % X", resp)
+		}
+		n := int(resp[1])
+		for i := 2; i+1 < len(resp) && len(out) < n; i += 2 {
+			c := resp[i]
+			if c == 0 && resp[i+1] == 0 {
+				continue
+			}
+			code := fmt.Sprintf("%02X", c)
+			if c>>4 > 9 || c&0x0F > 9 {
+				code = fmt.Sprintf("0x%02X", c)
+			}
+			out = append(out, dtc.DTC{Code: code, Raw: hexutil.Format(resp[i : i+2]), Protocol: "KWP2000",
+				Active: true, Confirmed: true, Flags: []string{dtc.FlagActive}})
+		}
 	case "uds":
 		if len(resp) < 3 || resp[0] != 0x59 {
 			return nil, fmt.Errorf("unexpected DTC answer % X", resp)
 		}
 		for i := 3; i+3 < len(resp); i += 4 {
-			out = append(out, uds.DecodeDTC(resp[i:i+3], resp[i+3]))
+			if dtc.UDSFault(resp[i+3]) {
+				out = append(out, uds.DecodeDTC(resp[i:i+3], resp[i+3]))
+			}
 		}
 	default:
 		return nil, fmt.Errorf("unknown DTC format %q", format)
@@ -486,6 +526,22 @@ func (h *DefHandler) Reset(ctx context.Context) error {
 		}
 	}
 	return nil
+}
+
+// StartSession sends the request a description needs before anything
+// else, such as the diagnostic session 10 80 of Kawasaki motorcycles.
+func (h *DefHandler) StartSession(ctx context.Context) error {
+	if h.def == nil || h.def.Session == "" {
+		return nil
+	}
+	req, err := hexutil.Parse(h.def.Session)
+	if err != nil {
+		return err
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	_, err = h.request(ctx, req)
+	return err
 }
 
 func sleepCtx(ctx context.Context, d time.Duration) error {

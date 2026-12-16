@@ -71,8 +71,27 @@
 | Ford ELMConfig Adapter, FORScan Adapter | ~ | HS-CAN работает как ELM327; переключение на MS-CAN не поддерживается |
 
 ELM327 говорит только на стандартных протоколах OBD-II и KWP2000. Ранний
-протокол Микас-5.4/7.1 (9600 бод) и VW KW1281 через ELM327 недоступны —
-для них нужен кабель KKL.
+протокол Микас-5.4/7.1 (9600 бод), VW KW1281 и мотоциклы Honda через ELM327
+недоступны — для них нужен кабель KKL.
+
+**ELM327 для грузовиков и монитора CAN** (не проверено на реальной машине).
+Профили «Грузовики - SAE J1939» и «Только монитор шины CAN» работают и через
+ELM327, вставленный в 9-контактный разъём Deutsch через переходник:
+
+- J1939 на 250 кбит/с — встроенный протокол ELM327 (ATSP A); 500 кбит/с —
+  через пользовательскую скорость (ATPB), если адаптер её умеет.
+- Адаптер слушает шину командой AT MA и молчит: не подтверждает кадры и не
+  шлёт кадров ошибки. Запросы (коды DM2, VIN, моточасы) и стирание кодов он
+  отправляет сам, отвечая на них короткими паузами в прослушивании.
+- Дешёвый клон на загруженной шине показывает только часть кадров и пишет
+  BUFFER FULL — программа сразу запускает прослушивание снова. Для
+  постоянной работы с грузовиками лучше CAN-адаптер или RP1210.
+- Если адаптер не умеет протокол A, программа слушает шину по протоколам
+  ISO 15765 с 29-битными идентификаторами, но тогда только слушает.
+- Монитор шины на ELM327 только слушает: отправка кадров недоступна.
+- Многие ELM327 рассчитаны только на 12 В: на машине с бортовой сетью 24 В
+  нужен адаптер, который это выдерживает, или переходник с понижающим
+  преобразователем.
 
 ## J2534 PassThru
 
@@ -187,15 +206,24 @@ J1939 и монитор шины CAN.
 | John Deere Service ADVISOR VCI, EDL | ~ | J1939 — если есть драйвер RP1210 |
 | Kubota Diagmaster, Komatsu, Hitachi Dr. ZX, Yanmar, MTU DiaSys, Deutz SerDia, Parker IQAN | ~ | общие параметры J1939 — через любой RP1210/CAN-адаптер; фирменные функции ✕ |
 
-Через RP1210 программа работает по SAE J1939: параметры, активные и
-сохранённые ошибки, стирание. J1708/J1587 (6-контактный Deutsch) пока не
-поддерживается.
+Через RP1210 программа работает по SAE J1939 (параметры, активные и
+сохранённые ошибки, стирание) и по SAE J1708 / J1587 — шине старых
+грузовиков и автобусов примерно 1990–2007 годов (профиль «Старые грузовики
+и автобусы - SAE J1708 / J1587»). Через J1708 программа слушает, какие блоки
+есть на шине (двигатель, коробка, тормоза, приборы), читает их активные и
+неактивные коды с названиями узлов и неисправностей, параметры, VIN, пробег и
+моточасы и стирает коды. Ещё не проверено на грузовике. Запросы к
+противоугонной системе и иммобилайзеру (PID 221, 222, 224) программа не
+отправляет.
 
 ## Мотоциклы
 
 | Адаптер | Статус | Примечание |
 |---|---|---|
-| Kawasaki KDS, Suzuki SDS, Honda, Yamaha | ~ | многие используют KWP2000 по K-Line: KKL + переходник на разъём мотоцикла + профиль «KWP2000 — свой адрес»; не проверено |
+| Suzuki SDS, Kawasaki KDS | ~ | KKL + переходник на разъём мотоцикла + профиль «Мотоциклы - OBD (Евро-4/5), Suzuki, Kawasaki, Honda»: в программе есть описания блоков Suzuki (адрес 0x12) и Kawasaki (адрес 0x11, сеанс 10 80) — ошибки, стирание, идентификация, параметры; на мотоцикле ещё не проверено |
+| Honda PGM-FI (примерно 2001–2020), вместо Honda HDS | ~ | только KKL + переходник на 4-контактный разъём мотоцикла, тот же профиль: свой протокол Honda с импульсом пробуждения 70 мс — параметры двигателя, текущие и сохранённые ошибки, стирание; ELM327 такой импульс не делает. Протокол описан энтузиастами; на мотоцикле ещё не проверено |
+| Мотоциклы Евро-4/5 (2016 год и новее) | ~ | стандартный OBD через переходник на разъём мотоцикла и любой адаптер OBD-II; тот же профиль |
+| Yamaha | ~ | собственный протокол пока не поддерживается; профиль «KWP2000 по K-Line - свой адрес» — для опытов |
 | BMW Motorrad, Ducati DDS, KTM, Harley-Davidson Digital Technician | ✕ | |
 
 ## Прошивка, ключи, программаторы — вне задач
@@ -293,8 +321,29 @@ program, this one included, can use it.
 | Ford ELMConfig Adapter, FORScan Adapter | ~ | HS-CAN works as an ELM327; switching to MS-CAN is not supported |
 
 An ELM327 speaks only the standard OBD-II and KWP2000 protocols. The early
-Микас-5.4/7.1 protocol (9600 baud) and VW KW1281 are not reachable through
-an ELM327 — they need a KKL cable.
+Микас-5.4/7.1 protocol (9600 baud), VW KW1281 and Honda motorcycles are not
+reachable through an ELM327 — they need a KKL cable.
+
+**An ELM327 for trucks and the CAN monitor** (not yet tried on a real
+vehicle). The "Trucks - SAE J1939" and "CAN bus monitor only" profiles work
+through an ELM327 plugged into the 9-pin Deutsch connector with an adapter
+cable too:
+
+- J1939 at 250 kbit/s is a protocol built into the ELM327 (ATSP A); 500
+  kbit/s goes through a user-defined rate (ATPB) if the adapter has it.
+- The adapter listens with AT MA and stays silent: it neither acknowledges
+  frames nor sends error frames. Requests (DM2 codes, VIN, engine hours) and
+  clearing the codes are sent by the adapter itself in short pauses of the
+  listening.
+- A cheap clone on a busy bus shows only part of the frames and reports
+  BUFFER FULL — the program starts listening again at once. For regular
+  truck work a CAN adapter or RP1210 is better.
+- If the adapter lacks protocol A, the program listens with the ISO 15765
+  protocols with 29-bit identifiers, but then it only listens.
+- The bus monitor on an ELM327 only listens: sending frames is not
+  available.
+- Many ELM327s are made for 12 V only: a vehicle with a 24 V system needs an
+  adapter rated for it, or an adapter cable with a step-down converter.
 
 ## J2534 PassThru
 
@@ -409,14 +458,24 @@ is closed or tied to the maker's server.
 | John Deere Service ADVISOR VCI, EDL | ~ | J1939 if an RP1210 driver exists |
 | Kubota Diagmaster, Komatsu, Hitachi Dr. ZX, Yanmar, MTU DiaSys, Deutz SerDia, Parker IQAN | ~ | generic J1939 values through any RP1210/CAN adapter; brand-specific functions ✕ |
 
-Through RP1210 the program speaks SAE J1939: values, active and stored codes,
-clearing. J1708/J1587 (6-pin Deutsch) is not supported yet.
+Through RP1210 the program speaks SAE J1939 (values, active and stored
+codes, clearing) and SAE J1708 / J1587 — the bus of older trucks and buses
+from about 1990 to 2007 (the "Older trucks and buses - SAE J1708 / J1587"
+profile). On J1708 the program listens for the units on the bus (engine,
+transmission, brakes, instruments), reads their active and inactive codes
+with the names of the parts and failures, live values, VIN, distance and
+engine hours, and clears the codes. Not yet tried on a truck. The program
+never sends requests to the anti-theft system or the immobiliser (PIDs 221,
+222, 224).
 
 ## Motorcycles
 
 | Adapter | Status | Note |
 |---|---|---|
-| Kawasaki KDS, Suzuki SDS, Honda, Yamaha | ~ | many use KWP2000 on K-Line: a KKL, an adapter to the bike's connector and the "KWP2000 — custom address" profile; untested |
+| Suzuki SDS, Kawasaki KDS | ~ | a KKL, an adapter to the bike's connector and the "Motorcycles - OBD (Euro 4/5), Suzuki, Kawasaki, Honda" profile: the program has descriptions of the Suzuki (address 0x12) and Kawasaki (address 0x11, session 10 80) units — codes, clearing, identification, live values; not yet tried on a motorcycle |
+| Honda PGM-FI (about 2001–2020), instead of Honda HDS | ~ | a KKL only, with an adapter to the bike's 4-pin connector, the same profile: Honda's own protocol with a 70 ms wake-up pulse — engine values, present and stored codes, clearing; an ELM327 cannot make that pulse. The protocol was worked out by enthusiasts; not yet tried on a motorcycle |
+| Euro 4/5 motorcycles (2016 and later) | ~ | generic OBD through an adapter to the bike's connector and any OBD-II adapter; the same profile |
+| Yamaha | ~ | its own protocol is not supported yet; the "KWP2000 on K-Line - custom address" profile is for experiments |
 | BMW Motorrad, Ducati DDS, KTM, Harley-Davidson Digital Technician | ✕ | |
 
 ## Flashing, keys, programmers — out of scope

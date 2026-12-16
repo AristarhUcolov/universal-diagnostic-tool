@@ -16,15 +16,28 @@ import (
 // Description families. A family is a set of descriptions that applies
 // to a group of control units; it overrides the generic SAE table.
 const (
-	FamilySAE      = "sae"       // SAE J2012 generic codes
-	FamilyRuKWP    = "ru-kwp"    // VAZ/GAZ/UAZ KWP2000 ECUs: Bosch M1.5.4/M7.9.7, Январь-5/7, Микас-10/11, Итэлма
-	FamilyRuR83    = "ru-r83"    // Bosch M1.5.4 / Январь-5 for Russia-83 norms (no oxygen sensor)
-	FamilyGazMikas = "gaz-mikas" // numeric codes of Микас-5.4/7.x and Автрон (012...253)
-	FamilyVAG      = "vag"       // VAG KW1281 five-digit codes
+	FamilySAE      = "sae"        // SAE J2012 generic codes
+	FamilyRuKWP    = "ru-kwp"     // VAZ/GAZ/UAZ KWP2000 ECUs: Bosch M1.5.4/M7.9.7, Январь-5/7, Микас-10/11, Итэлма
+	FamilyRuR83    = "ru-r83"     // Bosch M1.5.4 / Январь-5 for Russia-83 norms (no oxygen sensor)
+	FamilyGazMikas = "gaz-mikas"  // numeric codes of Микас-5.4/7.x and Автрон (012...253)
+	FamilyVAG      = "vag"        // VAG KW1281 five-digit codes
+	FamilyKawasaki = "kawasaki"   // Kawasaki motorcycle two-digit service codes (KDS)
+	FamilyHonda    = "honda-moto" // Honda motorcycle PGM-FI codes, main-sub (7-1)
 )
 
 //go:embed data/*.dtc
 var dataFS embed.FS
+
+// FamilyOfFile names the family a table file belongs to: the part of the
+// name before the first dot, so that a large family can be split into
+// several files ("sae.dtc", "sae.p2.dtc", "sae.network.dtc").
+func FamilyOfFile(name string) string {
+	name = path.Base(name)
+	if i := strings.IndexByte(name, '.'); i > 0 {
+		return name[:i]
+	}
+	return name
+}
 
 // DB holds fault descriptions grouped by family.
 type DB struct {
@@ -46,8 +59,7 @@ func Default() *DB {
 			if err != nil {
 				continue
 			}
-			family := strings.TrimSuffix(e.Name(), path.Ext(e.Name()))
-			_ = db.Load(f, family)
+			_ = db.Load(f, FamilyOfFile(e.Name()))
 			f.Close()
 		}
 		defaultDB = db

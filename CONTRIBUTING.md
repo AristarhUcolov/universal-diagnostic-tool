@@ -36,6 +36,17 @@ BLE, OBDLink CX), **CAN FD** (PCAN-USB FD, CANable 2.0) на машинах пр
 2020 года, **результаты самопроверок (режим 06)** и **сервисные функции**
 на ВАЗ.
 
+Протоколы, которые описаны только энтузиастами или по стандарту и ещё не
+встречали настоящей машины:
+
+- **мотоциклы Honda с PGM-FI** (кабель KKL): отвечает ли блок, какую таблицу
+  параметров он читает (10 или 11), показывает ли «Открытие дроссельной
+  заслонки» 100 % при полностью открытой ручке газа, стирает ли ошибки `60 03`;
+- **старые грузовики и автобусы с J1708 / J1587** (адаптер RP1210): какие
+  блоки нашлись, читаются ли коды и VIN;
+- **ELM327 на грузовике с J1939**: видит ли адаптер шину, сколько кадров
+  теряет (BUFFER FULL в журнале), проходят ли запросы VIN и кодов DM2.
+
 ## Описания блоков и коды неисправностей
 
 Правила и формат: **[docs/ECU-DEFINITIONS.md](docs/ECU-DEFINITIONS.md)**.
@@ -155,6 +166,18 @@ Most wanted are reports on what has only met the simulator so far:
 BLE, OBDLink CX), **CAN FD** (PCAN-USB FD, CANable 2.0) on cars from about
 2020, **on-board test results (service 06)** and the **service functions** on
 VAZ cars.
+
+Protocols that only enthusiasts or a standard describe and that have not met
+a real vehicle yet:
+
+- **Honda motorcycles with PGM-FI** (KKL cable): does the unit answer, which
+  table of values does it read (10 or 11), does "Throttle opening" show
+  100 % with the throttle fully open, does `60 03` clear the codes;
+- **older trucks and buses with J1708 / J1587** (RP1210 adapter): which units
+  were found, are the codes and the VIN read;
+- **an ELM327 on a J1939 truck**: does the adapter see the bus, how many
+  frames does it lose (BUFFER FULL in the journal), do the VIN and DM2 code
+  requests go through.
 
 ## Control unit descriptions and trouble codes
 

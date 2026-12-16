@@ -26,6 +26,8 @@ var (
 	procWrite    = dll.NewProc("CAN_Write")
 	procWriteFD  = dll.NewProc("CAN_WriteFD")
 	procErrorTxt = dll.NewProc("CAN_GetErrorText")
+	procReset    = dll.NewProc("CAN_Reset")
+	procSetValue = dll.NewProc("CAN_SetValue")
 )
 
 const (
@@ -36,6 +38,20 @@ const (
 	msgBRS       = 0x08
 	msgStatus    = 0x80
 	errQRcvEmpty = 0x00020
+	// Bus states and overruns: CAN_Read reports them, but the channel
+	// keeps working (bus off after a reset).
+	errOverrun    = 0x00002
+	errBusLight   = 0x00004
+	errBusHeavy   = 0x00008
+	errBusOff     = 0x00010
+	errQOverrun   = 0x00040
+	errBusPassive = 0x40000
+	softErrors    = errOverrun | errBusLight | errBusHeavy | errBusOff | errQOverrun | errBusPassive
+	busStates     = errBusLight | errBusHeavy | errBusOff | errBusPassive
+	// PCAN_LISTEN_ONLY: set before CAN_Initialize, the channel starts
+	// as a silent monitor (no frames, no acknowledgements, no error
+	// frames).
+	paramListenOnly = 0x08
 )
 
 type tpcanMsg struct {
@@ -67,6 +83,23 @@ type Bus struct {
 	fd      bool // opened with CAN_InitializeFD: frames go through the FD calls
 	mu      sync.Mutex
 	closed  bool
+	listen  bool      // opened as a silent monitor
+	resetAt time.Time // last CAN_Reset after bus off
+}
+
+// setListenOnly switches the listen-only mode of a channel; it reports
+// whether the driver accepted it.
+func setListenOnly(h uint16, on bool) bool {
+	if procSetValue.Find() != nil {
+		return false
+	}
+	v := uint32(0)
+	if on {
+		v = 1
+	}
+	st, _, _ := procSetValue.Call(uintptr(h), paramListenOnly, uintptr(unsafe.Pointer(&v)), 4)
+	runtime.KeepAlive(&v)
+	return st == 0
 }
 
 func errorText(st uintptr) string {
@@ -94,11 +127,37 @@ func Open(channel string, bitrate int) (can.Bus, error) {
 	if !ok {
 		return nil, fmt.Errorf("pcan: unsupported bit rate %d", bitrate)
 	}
+	setListenOnly(h, false) // a monitor opened before must not leave it silent
 	st, _, _ := procInit.Call(uintptr(h), uintptr(btr), 0, 0, 0)
 	if st != 0 {
 		return nil, fmt.Errorf("pcan: CAN_Initialize: %s", errorText(st))
 	}
 	return &Bus{ch: h, name: channel, bitrate: bitrate}, nil
+}
+
+// OpenListen initialises a channel as a silent monitor, to find the bit
+// rate of a bus without disturbing it.
+func OpenListen(channel string, bitrate int) (can.Bus, error) {
+	if err := dll.Load(); err != nil {
+		return nil, fmt.Errorf("pcan: PCANBasic.dll not found (install the PEAK driver): %w", err)
+	}
+	h, ok := channelHandle(channel)
+	if !ok {
+		return nil, fmt.Errorf("pcan: unknown channel %q", channel)
+	}
+	btr, ok := btr0btr1[bitrate]
+	if !ok {
+		return nil, fmt.Errorf("pcan: unsupported bit rate %d", bitrate)
+	}
+	if !setListenOnly(h, true) {
+		return nil, can.ErrNoListen
+	}
+	st, _, _ := procInit.Call(uintptr(h), uintptr(btr), 0, 0, 0)
+	if st != 0 {
+		setListenOnly(h, false)
+		return nil, fmt.Errorf("pcan: CAN_Initialize: %s", errorText(st))
+	}
+	return &Bus{ch: h, name: channel, bitrate: bitrate, listen: true}, nil
 }
 
 // OpenFD initialises a channel of an FD-capable adapter (PCAN-USB FD,
@@ -130,7 +189,19 @@ func OpenFD(channel string, nominal, data int) (can.Bus, error) {
 	return &Bus{ch: h, name: channel, bitrate: nominal, fd: true}, nil
 }
 
+// writeError explains a failed write; bus states mean that nothing
+// acknowledges the frames.
+func writeError(call string, st uintptr) error {
+	if st&busStates != 0 && st&^softErrors == 0 {
+		return fmt.Errorf("pcan: %s: %s: %w", call, errorText(st), can.ErrBusErrors)
+	}
+	return fmt.Errorf("pcan: %s: %s", call, errorText(st))
+}
+
 func (b *Bus) Send(ctx context.Context, f can.Frame) error {
+	if b.listen {
+		return can.ErrNoListen
+	}
 	if b.fd {
 		return b.sendFD(f)
 	}
@@ -147,7 +218,7 @@ func (b *Bus) Send(ctx context.Context, f can.Frame) error {
 	b.mu.Unlock()
 	runtime.KeepAlive(&m)
 	if st != 0 {
-		return fmt.Errorf("pcan: CAN_Write: %s", errorText(st))
+		return writeError("CAN_Write", st)
 	}
 	return nil
 }
@@ -172,7 +243,7 @@ func (b *Bus) sendFD(f can.Frame) error {
 	b.mu.Unlock()
 	runtime.KeepAlive(&m)
 	if st != 0 {
-		return fmt.Errorf("pcan: CAN_WriteFD: %s", errorText(st))
+		return writeError("CAN_WriteFD", st)
 	}
 	return nil
 }
@@ -180,9 +251,6 @@ func (b *Bus) sendFD(f can.Frame) error {
 func (b *Bus) Recv(ctx context.Context, timeout time.Duration) (can.Frame, error) {
 	deadline := time.Now().Add(timeout)
 	for {
-		if b.closed {
-			return can.Frame{}, can.ErrClosed
-		}
 		var f can.Frame
 		var got bool
 		var st uintptr
@@ -190,6 +258,10 @@ func (b *Bus) Recv(ctx context.Context, timeout time.Duration) (can.Frame, error
 			var m tpcanMsgFD
 			var ts uint64
 			b.mu.Lock()
+			if b.closed {
+				b.mu.Unlock()
+				return can.Frame{}, can.ErrClosed
+			}
 			st, _, _ = procReadFD.Call(uintptr(b.ch), uintptr(unsafe.Pointer(&m)), uintptr(unsafe.Pointer(&ts)))
 			b.mu.Unlock()
 			if st == 0 && m.MsgType&msgStatus == 0 {
@@ -204,6 +276,10 @@ func (b *Bus) Recv(ctx context.Context, timeout time.Duration) (can.Frame, error
 			var m tpcanMsg
 			var ts tpcanTimestamp
 			b.mu.Lock()
+			if b.closed {
+				b.mu.Unlock()
+				return can.Frame{}, can.ErrClosed
+			}
 			st, _, _ = procRead.Call(uintptr(b.ch), uintptr(unsafe.Pointer(&m)), uintptr(unsafe.Pointer(&ts)))
 			b.mu.Unlock()
 			if st == 0 && m.MsgType&msgStatus == 0 {
@@ -217,7 +293,19 @@ func (b *Bus) Recv(ctx context.Context, timeout time.Duration) (can.Frame, error
 			return f, nil
 		}
 		if st != 0 && st&errQRcvEmpty == 0 {
-			return can.Frame{}, fmt.Errorf("pcan: CAN_Read: %s", errorText(st))
+			if st&^softErrors != 0 {
+				return can.Frame{}, fmt.Errorf("pcan: CAN_Read: %s", errorText(st))
+			}
+			// A bus state change: go on reading. After bus off the
+			// controller is restarted (at most once a second).
+			if st&errBusOff != 0 {
+				b.mu.Lock()
+				if !b.closed && time.Since(b.resetAt) > time.Second && procReset.Find() == nil {
+					procReset.Call(uintptr(b.ch))
+					b.resetAt = time.Now()
+				}
+				b.mu.Unlock()
+			}
 		}
 		if time.Now().After(deadline) {
 			return can.Frame{}, can.ErrTimeout
@@ -240,6 +328,9 @@ func (b *Bus) Close() error {
 	if !b.closed {
 		b.closed = true
 		procUninit.Call(uintptr(b.ch))
+		if b.listen {
+			setListenOnly(b.ch, false)
+		}
 	}
 	return nil
 }

@@ -1,0 +1,748 @@
+# Generic SAE J2012 / ISO 15031-6 network (U0, U3), body (B0) and chassis (C0) codes.
+# Format: CODE | English | Russian
+# Wording follows the standard titles, shortened where they are very long;
+# the "(subfault)" mark of the B0/C0 titles is left out.
+# B1/B2, C1/C2 and U1/U2 are manufacturer ranges and are not described here.
+# GM uses C0035, C0040, C0045 and C0050 for its wheel speed sensors (LF, RF, LR, RR);
+# the first three are SAE codes with other meanings, so their lines also give the GM one.
+# U0001, U0073, U0100, U0101, U0121, U0140, U0151, U0155, U0164 and U0401
+# are described in sae.dtc.
+B0001 | Driver frontal stage 1 deployment control | Цепь пиропатрона фронтальной подушки водителя, ступень 1
+B0002 | Driver frontal stage 2 deployment control | Цепь пиропатрона фронтальной подушки водителя, ступень 2
+B0003 | Driver frontal stage 3 deployment control | Цепь пиропатрона фронтальной подушки водителя, ступень 3
+B0004 | Driver knee bolster deployment control | Цепь пиропатрона коленной подушки водителя
+B0005 | Collapsible steering column deployment control | Цепь пиропатрона складывающейся рулевой колонки
+B0010 | Passenger frontal stage 1 deployment control | Цепь пиропатрона фронтальной подушки переднего пассажира, ступень 1
+B0011 | Passenger frontal stage 2 deployment control | Цепь пиропатрона фронтальной подушки переднего пассажира, ступень 2
+B0012 | Passenger frontal stage 3 deployment control | Цепь пиропатрона фронтальной подушки переднего пассажира, ступень 3
+B0013 | Passenger knee bolster deployment control | Цепь пиропатрона коленной подушки переднего пассажира
+B0020 | Left side airbag deployment control | Цепь пиропатрона левой боковой подушки безопасности
+B0021 | Left curtain deployment control 1 | Цепь пиропатрона левой шторки безопасности 1
+B0022 | Left curtain deployment control 2 | Цепь пиропатрона левой шторки безопасности 2
+B0028 | Right side airbag deployment control | Цепь пиропатрона правой боковой подушки безопасности
+B0029 | Right curtain deployment control 1 | Цепь пиропатрона правой шторки безопасности 1
+B002A | Right curtain deployment control 2 | Цепь пиропатрона правой шторки безопасности 2
+B0030 | Second row left side airbag deployment control | Цепь пиропатрона боковой подушки второго ряда слева
+B0031 | Second row left frontal stage 1 deployment control | Цепь пиропатрона фронтальной подушки второго ряда слева, ступень 1
+B0032 | Second row left frontal stage 2 deployment control | Цепь пиропатрона фронтальной подушки второго ряда слева, ступень 2
+B0033 | Second row left frontal stage 3 deployment control | Цепь пиропатрона фронтальной подушки второго ряда слева, ступень 3
+B0038 | Second row right side airbag deployment control | Цепь пиропатрона боковой подушки второго ряда справа
+B0039 | Second row right frontal stage 1 deployment control | Цепь пиропатрона фронтальной подушки второго ряда справа, ступень 1
+B003A | Second row right frontal stage 2 deployment control | Цепь пиропатрона фронтальной подушки второго ряда справа, ступень 2
+B003B | Second row right frontal stage 3 deployment control | Цепь пиропатрона фронтальной подушки второго ряда справа, ступень 3
+B0040 | Third row left side airbag deployment control | Цепь пиропатрона боковой подушки третьего ряда слева
+B0041 | Third row left frontal stage 1 deployment control | Цепь пиропатрона фронтальной подушки третьего ряда слева, ступень 1
+B0042 | Third row left frontal stage 2 deployment control | Цепь пиропатрона фронтальной подушки третьего ряда слева, ступень 2
+B0043 | Third row left frontal stage 3 deployment control | Цепь пиропатрона фронтальной подушки третьего ряда слева, ступень 3
+B0048 | Third row right side airbag deployment control | Цепь пиропатрона боковой подушки третьего ряда справа
+B0049 | Third row right frontal stage 1 deployment control | Цепь пиропатрона фронтальной подушки третьего ряда справа, ступень 1
+B004A | Third row right frontal stage 2 deployment control | Цепь пиропатрона фронтальной подушки третьего ряда справа, ступень 2
+B004B | Third row right frontal stage 3 deployment control | Цепь пиропатрона фронтальной подушки третьего ряда справа, ступень 3
+B0050 | Driver seatbelt sensor | Датчик ремня безопасности водителя
+B0051 | First row center seatbelt sensor | Датчик ремня безопасности центрального места первого ряда
+B0052 | Passenger seatbelt sensor | Датчик ремня безопасности переднего пассажира
+B0053 | Second row left seatbelt sensor | Датчик ремня безопасности второго ряда слева
+B0054 | Second row center seatbelt sensor | Датчик ремня безопасности второго ряда по центру
+B0055 | Second row right seatbelt sensor | Датчик ремня безопасности второго ряда справа
+B0056 | Third row left seatbelt sensor | Датчик ремня безопасности третьего ряда слева
+B0057 | Third row center seatbelt sensor | Датчик ремня безопасности третьего ряда по центру
+B0058 | Third row right seatbelt sensor | Датчик ремня безопасности третьего ряда справа
+B0060 | Driver seatbelt tension sensor | Датчик натяжения ремня безопасности водителя
+B0061 | Passenger seatbelt tension sensor | Датчик натяжения ремня безопасности переднего пассажира
+B0070 | Driver seatbelt pretensioner "A" deployment control | Цепь пиропатрона преднатяжителя ремня водителя "A"
+B0071 | First row center seatbelt pretensioner deployment control | Цепь пиропатрона преднатяжителя ремня центрального места первого ряда
+B0072 | Passenger seatbelt pretensioner "A" deployment control | Цепь пиропатрона преднатяжителя ремня переднего пассажира "A"
+B0073 | Second row left seatbelt pretensioner deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда слева
+B0074 | Second row center seatbelt pretensioner deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда по центру
+B0075 | Second row right seatbelt pretensioner deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда справа
+B0076 | Third row left seatbelt pretensioner deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда слева
+B0077 | Third row center seatbelt pretensioner deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда по центру
+B0078 | Third row right seatbelt pretensioner deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда справа
+B0079 | Driver seatbelt pretensioner "B" deployment control | Цепь пиропатрона преднатяжителя ремня водителя "B"
+B007A | Passenger seatbelt pretensioner "B" deployment control | Цепь пиропатрона преднатяжителя ремня переднего пассажира "B"
+B007B | Second row left seatbelt pretensioner "B" deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда слева "B"
+B007C | Second row right seatbelt pretensioner "B" deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда справа "B"
+B007D | Second row center seatbelt pretensioner "B" deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда по центру "B"
+B007E | Driver seatbelt pretensioner "C" deployment control | Цепь пиропатрона преднатяжителя ремня водителя "C"
+B007F | Passenger seatbelt pretensioner "C" deployment control | Цепь пиропатрона преднатяжителя ремня переднего пассажира "C"
+B0080 | Driver seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня водителя
+B0081 | First row center seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня центрального места первого ряда
+B0082 | Passenger seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня переднего пассажира
+B0083 | Second row left seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня второго ряда слева
+B0084 | Second row center seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня второго ряда по центру
+B0085 | Second row right seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня второго ряда справа
+B0086 | Third row left seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня третьего ряда слева
+B0087 | Third row center seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня третьего ряда по центру
+B0088 | Third row right seatbelt load limiter deployment control | Цепь пиропатрона ограничителя усилия ремня третьего ряда справа
+B0090 | Left frontal restraints sensor | Левый фронтальный датчик удара SRS
+B0091 | Left side restraints sensor 1 | Левый боковой датчик удара SRS 1
+B0092 | Left side restraints sensor 2 | Левый боковой датчик удара SRS 2
+B0093 | Left side restraints sensor 3 | Левый боковой датчик удара SRS 3
+B0094 | Center frontal restraints sensor | Центральный фронтальный датчик удара SRS
+B0095 | Right frontal restraints sensor | Правый фронтальный датчик удара SRS
+B0096 | Right side restraints sensor 1 | Правый боковой датчик удара SRS 1
+B0097 | Right side restraints sensor 2 | Правый боковой датчик удара SRS 2
+B0098 | Right side restraints sensor 3 | Правый боковой датчик удара SRS 3
+B0099 | Roll over sensor | Датчик опрокидывания
+B009A | Left side restraints sensor 4 | Левый боковой датчик удара SRS 4
+B009B | Left side restraints sensor 5 | Левый боковой датчик удара SRS 5
+B009C | Left side restraints sensor 6 | Левый боковой датчик удара SRS 6
+B009D | Right side restraints sensor 4 | Правый боковой датчик удара SRS 4
+B009E | Right side restraints sensor 5 | Правый боковой датчик удара SRS 5
+B009F | Right side restraints sensor 6 | Правый боковой датчик удара SRS 6
+B00A0 | Occupant classification system | Система классификации пассажира (OCS)
+B00A1 | Occupant position system | Система определения положения пассажира
+B00B0 | Driver seat occupant classification sensor "A" | Датчик классификации человека на сиденье водителя "A"
+B00B1 | Driver seat occupant classification sensor "B" | Датчик классификации человека на сиденье водителя "B"
+B00B2 | Driver seat occupant classification sensor "C" | Датчик классификации человека на сиденье водителя "C"
+B00B3 | Driver seat occupant classification sensor "D" | Датчик классификации человека на сиденье водителя "D"
+B00B4 | Driver seat occupant classification sensor "E" | Датчик классификации человека на сиденье водителя "E"
+B00B5 | Driver seat track position restraints sensor | Датчик продольного положения сиденья водителя (SRS)
+B00B6 | Driver seat recline position restraints sensor | Датчик наклона спинки сиденья водителя (SRS)
+B00B7 | Driver seat occupant position sensor "A" | Датчик положения человека на сиденье водителя "A"
+B00B8 | Driver seat occupant position sensor "B" | Датчик положения человека на сиденье водителя "B"
+B00B9 | Driver seat occupant position sensor "C" | Датчик положения человека на сиденье водителя "C"
+B00BA | Driver seat occupant position sensor "D" | Датчик положения человека на сиденье водителя "D"
+B00BB | Driver seat occupant position sensor "E" | Датчик положения человека на сиденье водителя "E"
+B00C0 | Passenger seat occupant classification sensor "A" | Датчик классификации человека на сиденье переднего пассажира "A"
+B00C1 | Passenger seat occupant classification sensor "B" | Датчик классификации человека на сиденье переднего пассажира "B"
+B00C2 | Passenger seat occupant classification sensor "C" | Датчик классификации человека на сиденье переднего пассажира "C"
+B00C3 | Passenger seat occupant classification sensor "D" | Датчик классификации человека на сиденье переднего пассажира "D"
+B00C4 | Passenger seat occupant classification sensor "E" | Датчик классификации человека на сиденье переднего пассажира "E"
+B00C5 | Passenger seat track position restraints sensor | Датчик продольного положения сиденья переднего пассажира (SRS)
+B00C6 | Passenger seat recline position restraints sensor | Датчик наклона спинки сиденья переднего пассажира (SRS)
+B00C7 | Passenger seat occupant position sensor "A" | Датчик положения человека на сиденье переднего пассажира "A"
+B00C8 | Passenger seat occupant position sensor "B" | Датчик положения человека на сиденье переднего пассажира "B"
+B00C9 | Passenger seat occupant position sensor "C" | Датчик положения человека на сиденье переднего пассажира "C"
+B00CA | Passenger seat occupant position sensor "D" | Датчик положения человека на сиденье переднего пассажира "D"
+B00CB | Passenger seat occupant position sensor "E" | Датчик положения человека на сиденье переднего пассажира "E"
+B00D0 | Driver seatbelt indicator | Индикатор ремня безопасности водителя
+B00D1 | Passenger seatbelt indicator | Индикатор ремня безопасности переднего пассажира
+B00D2 | Restraint system malfunction indicator 1 | Лампа неисправности SRS 1
+B00D3 | Restraint system malfunction indicator 2 | Лампа неисправности SRS 2
+B00D4 | Restraint system malfunction audible indicator | Звуковой сигнал неисправности SRS
+B00D5 | Restraint system passenger disable indicator | Индикатор отключения подушки безопасности пассажира
+B00DF | Passenger restraints disable switch | Выключатель подушки безопасности переднего пассажира
+B00E0 | Third row left seatbelt pretensioner "B" deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда слева "B"
+B00E1 | Third row right seatbelt pretensioner "B" deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда справа "B"
+B00E2 | Third row center seatbelt pretensioner "B" deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда по центру "B"
+B00E3 | Second row left seatbelt pretensioner "C" deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда слева "C"
+B00E4 | Second row right seatbelt pretensioner "C" deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда справа "C"
+B00E5 | Second row center seatbelt pretensioner "C" deployment control | Цепь пиропатрона преднатяжителя ремня второго ряда по центру "C"
+B00E6 | Third row right seatbelt pretensioner "C" deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда справа "C"
+B00E7 | Third row left seatbelt pretensioner "C" deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда слева "C"
+B00E8 | Third row center seatbelt pretensioner "C" deployment control | Цепь пиропатрона преднатяжителя ремня третьего ряда по центру "C"
+C0001 | TCS control channel "A" valve 1 | Противобуксовочная система (TCS): канал "A", клапан 1
+C0002 | TCS control channel "A" valve 2 | Противобуксовочная система (TCS): канал "A", клапан 2
+C0003 | TCS control channel "B" valve 1 | Противобуксовочная система (TCS): канал "B", клапан 1
+C0004 | TCS control channel "B" valve 2 | Противобуксовочная система (TCS): канал "B", клапан 2
+C0010 | Left front inlet control | Впускной клапан модулятора АБС (переднее левое колесо)
+C0011 | Left front outlet control | Выпускной клапан модулятора АБС (переднее левое колесо)
+C0012 | Left front hydraulic release too long | Слишком долгий сброс давления в тормозе (переднее левое колесо)
+C0014 | Right front inlet control | Впускной клапан модулятора АБС (переднее правое колесо)
+C0015 | Right front outlet control | Выпускной клапан модулятора АБС (переднее правое колесо)
+C0016 | Right front hydraulic release too long | Слишком долгий сброс давления в тормозе (переднее правое колесо)
+C0018 | Left rear inlet control | Впускной клапан модулятора АБС (заднее левое колесо)
+C0019 | Left rear outlet control | Выпускной клапан модулятора АБС (заднее левое колесо)
+C001A | Left rear hydraulic release too long | Слишком долгий сброс давления в тормозе (заднее левое колесо)
+C001C | Right rear inlet control | Впускной клапан модулятора АБС (заднее правое колесо)
+C001D | Right rear outlet control | Выпускной клапан модулятора АБС (заднее правое колесо)
+C001E | Right rear hydraulic release too long | Слишком долгий сброс давления в тормозе (заднее правое колесо)
+C0020 | ABS pump motor control | Управление электродвигателем насоса АБС
+C0021 | Brake booster performance | Усилитель тормозов: нарушение работы
+C0022 | Brake booster solenoid | Электромагнитный клапан усилителя тормозов
+C0023 | Stop lamp control | Управление стоп-сигналами
+C0030 | Left front tone wheel | Импульсное кольцо (ротор) датчика скорости колеса (переднего левого)
+C0031 | Left front wheel speed sensor | Датчик скорости колеса (переднего левого)
+C0032 | Left front wheel speed sensor supply | Питание датчика скорости колеса (переднего левого)
+C0033 | Right front tone wheel | Импульсное кольцо (ротор) датчика скорости колеса (переднего правого)
+C0034 | Right front wheel speed sensor | Датчик скорости колеса (переднего правого)
+C0035 | Right front wheel speed sensor supply; GM: left front wheel speed sensor circuit | Питание датчика скорости колеса (переднего правого); у GM: цепь датчика скорости переднего левого колеса
+C0036 | Left rear tone wheel | Импульсное кольцо (ротор) датчика скорости колеса (заднего левого)
+C0037 | Left rear wheel speed sensor | Датчик скорости колеса (заднего левого)
+C0038 | Left rear wheel speed sensor supply | Питание датчика скорости колеса (заднего левого)
+C0039 | Right rear tone wheel | Импульсное кольцо (ротор) датчика скорости колеса (заднего правого)
+C003A | Right rear wheel speed sensor | Датчик скорости колеса (заднего правого)
+C003B | Right rear wheel speed sensor supply | Питание датчика скорости колеса (заднего правого)
+C003C | Rear tone wheel | Импульсное кольцо (ротор) общего датчика скорости задних колёс
+C003D | Rear wheel speed sensor | Общий датчик скорости задних колёс
+C003E | Rear wheel speed sensor supply | Питание общего датчика скорости задних колёс
+C0040 | Brake pedal switch "A"; GM: right front wheel speed sensor circuit | Выключатель педали тормоза "A"; у GM: цепь датчика скорости переднего правого колеса
+C0041 | Brake pedal switch "B" | Выключатель педали тормоза "B"
+C0042 | Brake pedal position sensor circuit "A" | Датчик положения педали тормоза, цепь "A"
+C0043 | Brake pedal position sensor circuit "B" | Датчик положения педали тормоза, цепь "B"
+C0044 | Brake pressure sensor "A" | Датчик давления в тормозной системе "A"
+C0045 | Brake pressure sensor "B"; GM: left rear wheel speed sensor circuit | Датчик давления в тормозной системе "B"; у GM: цепь датчика скорости заднего левого колеса
+C0046 | Brake pressure sensor "A"/"B" | Датчики давления в тормозной системе "A"/"B"
+C0047 | Brake booster pressure sensor | Датчик давления (разрежения) в усилителе тормозов
+C0048 | Brake booster travel sensor | Датчик хода усилителя тормозов
+C0049 | Brake fluid | Тормозная жидкость
+C004A | Brake lining wear sensor | Датчик износа тормозных колодок
+C0051 | Steering wheel position sensor | Датчик угла поворота руля
+C0052 | Steering wheel position sensor signal "A" | Датчик угла поворота руля, сигнал "A"
+C0053 | Steering wheel position sensor signal "B" | Датчик угла поворота руля, сигнал "B"
+C0054 | Steering wheel position sensor signal "C" | Датчик угла поворота руля, сигнал "C"
+C0055 | Steering wheel position sensor signal "D" | Датчик угла поворота руля, сигнал "D"
+C0061 | Lateral acceleration sensor | Датчик поперечного ускорения
+C0062 | Longitudinal acceleration sensor | Датчик продольного ускорения
+C0063 | Yaw rate sensor | Датчик рыскания
+C0064 | Roll rate sensor | Датчик скорости крена
+C0069 | Yaw rate/longitudinal acceleration sensors | Датчики рыскания и продольного ускорения
+C006A | Multi-axis acceleration sensor | Многоосевой датчик ускорения
+C006B | Stability system active too long | Система курсовой устойчивости (ESP/ESC) активна слишком долго
+C006C | Stability system | Система курсовой устойчивости (ESP/ESC)
+C0071 | 2/4 wheel drive status input | Входной сигнал режима привода 2WD/4WD
+C0072 | Brake temperature too high | Слишком высокая температура тормозов
+C0073 | Delivered driving torque | Сигнал фактического крутящего момента
+C0074 | Requested driving torque | Сигнал запрошенного крутящего момента
+C0075 | Extended brake pedal travel, output to PCM | Сигнал увеличенного хода педали тормоза для блока управления двигателем
+C0076 | PWM for traction control | ШИМ-сигнал противобуксовочной системы
+C0077 | Low tire pressure | Низкое давление в шинах
+C0078 | Tire diameter | Диаметр шин
+C0079 | Variable effort steering | Рулевое управление с переменным усилием
+C0081 | ABS malfunction indicator | Лампа неисправности АБС
+C0082 | Brake system malfunction indicator | Лампа неисправности тормозной системы
+C0083 | Tire pressure monitor malfunction indicator | Лампа неисправности системы контроля давления в шинах
+C0084 | Traction active indicator | Индикатор работы противобуксовочной системы
+C0085 | Traction disable indicator | Индикатор отключения противобуксовочной системы
+C0086 | Vehicle dynamics indicator | Индикатор системы курсовой устойчивости
+C0089 | TCS disable switch | Выключатель противобуксовочной системы (TCS)
+C008A | TCS mode control | Переключатель режима противобуксовочной системы (TCS)
+U0002 | High speed CAN communication bus performance | Высокоскоростная шина CAN: нарушение работы
+U0003 | High speed CAN communication bus (+) open | Высокоскоростная шина CAN: обрыв линии (+) (CAN-H)
+U0004 | High speed CAN communication bus (+) low | Высокоскоростная шина CAN: низкий уровень на линии (+) (CAN-H)
+U0005 | High speed CAN communication bus (+) high | Высокоскоростная шина CAN: высокий уровень на линии (+) (CAN-H)
+U0006 | High speed CAN communication bus (-) open | Высокоскоростная шина CAN: обрыв линии (-) (CAN-L)
+U0007 | High speed CAN communication bus (-) low | Высокоскоростная шина CAN: низкий уровень на линии (-) (CAN-L)
+U0008 | High speed CAN communication bus (-) high | Высокоскоростная шина CAN: высокий уровень на линии (-) (CAN-L)
+U0009 | High speed CAN communication bus (-) shorted to bus (+) | Высокоскоростная шина CAN: замыкание линии (-) на линию (+) (CAN-L на CAN-H)
+U0010 | Medium speed CAN communication bus | Среднескоростная шина CAN
+U0011 | Medium speed CAN communication bus performance | Среднескоростная шина CAN: нарушение работы
+U0012 | Medium speed CAN communication bus (+) open | Среднескоростная шина CAN: обрыв линии (+) (CAN-H)
+U0013 | Medium speed CAN communication bus (+) low | Среднескоростная шина CAN: низкий уровень на линии (+) (CAN-H)
+U0014 | Medium speed CAN communication bus (+) high | Среднескоростная шина CAN: высокий уровень на линии (+) (CAN-H)
+U0015 | Medium speed CAN communication bus (-) open | Среднескоростная шина CAN: обрыв линии (-) (CAN-L)
+U0016 | Medium speed CAN communication bus (-) low | Среднескоростная шина CAN: низкий уровень на линии (-) (CAN-L)
+U0017 | Medium speed CAN communication bus (-) high | Среднескоростная шина CAN: высокий уровень на линии (-) (CAN-L)
+U0018 | Medium speed CAN communication bus (-) shorted to bus (+) | Среднескоростная шина CAN: замыкание линии (-) на линию (+) (CAN-L на CAN-H)
+U0019 | Low speed CAN communication bus | Низкоскоростная шина CAN
+U0020 | Low speed CAN communication bus performance | Низкоскоростная шина CAN: нарушение работы
+U0021 | Low speed CAN communication bus (+) open | Низкоскоростная шина CAN: обрыв линии (+) (CAN-H)
+U0022 | Low speed CAN communication bus (+) low | Низкоскоростная шина CAN: низкий уровень на линии (+) (CAN-H)
+U0023 | Low speed CAN communication bus (+) high | Низкоскоростная шина CAN: высокий уровень на линии (+) (CAN-H)
+U0024 | Low speed CAN communication bus (-) open | Низкоскоростная шина CAN: обрыв линии (-) (CAN-L)
+U0025 | Low speed CAN communication bus (-) low | Низкоскоростная шина CAN: низкий уровень на линии (-) (CAN-L)
+U0026 | Low speed CAN communication bus (-) high | Низкоскоростная шина CAN: высокий уровень на линии (-) (CAN-L)
+U0027 | Low speed CAN communication bus (-) shorted to bus (+) | Низкоскоростная шина CAN: замыкание линии (-) на линию (+) (CAN-L на CAN-H)
+U0028 | Vehicle communication bus A | Шина связи автомобиля A
+U0029 | Vehicle communication bus A performance | Шина связи автомобиля A: нарушение работы
+U0030 | Vehicle communication bus A (+) open | Шина связи автомобиля A: обрыв линии (+)
+U0031 | Vehicle communication bus A (+) low | Шина связи автомобиля A: низкий уровень на линии (+)
+U0032 | Vehicle communication bus A (+) high | Шина связи автомобиля A: высокий уровень на линии (+)
+U0033 | Vehicle communication bus A (-) open | Шина связи автомобиля A: обрыв линии (-)
+U0034 | Vehicle communication bus A (-) low | Шина связи автомобиля A: низкий уровень на линии (-)
+U0035 | Vehicle communication bus A (-) high | Шина связи автомобиля A: высокий уровень на линии (-)
+U0036 | Vehicle communication bus A (-) shorted to bus A (+) | Шина связи автомобиля A: замыкание линии (-) на линию (+)
+U0037 | Vehicle communication bus B | Шина связи автомобиля B
+U0038 | Vehicle communication bus B performance | Шина связи автомобиля B: нарушение работы
+U0039 | Vehicle communication bus B (+) open | Шина связи автомобиля B: обрыв линии (+)
+U0040 | Vehicle communication bus B (+) low | Шина связи автомобиля B: низкий уровень на линии (+)
+U0041 | Vehicle communication bus B (+) high | Шина связи автомобиля B: высокий уровень на линии (+)
+U0042 | Vehicle communication bus B (-) open | Шина связи автомобиля B: обрыв линии (-)
+U0043 | Vehicle communication bus B (-) low | Шина связи автомобиля B: низкий уровень на линии (-)
+U0044 | Vehicle communication bus B (-) high | Шина связи автомобиля B: высокий уровень на линии (-)
+U0045 | Vehicle communication bus B (-) shorted to bus B (+) | Шина связи автомобиля B: замыкание линии (-) на линию (+)
+U0046 | Vehicle communication bus C | Шина связи автомобиля C
+U0047 | Vehicle communication bus C performance | Шина связи автомобиля C: нарушение работы
+U0048 | Vehicle communication bus C (+) open | Шина связи автомобиля C: обрыв линии (+)
+U0049 | Vehicle communication bus C (+) low | Шина связи автомобиля C: низкий уровень на линии (+)
+U0050 | Vehicle communication bus C (+) high | Шина связи автомобиля C: высокий уровень на линии (+)
+U0051 | Vehicle communication bus C (-) open | Шина связи автомобиля C: обрыв линии (-)
+U0052 | Vehicle communication bus C (-) low | Шина связи автомобиля C: низкий уровень на линии (-)
+U0053 | Vehicle communication bus C (-) high | Шина связи автомобиля C: высокий уровень на линии (-)
+U0054 | Vehicle communication bus C (-) shorted to bus C (+) | Шина связи автомобиля C: замыкание линии (-) на линию (+)
+U0055 | Vehicle communication bus D | Шина связи автомобиля D
+U0056 | Vehicle communication bus D performance | Шина связи автомобиля D: нарушение работы
+U0057 | Vehicle communication bus D (+) open | Шина связи автомобиля D: обрыв линии (+)
+U0058 | Vehicle communication bus D (+) low | Шина связи автомобиля D: низкий уровень на линии (+)
+U0059 | Vehicle communication bus D (+) high | Шина связи автомобиля D: высокий уровень на линии (+)
+U0060 | Vehicle communication bus D (-) open | Шина связи автомобиля D: обрыв линии (-)
+U0061 | Vehicle communication bus D (-) low | Шина связи автомобиля D: низкий уровень на линии (-)
+U0062 | Vehicle communication bus D (-) high | Шина связи автомобиля D: высокий уровень на линии (-)
+U0063 | Vehicle communication bus D (-) shorted to bus D (+) | Шина связи автомобиля D: замыкание линии (-) на линию (+)
+U0064 | Vehicle communication bus E | Шина связи автомобиля E
+U0065 | Vehicle communication bus E performance | Шина связи автомобиля E: нарушение работы
+U0066 | Vehicle communication bus E (+) open | Шина связи автомобиля E: обрыв линии (+)
+U0067 | Vehicle communication bus E (+) low | Шина связи автомобиля E: низкий уровень на линии (+)
+U0068 | Vehicle communication bus E (+) high | Шина связи автомобиля E: высокий уровень на линии (+)
+U0069 | Vehicle communication bus E (-) open | Шина связи автомобиля E: обрыв линии (-)
+U0070 | Vehicle communication bus E (-) low | Шина связи автомобиля E: низкий уровень на линии (-)
+U0071 | Vehicle communication bus E (-) high | Шина связи автомобиля E: высокий уровень на линии (-)
+U0072 | Vehicle communication bus E (-) shorted to bus E (+) | Шина связи автомобиля E: замыкание линии (-) на линию (+)
+U0074 | Control module communication bus "B" off | Шина связи "B" отключена (bus off)
+U0102 | Lost communication with transfer case control module | Потеря связи с блоком управления раздаточной коробкой
+U0103 | Lost communication with gear shift control module "A" | Потеря связи с блоком селектора переключения передач "A"
+U0104 | Lost communication with cruise control module | Потеря связи с блоком круиз-контроля
+U0105 | Lost communication with fuel injector control module | Потеря связи с блоком управления форсунками
+U0106 | Lost communication with glow plug control module | Потеря связи с блоком управления свечами накаливания
+U0107 | Lost communication with throttle actuator control module | Потеря связи с блоком управления приводом дроссельной заслонки
+U0108 | Lost communication with alternative fuel control module | Потеря связи с блоком управления альтернативным топливом (ГБО)
+U0109 | Lost communication with fuel pump control module | Потеря связи с блоком управления топливным насосом
+U010A | Lost communication with exhaust gas recirculation (EGR) control module "A" | Потеря связи с блоком управления рециркуляцией ОГ (EGR) "A"
+U010B | Lost communication with exhaust gas recirculation (EGR) control module "B" | Потеря связи с блоком управления рециркуляцией ОГ (EGR) "B"
+U010C | Lost communication with turbocharger/supercharger control module "A" | Потеря связи с блоком управления турбонаддувом "A"
+U010D | Lost communication with turbocharger/supercharger control module "B" | Потеря связи с блоком управления турбонаддувом "B"
+U010E | Lost communication with reductant control module | Потеря связи с блоком управления подачей реагента (AdBlue)
+U010F | Lost communication with air conditioning (A/C) control module | Потеря связи с блоком управления кондиционером
+U0110 | Lost communication with drive motor control module "A" | Потеря связи с блоком управления тяговым электродвигателем "A"
+U0111 | Lost communication with battery energy control module "A" | Потеря связи с блоком управления высоковольтной батареей "A"
+U0112 | Lost communication with battery energy control module "B" | Потеря связи с блоком управления высоковольтной батареей "B"
+U0113 | Lost communication with emissions critical control information | Потеря связи: не поступают данные, важные для экологических систем
+U0114 | Lost communication with four-wheel drive clutch control module | Потеря связи с блоком управления муфтой полного привода
+U0115 | Lost communication with ECM/PCM "B" | Потеря связи с блоком управления двигателем "B"
+U0116 | Lost communication with coolant temperature control module | Потеря связи с блоком управления температурой охлаждающей жидкости
+U0117 | Lost communication with power take-off (PTO) control module | Потеря связи с блоком управления коробкой отбора мощности
+U0118 | Lost communication with fuel additive control module | Потеря связи с блоком управления подачей присадки к топливу
+U0119 | Lost communication with fuel cell control module | Потеря связи с блоком управления топливным элементом
+U011A | Lost communication with exhaust gas sensor module | Потеря связи с модулем датчика отработавших газов
+U011B | Lost communication with rocker arm control module "A" | Потеря связи с блоком управления коромыслами клапанов "A"
+U011C | Lost communication with rocker arm control module "B" | Потеря связи с блоком управления коромыслами клапанов "B"
+U011D | Lost communication with all-wheel drive (AWD) control module | Потеря связи с блоком управления полным приводом (AWD)
+U0120 | Lost communication with starter/generator control module | Потеря связи с блоком управления стартер-генератором
+U0122 | Lost communication with vehicle dynamics control module | Потеря связи с блоком системы курсовой устойчивости (ESP/ESC)
+U0123 | Lost communication with yaw rate sensor module | Потеря связи с модулем датчика рыскания
+U0124 | Lost communication with lateral acceleration sensor module | Потеря связи с модулем датчика поперечного ускорения
+U0125 | Lost communication with multi-axis acceleration sensor module | Потеря связи с модулем многоосевого датчика ускорения
+U0126 | Lost communication with steering angle sensor module | Потеря связи с модулем датчика угла поворота руля
+U0127 | Lost communication with tire pressure monitor module | Потеря связи с блоком контроля давления в шинах
+U0128 | Lost communication with park brake control module | Потеря связи с блоком управления стояночным тормозом
+U0129 | Lost communication with brake system control module | Потеря связи с блоком управления тормозной системой
+U0130 | Lost communication with steering effort control module | Потеря связи с блоком управления усилием на руле
+U0131 | Lost communication with power steering control module | Потеря связи с блоком управления усилителем руля
+U0132 | Lost communication with suspension control module "A" | Потеря связи с блоком управления подвеской "A"
+U0133 | Lost communication with active roll control module | Потеря связи с блоком активной стабилизации крена
+U0134 | Lost communication with rear power steering control module | Потеря связи с блоком управления рулевым приводом задних колёс
+U0135 | Lost communication with front differential control module | Потеря связи с блоком управления передним дифференциалом
+U0136 | Lost communication with rear differential control module | Потеря связи с блоком управления задним дифференциалом
+U0137 | Lost communication with trailer brake control module | Потеря связи с блоком управления тормозами прицепа
+U0138 | Lost communication with all-terrain control module | Потеря связи с блоком управления режимами бездорожья
+U0139 | Lost communication with suspension control module "B" | Потеря связи с блоком управления подвеской "B"
+U0141 | Lost communication with body control module "A" | Потеря связи с блоком управления кузовом "A"
+U0142 | Lost communication with body control module "B" | Потеря связи с блоком управления кузовом "B"
+U0143 | Lost communication with body control module "C" | Потеря связи с блоком управления кузовом "C"
+U0144 | Lost communication with body control module "D" | Потеря связи с блоком управления кузовом "D"
+U0145 | Lost communication with body control module "E" | Потеря связи с блоком управления кузовом "E"
+U0146 | Lost communication with gateway "A" | Потеря связи с межсетевым шлюзом (gateway) "A"
+U0147 | Lost communication with gateway "B" | Потеря связи с межсетевым шлюзом (gateway) "B"
+U0148 | Lost communication with gateway "C" | Потеря связи с межсетевым шлюзом (gateway) "C"
+U0149 | Lost communication with gateway "D" | Потеря связи с межсетевым шлюзом (gateway) "D"
+U0150 | Lost communication with gateway "E" | Потеря связи с межсетевым шлюзом (gateway) "E"
+U0152 | Lost communication with left side restraints control module | Потеря связи с блоком боковых подушек безопасности слева
+U0153 | Lost communication with right side restraints control module | Потеря связи с блоком боковых подушек безопасности справа
+U0154 | Lost communication with restraints occupant classification system module | Потеря связи с блоком системы классификации пассажира (OCS)
+U0156 | Lost communication with information center "A" | Потеря связи с информационным центром "A"
+U0157 | Lost communication with information center "B" | Потеря связи с информационным центром "B"
+U0158 | Lost communication with head-up display | Потеря связи с проекционным дисплеем (HUD)
+U0159 | Lost communication with parking assist control module "A" | Потеря связи с блоком парктроника "A"
+U0160 | Lost communication with audible alert control module | Потеря связи с блоком звуковых предупреждений
+U0161 | Lost communication with compass module | Потеря связи с модулем компаса
+U0162 | Lost communication with navigation display module | Потеря связи с дисплеем навигационной системы
+U0163 | Lost communication with navigation control module | Потеря связи с блоком навигационной системы
+U0165 | Lost communication with rear HVAC control module | Потеря связи с блоком заднего климат-контроля
+U0166 | Lost communication with auxiliary heater control module | Потеря связи с блоком управления дополнительным отопителем
+U0167 | Lost communication with vehicle immobilizer control module | Потеря связи с блоком иммобилайзера
+U0168 | Lost communication with vehicle security control module | Потеря связи с блоком охранной системы
+U0169 | Lost communication with sunroof control module | Потеря связи с блоком управления люком
+U016A | Lost communication with global positioning system (GPS) module | Потеря связи с модулем GPS
+U0170 | Lost communication with restraints system sensor "A" | Потеря связи с датчиком системы SRS "A"
+U0171 | Lost communication with restraints system sensor "B" | Потеря связи с датчиком системы SRS "B"
+U0172 | Lost communication with restraints system sensor "C" | Потеря связи с датчиком системы SRS "C"
+U0173 | Lost communication with restraints system sensor "D" | Потеря связи с датчиком системы SRS "D"
+U0174 | Lost communication with restraints system sensor "E" | Потеря связи с датчиком системы SRS "E"
+U0175 | Lost communication with restraints system sensor "F" | Потеря связи с датчиком системы SRS "F"
+U0176 | Lost communication with restraints system sensor "G" | Потеря связи с датчиком системы SRS "G"
+U0177 | Lost communication with restraints system sensor "H" | Потеря связи с датчиком системы SRS "H"
+U0178 | Lost communication with restraints system sensor "I" | Потеря связи с датчиком системы SRS "I"
+U0179 | Lost communication with restraints system sensor "J" | Потеря связи с датчиком системы SRS "J"
+U017A | Lost communication with restraints system sensor "K" | Потеря связи с датчиком системы SRS "K"
+U017B | Lost communication with restraints system sensor "L" | Потеря связи с датчиком системы SRS "L"
+U017C | Lost communication with restraints system sensor "M" | Потеря связи с датчиком системы SRS "M"
+U017D | Lost communication with restraints system sensor "N" | Потеря связи с датчиком системы SRS "N"
+U017E | Lost communication with seatbelt pretensioner module "A" | Потеря связи с модулем преднатяжителя ремня "A"
+U017F | Lost communication with seatbelt pretensioner module "B" | Потеря связи с модулем преднатяжителя ремня "B"
+U0180 | Lost communication with automatic lighting control module | Потеря связи с блоком автоматического управления светом
+U0181 | Lost communication with headlamp leveling control module | Потеря связи с блоком корректора фар
+U0182 | Lost communication with front lighting control module | Потеря связи с блоком управления передним освещением
+U0183 | Lost communication with rear lighting control module | Потеря связи с блоком управления задним освещением
+U0184 | Lost communication with radio | Потеря связи с магнитолой (радиоприёмником)
+U0185 | Lost communication with antenna control module | Потеря связи с блоком управления антенной
+U0186 | Lost communication with audio amplifier "A" | Потеря связи с усилителем звука "A"
+U0187 | Lost communication with digital disc player/changer module "A" | Потеря связи с CD/DVD-проигрывателем (чейнджером) "A"
+U0188 | Lost communication with digital disc player/changer module "B" | Потеря связи с CD/DVD-проигрывателем (чейнджером) "B"
+U0189 | Lost communication with digital disc player/changer module "C" | Потеря связи с CD/DVD-проигрывателем (чейнджером) "C"
+U0190 | Lost communication with digital disc player/changer module "D" | Потеря связи с CD/DVD-проигрывателем (чейнджером) "D"
+U0191 | Lost communication with television | Потеря связи с ТВ-тюнером
+U0192 | Lost communication with personal computer | Потеря связи с персональным компьютером
+U0193 | Lost communication with digital audio control module "A" | Потеря связи с блоком цифрового аудио "A"
+U0194 | Lost communication with digital audio control module "B" | Потеря связи с блоком цифрового аудио "B"
+U0195 | Lost communication with subscription entertainment receiver module | Потеря связи с приёмником спутникового радио (по подписке)
+U0196 | Lost communication with rear seat entertainment control module | Потеря связи с блоком мультимедиа задних пассажиров
+U0197 | Lost communication with telephone control module | Потеря связи с блоком телефона
+U0198 | Lost communication with telematic control module | Потеря связи с блоком телематики
+U0199 | Lost communication with door control module "A" | Потеря связи с блоком управления дверью "A"
+U0200 | Lost communication with door control module "B" | Потеря связи с блоком управления дверью "B"
+U0201 | Lost communication with door control module "C" | Потеря связи с блоком управления дверью "C"
+U0202 | Lost communication with door control module "D" | Потеря связи с блоком управления дверью "D"
+U0203 | Lost communication with door control module "E" | Потеря связи с блоком управления дверью "E"
+U0204 | Lost communication with door control module "F" | Потеря связи с блоком управления дверью "F"
+U0205 | Lost communication with door control module "G" | Потеря связи с блоком управления дверью "G"
+U0206 | Lost communication with folding top control module | Потеря связи с блоком управления складным верхом
+U0207 | Lost communication with movable roof control module | Потеря связи с блоком управления подвижной крышей
+U0208 | Lost communication with seat control module "A" | Потеря связи с блоком управления сиденьем "A"
+U0209 | Lost communication with seat control module "B" | Потеря связи с блоком управления сиденьем "B"
+U0210 | Lost communication with seat control module "C" | Потеря связи с блоком управления сиденьем "C"
+U0211 | Lost communication with seat control module "D" | Потеря связи с блоком управления сиденьем "D"
+U0212 | Lost communication with steering column control module | Потеря связи с блоком управления рулевой колонкой
+U0213 | Lost communication with mirror control module | Потеря связи с блоком управления зеркалами
+U0214 | Lost communication with remote function actuation | Потеря связи с блоком дистанционного управления функциями (RFA)
+U0215 | Lost communication with door switch "A" | Потеря связи с блоком выключателей двери "A"
+U0216 | Lost communication with door switch "B" | Потеря связи с блоком выключателей двери "B"
+U0217 | Lost communication with door switch "C" | Потеря связи с блоком выключателей двери "C"
+U0218 | Lost communication with door switch "D" | Потеря связи с блоком выключателей двери "D"
+U0219 | Lost communication with door switch "E" | Потеря связи с блоком выключателей двери "E"
+U0220 | Lost communication with door switch "F" | Потеря связи с блоком выключателей двери "F"
+U0221 | Lost communication with door switch "G" | Потеря связи с блоком выключателей двери "G"
+U0222 | Lost communication with door window motor "A" | Потеря связи с мотором стеклоподъёмника "A"
+U0223 | Lost communication with door window motor "B" | Потеря связи с мотором стеклоподъёмника "B"
+U0224 | Lost communication with door window motor "C" | Потеря связи с мотором стеклоподъёмника "C"
+U0225 | Lost communication with door window motor "D" | Потеря связи с мотором стеклоподъёмника "D"
+U0226 | Lost communication with door window motor "E" | Потеря связи с мотором стеклоподъёмника "E"
+U0227 | Lost communication with door window motor "F" | Потеря связи с мотором стеклоподъёмника "F"
+U0228 | Lost communication with door window motor "G" | Потеря связи с мотором стеклоподъёмника "G"
+U0229 | Lost communication with heated steering wheel module | Потеря связи с модулем подогрева руля
+U0230 | Lost communication with rear gate module | Потеря связи с блоком задней двери (багажника)
+U0231 | Lost communication with rain sensing module | Потеря связи с датчиком дождя
+U0232 | Lost communication with left side obstacle detection control module | Потеря связи с левым блоком контроля слепых зон
+U0233 | Lost communication with right side obstacle detection control module | Потеря связи с правым блоком контроля слепых зон
+U0234 | Lost communication with convenience recall module | Потеря связи с блоком памяти настроек
+U0235 | Lost communication with cruise control front distance range sensor | Потеря связи с передним датчиком дистанции круиз-контроля (радаром)
+U0236 | Lost communication with column lock module | Потеря связи с блоком блокировки рулевой колонки
+U0237 | Lost communication with digital audio control module "C" | Потеря связи с блоком цифрового аудио "C"
+U0238 | Lost communication with digital audio control module "D" | Потеря связи с блоком цифрового аудио "D"
+U0239 | Lost communication with entrapment control module "A" | Потеря связи с блоком защиты от защемления "A"
+U023A | Lost communication with image processing module "A" | Потеря связи с блоком обработки изображения "A"
+U023B | Lost communication with image processing module "B" | Потеря связи с блоком обработки изображения "B"
+U023C | Lost communication with image processing module "C" | Потеря связи с блоком обработки изображения "C"
+U023D | Lost communication with cruise control front distance range sensor (left) | Потеря связи с левым передним датчиком дистанции круиз-контроля (радаром)
+U023E | Lost communication with cruise control front distance range sensor (right) | Потеря связи с правым передним датчиком дистанции круиз-контроля (радаром)
+U0240 | Lost communication with entrapment control module "B" | Потеря связи с блоком защиты от защемления "B"
+U0241 | Lost communication with headlamp control module "A" | Потеря связи с блоком управления фарой "A"
+U0242 | Lost communication with headlamp control module "B" | Потеря связи с блоком управления фарой "B"
+U0243 | Lost communication with parking assist control module "B" | Потеря связи с блоком парктроника "B"
+U0244 | Lost communication with running board control module "A" | Потеря связи с блоком управления выдвижными подножками "A"
+U0245 | Lost communication with front entertainment control module | Потеря связи с передним блоком мультимедиа
+U0246 | Lost communication with seat control module "E" | Потеря связи с блоком управления сиденьем "E"
+U0247 | Lost communication with seat control module "F" | Потеря связи с блоком управления сиденьем "F"
+U0248 | Lost communication with remote accessory module | Потеря связи с модулем дистанционного управления доп. оборудованием
+U0249 | Lost communication with rear entertainment control module "B" | Потеря связи с блоком мультимедиа задних пассажиров "B"
+U024A | Lost communication with interior lighting control module | Потеря связи с блоком управления освещением салона
+U0250 | Lost communication with impact classification system module | Потеря связи с блоком системы классификации удара
+U0251 | Lost communication with running board control module "B" | Потеря связи с блоком управления выдвижными подножками "B"
+U0252 | Lost communication with rear lighting control module "B" | Потеря связи с блоком управления задним освещением "B"
+U0253 | Lost communication with accessory protocol interface module | Потеря связи с модулем интерфейса подключаемых устройств (APIM)
+U0254 | Lost communication with remote start module | Потеря связи с блоком дистанционного запуска
+U0255 | Lost communication with front display interface module | Потеря связи с модулем интерфейса переднего дисплея
+U0256 | Lost communication with front controls interface module "A" | Потеря связи с модулем передней панели управления "A"
+U0257 | Lost communication with front controls/display interface module | Потеря связи с модулем передней панели управления и дисплея
+U0258 | Lost communication with radio transceiver | Потеря связи с радиоприёмопередатчиком
+U0259 | Lost communication with special purpose vehicle control module "A" | Потеря связи с блоком управления спецоборудованием "A"
+U025A | Lost communication with special purpose vehicle control module "B" | Потеря связи с блоком управления спецоборудованием "B"
+U025B | Lost communication with special purpose vehicle control module "C" | Потеря связи с блоком управления спецоборудованием "C"
+U025C | Lost communication with special purpose vehicle control module "D" | Потеря связи с блоком управления спецоборудованием "D"
+U025D | Lost communication with front controls interface module "B" | Потеря связи с модулем передней панели управления "B"
+U0260 | Lost communication with seat control switch module "A" | Потеря связи с блоком кнопок управления сиденьем "A"
+U0261 | Lost communication with seat control switch module "B" | Потеря связи с блоком кнопок управления сиденьем "B"
+U0262 | Lost communication with audio amplifier "B" | Потеря связи с усилителем звука "B"
+U0263 | Lost communication with speech recognition module | Потеря связи с модулем распознавания речи
+U0264 | Lost communication with rear camera module | Потеря связи с модулем камеры заднего вида
+U0286 | Lost communication with radiator anti-tamper device | Потеря связи с устройством защиты радиатора от вмешательства
+U0287 | Lost communication with transmission fluid pump module | Потеря связи с модулем электронасоса масла трансмиссии
+U0288 | Lost communication with DC-to-AC converter control module "A" | Потеря связи с блоком инвертора DC/AC "A"
+U0289 | Lost communication with DC-to-AC converter control module "B" | Потеря связи с блоком инвертора DC/AC "B"
+U0291 | Lost communication with gear shift control module "B" | Потеря связи с блоком селектора переключения передач "B"
+U0292 | Lost communication with drive motor control module "B" | Потеря связи с блоком управления тяговым электродвигателем "B"
+U0293 | Lost communication with hybrid powertrain control module | Потеря связи с блоком управления гибридной силовой установкой
+U0294 | Lost communication with powertrain control monitor module | Потеря связи с модулем контроля управления силовым агрегатом
+U0295 | Lost communication with AC-to-AC converter control module | Потеря связи с блоком преобразователя AC/AC
+U0296 | Lost communication with AC-to-DC converter control module "A" | Потеря связи с блоком преобразователя AC/DC "A"
+U0297 | Lost communication with AC-to-DC converter control module "B" | Потеря связи с блоком преобразователя AC/DC "B"
+U0298 | Lost communication with DC-to-DC converter control module "A" | Потеря связи с блоком преобразователя DC/DC "A"
+U0299 | Lost communication with DC-to-DC converter control module "B" | Потеря связи с блоком преобразователя DC/DC "B"
+U029A | Lost communication with hybrid battery pack sensor module | Потеря связи с модулем датчиков гибридной батареи
+U029B | Lost communication with drive motor control module "C" | Потеря связи с блоком управления тяговым электродвигателем "C"
+U029C | Lost communication with drive motor control module "D" | Потеря связи с блоком управления тяговым электродвигателем "D"
+U029D | Lost communication with NOx sensor "A" | Потеря связи с датчиком NOx "A"
+U029E | Lost communication with NOx sensor "B" | Потеря связи с датчиком NOx "B"
+U0300 | Internal control module software incompatibility | Внутренняя несовместимость ПО блока управления
+U0301 | Software incompatibility with ECM/PCM | Несовместимость ПО с блоком управления двигателем
+U0302 | Software incompatibility with transmission control module (TCM) | Несовместимость ПО с блоком управления трансмиссией
+U0303 | Software incompatibility with transfer case control module | Несовместимость ПО с блоком управления раздаточной коробкой
+U0304 | Software incompatibility with gear shift control module "A" | Несовместимость ПО с блоком селектора переключения передач "A"
+U0305 | Software incompatibility with cruise control module | Несовместимость ПО с блоком круиз-контроля
+U0306 | Software incompatibility with fuel injector control module | Несовместимость ПО с блоком управления форсунками
+U0307 | Software incompatibility with glow plug control module | Несовместимость ПО с блоком управления свечами накаливания
+U0308 | Software incompatibility with throttle actuator control module | Несовместимость ПО с блоком управления приводом дроссельной заслонки
+U0309 | Software incompatibility with alternative fuel control module | Несовместимость ПО с блоком управления альтернативным топливом (ГБО)
+U0310 | Software incompatibility with fuel pump control module | Несовместимость ПО с блоком управления топливным насосом
+U0311 | Software incompatibility with drive motor control module | Несовместимость ПО с блоком управления тяговым электродвигателем
+U0312 | Software incompatibility with battery energy control module "A" | Несовместимость ПО с блоком управления высоковольтной батареей "A"
+U0313 | Software incompatibility with battery energy control module "B" | Несовместимость ПО с блоком управления высоковольтной батареей "B"
+U0314 | Software incompatibility with four-wheel drive clutch control module | Несовместимость ПО с блоком управления муфтой полного привода
+U0315 | Software incompatibility with anti-lock brake system (ABS) control module | Несовместимость ПО с блоком АБС
+U0316 | Software incompatibility with vehicle dynamics control module | Несовместимость ПО с блоком системы курсовой устойчивости (ESP/ESC)
+U0317 | Software incompatibility with park brake control module | Несовместимость ПО с блоком управления стояночным тормозом
+U0318 | Software incompatibility with brake system control module | Несовместимость ПО с блоком управления тормозной системой
+U0319 | Software incompatibility with steering effort control module | Несовместимость ПО с блоком управления усилием на руле
+U0320 | Software incompatibility with power steering control module | Несовместимость ПО с блоком управления усилителем руля
+U0321 | Software incompatibility with suspension control module "A" | Несовместимость ПО с блоком управления подвеской "A"
+U0322 | Software incompatibility with body control module | Несовместимость ПО с блоком управления кузовом
+U0323 | Software incompatibility with instrument panel cluster (IPC) control module | Несовместимость ПО с комбинацией приборов
+U0324 | Software incompatibility with HVAC control module | Несовместимость ПО с блоком климат-контроля
+U0325 | Software incompatibility with auxiliary heater control module | Несовместимость ПО с блоком управления дополнительным отопителем
+U0326 | Software incompatibility with vehicle immobilizer control module | Несовместимость ПО с блоком иммобилайзера
+U0327 | Software incompatibility with vehicle security control module | Несовместимость ПО с блоком охранной системы
+U0328 | Software incompatibility with steering angle sensor module | Несовместимость ПО с модулем датчика угла поворота руля
+U0329 | Software incompatibility with steering column control module | Несовместимость ПО с блоком управления рулевой колонкой
+U0330 | Software incompatibility with tire pressure monitor module | Несовместимость ПО с блоком контроля давления в шинах
+U0331 | Software incompatibility with body control module "A" | Несовместимость ПО с блоком управления кузовом "A"
+U0332 | Software incompatibility with multi-axis acceleration sensor module | Несовместимость ПО с модулем многоосевого датчика ускорения
+U0333 | Software incompatibility with gear shift control module "B" | Несовместимость ПО с блоком селектора переключения передач "B"
+U0334 | Software incompatibility with radio | Несовместимость ПО с магнитолой (радиоприёмником)
+U0335 | Software incompatibility with hybrid battery pack sensor module | Несовместимость ПО с модулем датчиков гибридной батареи
+U0336 | Software incompatibility with restraints control module | Несовместимость ПО с блоком подушек безопасности (SRS)
+U0400 | Invalid data received | Получены неверные данные
+U0402 | Invalid data received from transmission control module (TCM) | Получены неверные данные от блока управления трансмиссией
+U0403 | Invalid data received from transfer case control module | Получены неверные данные от блока управления раздаточной коробкой
+U0404 | Invalid data received from gear shift control module "A" | Получены неверные данные от блока селектора переключения передач "A"
+U0405 | Invalid data received from cruise control module | Получены неверные данные от блока круиз-контроля
+U0406 | Invalid data received from fuel injector control module | Получены неверные данные от блока управления форсунками
+U0407 | Invalid data received from glow plug control module | Получены неверные данные от блока управления свечами накаливания
+U0408 | Invalid data received from throttle actuator control module | Получены неверные данные от блока управления приводом дроссельной заслонки
+U0409 | Invalid data received from alternative fuel control module | Получены неверные данные от блока управления альтернативным топливом (ГБО)
+U040A | Invalid data received from air conditioning (A/C) control module | Получены неверные данные от блока управления кондиционером
+U040B | Invalid data received from exhaust gas recirculation (EGR) control module "A" | Получены неверные данные от блока управления рециркуляцией ОГ (EGR) "A"
+U040C | Invalid data received from exhaust gas recirculation (EGR) control module "B" | Получены неверные данные от блока управления рециркуляцией ОГ (EGR) "B"
+U040D | Invalid data received from turbocharger/supercharger control module "A" | Получены неверные данные от блока управления турбонаддувом "A"
+U040E | Invalid data received from turbocharger/supercharger control module "B" | Получены неверные данные от блока управления турбонаддувом "B"
+U040F | Invalid data received from reductant control module | Получены неверные данные от блока управления подачей реагента (AdBlue)
+U0410 | Invalid data received from fuel pump control module | Получены неверные данные от блока управления топливным насосом
+U0411 | Invalid data received from drive motor control module "A" | Получены неверные данные от блока управления тяговым электродвигателем "A"
+U0412 | Invalid data received from battery energy control module "A" | Получены неверные данные от блока управления высоковольтной батареей "A"
+U0413 | Invalid data received from battery energy control module "B" | Получены неверные данные от блока управления высоковольтной батареей "B"
+U0414 | Invalid data received from four-wheel drive clutch control module | Получены неверные данные от блока управления муфтой полного привода
+U0415 | Invalid data received from anti-lock brake system (ABS) control module | Получены неверные данные от блока АБС
+U0416 | Invalid data received from vehicle dynamics control module | Получены неверные данные от блока системы курсовой устойчивости (ESP/ESC)
+U0417 | Invalid data received from park brake control module | Получены неверные данные от блока управления стояночным тормозом
+U0418 | Invalid data received from brake system control module | Получены неверные данные от блока управления тормозной системой
+U0419 | Invalid data received from steering effort control module | Получены неверные данные от блока управления усилием на руле
+U041B | Invalid data received from exhaust gas sensor module | Получены неверные данные от модуля датчика отработавших газов
+U041C | Invalid data received from rocker arm control module "A" | Получены неверные данные от блока управления коромыслами клапанов "A"
+U041D | Invalid data received from rocker arm control module "B" | Получены неверные данные от блока управления коромыслами клапанов "B"
+U041E | Invalid data received from all-wheel drive (AWD) control module | Получены неверные данные от блока управления полным приводом (AWD)
+U0420 | Invalid data received from power steering control module | Получены неверные данные от блока управления усилителем руля
+U0421 | Invalid data received from suspension control module "A" | Получены неверные данные от блока управления подвеской "A"
+U0422 | Invalid data received from body control module | Получены неверные данные от блока управления кузовом
+U0423 | Invalid data received from instrument panel cluster (IPC) control module | Получены неверные данные от комбинации приборов
+U0424 | Invalid data received from HVAC control module | Получены неверные данные от блока климат-контроля
+U0425 | Invalid data received from auxiliary heater control module | Получены неверные данные от блока управления дополнительным отопителем
+U0426 | Invalid data received from vehicle immobilizer control module | Получены неверные данные от блока иммобилайзера
+U0427 | Invalid data received from vehicle security control module | Получены неверные данные от блока охранной системы
+U0428 | Invalid data received from steering angle sensor module | Получены неверные данные от модуля датчика угла поворота руля
+U0429 | Invalid data received from steering column control module | Получены неверные данные от блока управления рулевой колонкой
+U0430 | Invalid data received from tire pressure monitor module | Получены неверные данные от блока контроля давления в шинах
+U0431 | Invalid data received from body control module "A" | Получены неверные данные от блока управления кузовом "A"
+U0432 | Invalid data received from multi-axis acceleration sensor module | Получены неверные данные от модуля многоосевого датчика ускорения
+U0433 | Invalid data received from cruise control front distance range sensor | Получены неверные данные от переднего датчика дистанции круиз-контроля (радара)
+U0434 | Invalid data received from active roll control module | Получены неверные данные от блока активной стабилизации крена
+U0435 | Invalid data received from rear power steering control module | Получены неверные данные от блока управления рулевым приводом задних колёс
+U0436 | Invalid data received from front differential control module | Получены неверные данные от блока управления передним дифференциалом
+U0437 | Invalid data received from rear differential control module | Получены неверные данные от блока управления задним дифференциалом
+U0438 | Invalid data received from trailer brake control module | Получены неверные данные от блока управления тормозами прицепа
+U0439 | Invalid data received from all-terrain control module | Получены неверные данные от блока управления режимами бездорожья
+U043A | Invalid data received from suspension control module "B" | Получены неверные данные от блока управления подвеской "B"
+U0441 | Invalid data received from emissions critical control information | Получены неверные данные, важные для экологических систем
+U0442 | Invalid data received from ECM/PCM "B" | Получены неверные данные от блока управления двигателем "B"
+U0443 | Invalid data received from body control module "B" | Получены неверные данные от блока управления кузовом "B"
+U0444 | Invalid data received from body control module "C" | Получены неверные данные от блока управления кузовом "C"
+U0445 | Invalid data received from body control module "D" | Получены неверные данные от блока управления кузовом "D"
+U0446 | Invalid data received from body control module "E" | Получены неверные данные от блока управления кузовом "E"
+U0447 | Invalid data received from gateway "A" | Получены неверные данные от межсетевого шлюза (gateway) "A"
+U0448 | Invalid data received from gateway "B" | Получены неверные данные от межсетевого шлюза (gateway) "B"
+U0449 | Invalid data received from gateway "C" | Получены неверные данные от межсетевого шлюза (gateway) "C"
+U044A | Invalid data received from gateway "D" | Получены неверные данные от межсетевого шлюза (gateway) "D"
+U0451 | Invalid data received from gateway "E" | Получены неверные данные от межсетевого шлюза (gateway) "E"
+U0452 | Invalid data received from restraints control module | Получены неверные данные от блока подушек безопасности (SRS)
+U0453 | Invalid data received from left side restraints control module | Получены неверные данные от блока боковых подушек безопасности слева
+U0454 | Invalid data received from right side restraints control module | Получены неверные данные от блока боковых подушек безопасности справа
+U0455 | Invalid data received from restraints occupant classification system module | Получены неверные данные от блока системы классификации пассажира (OCS)
+U0456 | Invalid data received from coolant temperature control module | Получены неверные данные от блока управления температурой охлаждающей жидкости
+U0457 | Invalid data received from information center "A" | Получены неверные данные от информационного центра "A"
+U0458 | Invalid data received from information center "B" | Получены неверные данные от информационного центра "B"
+U0459 | Invalid data received from head-up display | Получены неверные данные от проекционного дисплея (HUD)
+U045A | Invalid data received from parking assist control module "A" | Получены неверные данные от блока парктроника "A"
+U0461 | Invalid data received from audible alert control module | Получены неверные данные от блока звуковых предупреждений
+U0462 | Invalid data received from compass module | Получены неверные данные от модуля компаса
+U0463 | Invalid data received from navigation display module | Получены неверные данные от дисплея навигационной системы
+U0464 | Invalid data received from navigation control module | Получены неверные данные от блока навигационной системы
+U0465 | Invalid data received from power take-off (PTO) control module | Получены неверные данные от блока управления коробкой отбора мощности
+U0466 | Invalid data received from rear HVAC control module | Получены неверные данные от блока заднего климат-контроля
+U0467 | Invalid data received from fuel additive control module | Получены неверные данные от блока управления подачей присадки к топливу
+U0468 | Invalid data received from fuel cell control module | Получены неверные данные от блока управления топливным элементом
+U0469 | Invalid data received from starter/generator control module | Получены неверные данные от блока управления стартер-генератором
+U046A | Invalid data received from sunroof control module | Получены неверные данные от блока управления люком
+U046B | Invalid data received from global positioning system (GPS) module | Получены неверные данные от модуля GPS
+U0471 | Invalid data received from restraints system sensor "A" | Получены неверные данные от датчика системы SRS "A"
+U0472 | Invalid data received from restraints system sensor "B" | Получены неверные данные от датчика системы SRS "B"
+U0473 | Invalid data received from restraints system sensor "C" | Получены неверные данные от датчика системы SRS "C"
+U0474 | Invalid data received from restraints system sensor "D" | Получены неверные данные от датчика системы SRS "D"
+U0475 | Invalid data received from restraints system sensor "E" | Получены неверные данные от датчика системы SRS "E"
+U0476 | Invalid data received from restraints system sensor "F" | Получены неверные данные от датчика системы SRS "F"
+U0477 | Invalid data received from restraints system sensor "G" | Получены неверные данные от датчика системы SRS "G"
+U0478 | Invalid data received from restraints system sensor "H" | Получены неверные данные от датчика системы SRS "H"
+U0479 | Invalid data received from restraints system sensor "I" | Получены неверные данные от датчика системы SRS "I"
+U047A | Invalid data received from restraints system sensor "J" | Получены неверные данные от датчика системы SRS "J"
+U047B | Invalid data received from restraints system sensor "K" | Получены неверные данные от датчика системы SRS "K"
+U047C | Invalid data received from restraints system sensor "L" | Получены неверные данные от датчика системы SRS "L"
+U047D | Invalid data received from restraints system sensor "M" | Получены неверные данные от датчика системы SRS "M"
+U047E | Invalid data received from restraints system sensor "N" | Получены неверные данные от датчика системы SRS "N"
+U047F | Invalid data received from seatbelt pretensioner module "A" | Получены неверные данные от модуля преднатяжителя ремня "A"
+U0480 | Invalid data received from seatbelt pretensioner module "B" | Получены неверные данные от модуля преднатяжителя ремня "B"
+U0481 | Invalid data received from automatic lighting control module | Получены неверные данные от блока автоматического управления светом
+U0482 | Invalid data received from headlamp leveling control module | Получены неверные данные от блока корректора фар
+U0483 | Invalid data received from front lighting control module | Получены неверные данные от блока управления передним освещением
+U0484 | Invalid data received from rear lighting control module "A" | Получены неверные данные от блока управления задним освещением "A"
+U0485 | Invalid data received from radio | Получены неверные данные от магнитолы (радиоприёмника)
+U0486 | Invalid data received from antenna control module | Получены неверные данные от блока управления антенной
+U0487 | Invalid data received from audio amplifier "A" | Получены неверные данные от усилителя звука "A"
+U0488 | Invalid data received from digital disc player/changer module "A" | Получены неверные данные от CD/DVD-проигрывателя (чейнджера) "A"
+U0489 | Invalid data received from digital disc player/changer module "B" | Получены неверные данные от CD/DVD-проигрывателя (чейнджера) "B"
+U048A | Invalid data received from digital disc player/changer module "C" | Получены неверные данные от CD/DVD-проигрывателя (чейнджера) "C"
+U0491 | Invalid data received from digital disc player/changer module "D" | Получены неверные данные от CD/DVD-проигрывателя (чейнджера) "D"
+U0492 | Invalid data received from television | Получены неверные данные от ТВ-тюнера
+U0493 | Invalid data received from personal computer | Получены неверные данные от персонального компьютера
+U0494 | Invalid data received from digital audio control module "A" | Получены неверные данные от блока цифрового аудио "A"
+U0495 | Invalid data received from digital audio control module "B" | Получены неверные данные от блока цифрового аудио "B"
+U0496 | Invalid data received from subscription entertainment receiver module | Получены неверные данные от приёмника спутникового радио (по подписке)
+U0497 | Invalid data received from rear entertainment control module "A" | Получены неверные данные от блока мультимедиа задних пассажиров "A"
+U0498 | Invalid data received from telephone control module | Получены неверные данные от блока телефона
+U0499 | Invalid data received from telematic control module | Получены неверные данные от блока телематики
+U049A | Invalid data received from door control module "A" | Получены неверные данные от блока управления дверью "A"
+U0501 | Invalid data received from door control module "B" | Получены неверные данные от блока управления дверью "B"
+U0502 | Invalid data received from door control module "C" | Получены неверные данные от блока управления дверью "C"
+U0503 | Invalid data received from door control module "D" | Получены неверные данные от блока управления дверью "D"
+U0504 | Invalid data received from door control module "E" | Получены неверные данные от блока управления дверью "E"
+U0505 | Invalid data received from door control module "F" | Получены неверные данные от блока управления дверью "F"
+U0506 | Invalid data received from door control module "G" | Получены неверные данные от блока управления дверью "G"
+U0507 | Invalid data received from folding top control module | Получены неверные данные от блока управления складным верхом
+U0508 | Invalid data received from movable roof control module | Получены неверные данные от блока управления подвижной крышей
+U0509 | Invalid data received from seat control module "A" | Получены неверные данные от блока управления сиденьем "A"
+U050A | Invalid data received from seat control module "B" | Получены неверные данные от блока управления сиденьем "B"
+U0511 | Invalid data received from seat control module "C" | Получены неверные данные от блока управления сиденьем "C"
+U0512 | Invalid data received from seat control module "D" | Получены неверные данные от блока управления сиденьем "D"
+U0513 | Invalid data received from yaw rate sensor module | Получены неверные данные от модуля датчика рыскания
+U0514 | Invalid data received from mirror control module | Получены неверные данные от блока управления зеркалами
+U0515 | Invalid data received from remote function actuation | Получены неверные данные от блока дистанционного управления функциями (RFA)
+U0516 | Invalid data received from door switch "A" | Получены неверные данные от блока выключателей двери "A"
+U0517 | Invalid data received from door switch "B" | Получены неверные данные от блока выключателей двери "B"
+U0518 | Invalid data received from door switch "C" | Получены неверные данные от блока выключателей двери "C"
+U0519 | Invalid data received from door switch "D" | Получены неверные данные от блока выключателей двери "D"
+U051A | Invalid data received from door switch "E" | Получены неверные данные от блока выключателей двери "E"
+U0521 | Invalid data received from door switch "F" | Получены неверные данные от блока выключателей двери "F"
+U0522 | Invalid data received from door switch "G" | Получены неверные данные от блока выключателей двери "G"
+U0523 | Invalid data received from door window motor "A" | Получены неверные данные от мотора стеклоподъёмника "A"
+U0524 | Invalid data received from door window motor "B" | Получены неверные данные от мотора стеклоподъёмника "B"
+U0525 | Invalid data received from door window motor "C" | Получены неверные данные от мотора стеклоподъёмника "C"
+U0526 | Invalid data received from door window motor "D" | Получены неверные данные от мотора стеклоподъёмника "D"
+U0527 | Invalid data received from door window motor "E" | Получены неверные данные от мотора стеклоподъёмника "E"
+U0528 | Invalid data received from door window motor "F" | Получены неверные данные от мотора стеклоподъёмника "F"
+U0529 | Invalid data received from door window motor "G" | Получены неверные данные от мотора стеклоподъёмника "G"
+U052A | Invalid data received from heated steering wheel module | Получены неверные данные от модуля подогрева руля
+U0531 | Invalid data received from rear gate module | Получены неверные данные от блока задней двери (багажника)
+U0532 | Invalid data received from rain sensing module | Получены неверные данные от датчика дождя
+U0533 | Invalid data received from left side obstacle detection control module | Получены неверные данные от левого блока контроля слепых зон
+U0534 | Invalid data received from right side obstacle detection control module | Получены неверные данные от правого блока контроля слепых зон
+U0535 | Invalid data received from convenience recall module | Получены неверные данные от блока памяти настроек
+U0536 | Invalid data received from lateral acceleration sensor module | Получены неверные данные от модуля датчика поперечного ускорения
+U0537 | Invalid data received from column lock module | Получены неверные данные от блока блокировки рулевой колонки
+U0538 | Invalid data received from digital audio control module "C" | Получены неверные данные от блока цифрового аудио "C"
+U0539 | Invalid data received from digital audio control module "D" | Получены неверные данные от блока цифрового аудио "D"
+U053A | Invalid data received from entrapment control module "A" | Получены неверные данные от блока защиты от защемления "A"
+U053B | Invalid data received from image processing module "A" | Получены неверные данные от блока обработки изображения "A"
+U053C | Invalid data received from image processing module "B" | Получены неверные данные от блока обработки изображения "B"
+U053D | Invalid data received from image processing module "C" | Получены неверные данные от блока обработки изображения "C"
+U0541 | Invalid data received from entrapment control module "B" | Получены неверные данные от блока защиты от защемления "B"
+U0542 | Invalid data received from headlamp control module "A" | Получены неверные данные от блока управления фарой "A"
+U0543 | Invalid data received from headlamp control module "B" | Получены неверные данные от блока управления фарой "B"
+U0544 | Invalid data received from parking assist control module "B" | Получены неверные данные от блока парктроника "B"
+U0545 | Invalid data received from running board control module | Получены неверные данные от блока управления выдвижными подножками
+U0546 | Invalid data received from front entertainment control module | Получены неверные данные от переднего блока мультимедиа
+U0547 | Invalid data received from seat control module "E" | Получены неверные данные от блока управления сиденьем "E"
+U0548 | Invalid data received from seat control module "F" | Получены неверные данные от блока управления сиденьем "F"
+U0549 | Invalid data received from remote accessory module | Получены неверные данные от модуля дистанционного управления доп. оборудованием
+U054A | Invalid data received from rear entertainment control module "B" | Получены неверные данные от блока мультимедиа задних пассажиров "B"
+U054B | Invalid data received from interior lighting control module | Получены неверные данные от блока управления освещением салона
+U0551 | Invalid data received from impact classification system module | Получены неверные данные от блока системы классификации удара
+U0552 | Invalid data received from running board control module "B" | Получены неверные данные от блока управления выдвижными подножками "B"
+U0553 | Invalid data received from rear lighting control module "B" | Получены неверные данные от блока управления задним освещением "B"
+U0554 | Invalid data received from accessory protocol interface module | Получены неверные данные от модуля интерфейса подключаемых устройств (APIM)
+U0555 | Invalid data received from remote start module | Получены неверные данные от блока дистанционного запуска
+U0556 | Invalid data received from front display interface module | Получены неверные данные от модуля интерфейса переднего дисплея
+U0557 | Invalid data received from front controls interface module "A" | Получены неверные данные от модуля передней панели управления "A"
+U0558 | Invalid data received from front controls/display interface module | Получены неверные данные от модуля передней панели управления и дисплея
+U0559 | Invalid data received from radio transceiver | Получены неверные данные от радиоприёмопередатчика
+U055A | Invalid data received from special purpose vehicle control module "A" | Получены неверные данные от блока управления спецоборудованием "A"
+U055B | Invalid data received from special purpose vehicle control module "B" | Получены неверные данные от блока управления спецоборудованием "B"
+U055C | Invalid data received from special purpose vehicle control module "C" | Получены неверные данные от блока управления спецоборудованием "C"
+U055D | Invalid data received from special purpose vehicle control module "D" | Получены неверные данные от блока управления спецоборудованием "D"
+U055E | Invalid data received from front controls interface module "B" | Получены неверные данные от модуля передней панели управления "B"
+U0561 | Invalid data received from seat control switch module "A" | Получены неверные данные от блока кнопок управления сиденьем "A"
+U0562 | Invalid data received from seat control switch module "B" | Получены неверные данные от блока кнопок управления сиденьем "B"
+U0563 | Invalid data received from audio amplifier "B" | Получены неверные данные от усилителя звука "B"
+U0564 | Invalid data received from speech recognition module | Получены неверные данные от модуля распознавания речи
+U0565 | Invalid data received from rear camera module | Получены неверные данные от модуля камеры заднего вида
+U0587 | Invalid data received from radiator anti-tamper device | Получены неверные данные от устройства защиты радиатора от вмешательства
+U0588 | Invalid data received from transmission fluid pump module | Получены неверные данные от модуля электронасоса масла трансмиссии
+U0589 | Invalid data received from DC-to-AC converter control module "A" | Получены неверные данные от блока инвертора DC/AC "A"
+U058A | Invalid data received from DC-to-AC converter control module "B" | Получены неверные данные от блока инвертора DC/AC "B"
+U0592 | Invalid data received from gear shift control module "B" | Получены неверные данные от блока селектора переключения передач "B"
+U0593 | Invalid data received from drive motor control module "B" | Получены неверные данные от блока управления тяговым электродвигателем "B"
+U0594 | Invalid data received from hybrid powertrain control module | Получены неверные данные от блока управления гибридной силовой установкой
+U0595 | Invalid data received from powertrain control monitor module | Получены неверные данные от модуля контроля управления силовым агрегатом
+U0596 | Invalid data received from AC-to-AC converter control module | Получены неверные данные от блока преобразователя AC/AC
+U0597 | Invalid data received from AC-to-DC converter control module "A" | Получены неверные данные от блока преобразователя AC/DC "A"
+U0598 | Invalid data received from AC-to-DC converter control module "B" | Получены неверные данные от блока преобразователя AC/DC "B"
+U0599 | Invalid data received from DC-to-DC converter control module "A" | Получены неверные данные от блока преобразователя DC/DC "A"
+U059A | Invalid data received from DC-to-DC converter control module "B" | Получены неверные данные от блока преобразователя DC/DC "B"
+U059B | Invalid data received from hybrid battery pack sensor module | Получены неверные данные от модуля датчиков гибридной батареи
+U059C | Invalid data received from drive motor control module "C" | Получены неверные данные от блока управления тяговым электродвигателем "C"
+U059D | Invalid data received from drive motor control module "D" | Получены неверные данные от блока управления тяговым электродвигателем "D"
+U059E | Invalid data received from NOx sensor "A" | Получены неверные данные от датчика NOx "A"
+U059F | Invalid data received from NOx sensor "B" | Получены неверные данные от датчика NOx "B"
+U3000 | Control module | Блок управления (неисправность самого блока)
+U3001 | Control module improper shutdown | Неправильное выключение блока управления
+U3002 | Vehicle identification number (VIN) | Идентификационный номер автомобиля (VIN)
+U3003 | Battery voltage | Напряжение аккумуляторной батареи
+U3004 | Accessory power relay | Реле питания потребителей (ACC)
+U3005 | Retained accessory power | Питание потребителей после выключения зажигания (RAP)
+U3006 | Control module input power "A" | Питание блока управления "A"
+U3007 | Control module input power "B" | Питание блока управления "B"
+U3008 | Control module ground "A" | Масса блока управления "A"
+U3009 | Control module ground "B" | Масса блока управления "B"
+U300A | Ignition switch | Выключатель (замок) зажигания
+U300B | Ignition input accessory/on/start | Вход сигнала зажигания ACC/ON/START
+U300C | Ignition input off/on/start | Вход сигнала зажигания OFF/ON/START
+U300D | Ignition input on/start | Вход сигнала зажигания ON/START
+U300E | Ignition input on | Вход сигнала зажигания ON
+U300F | Ignition input accessory | Вход сигнала зажигания ACC
+U3010 | Ignition input start | Вход сигнала зажигания START
+U3011 | Ignition input off | Вход сигнала зажигания OFF

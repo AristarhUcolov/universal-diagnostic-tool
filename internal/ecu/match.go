@@ -12,9 +12,23 @@ import (
 
 // MatchKWP chooses the definition for a connected KWP2000 (or UDS)
 // control unit by asking for its identification and measuring the
-// length of its data records.
-func (l *Library) MatchKWP(ctx context.Context, ch diag.Channel, protocol, profile string, log journal.Logger) *Definition {
-	cands := l.ByProtocol(protocol, profile)
+// length of its data records. target is the unit's K-Line address (-1
+// when unknown): a description made for another address is never used,
+// so an ABS or airbag unit at its own address can never get the engine
+// description and its output tests. A fallback description (one used
+// when nothing identifies the unit) applies only within its own profile:
+// a car unit at 0x11 reached with the "any KWP2000 unit" profile must not
+// become a Kawasaki motorcycle.
+func (l *Library) MatchKWP(ctx context.Context, ch diag.Channel, protocol, profile string, target int, log journal.Logger) *Definition {
+	var cands []*Definition
+	for _, d := range l.ByProtocol(protocol, profile) {
+		if target >= 0 && d.Link.Target != "" {
+			if a, err := ParseAddr(d.Link.Target); err != nil || int(a) != target {
+				continue
+			}
+		}
+		cands = append(cands, d)
+	}
 	if len(cands) == 0 {
 		return nil
 	}
@@ -66,7 +80,7 @@ func (l *Library) MatchKWP(ctx context.Context, ch diag.Channel, protocol, profi
 				break
 			}
 		}
-		if score == 0 && d.Match.Fallback {
+		if score == 0 && d.Match.Fallback && profile != "" && d.Profile == profile {
 			score = 1
 		}
 		if score > bestScore {

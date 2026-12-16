@@ -1,0 +1,640 @@
+# Names of SAE J1939 suspect parameter numbers (SPN) that appear in trouble
+# codes (DM1, DM2), beyond the live parameters described in spn.go.
+# Format: SPN | English | Russian
+# Names follow the SAE J1939-71 / J1939-73 parameter titles, shortened.
+22 | Extended crankcase blow-by pressure | Давление картерных газов (расширенный диапазон)
+28 | Accelerator pedal position 3 | Положение педали акселератора 3
+31 | Transmission range position | КПП: положение демультипликатора
+32 | Transmission splitter position | КПП: положение делителя
+33 | Clutch cylinder position | Положение цилиндра сцепления
+37 | Transmission air tank pressure | КПП: давление в ресивере
+38 | Fuel level 2 | Уровень топлива 2
+46 | Pneumatic supply pressure | Давление питания пневмосистемы
+59 | Transmission shift finger gear position | КПП: положение пальца переключения (включение передачи)
+60 | Transmission shift finger rail position | КПП: положение пальца переключения (выбор штока)
+80 | Washer fluid level | Уровень жидкости омывателя
+81 | DPF intake pressure (old SPN) | Сажевый фильтр (DPF): давление на входе (старый SPN)
+95 | Fuel filter differential pressure | Перепад давления на топливном фильтре
+97 | Water in fuel | Вода в топливе
+99 | Oil filter differential pressure | Перепад давления на масляном фильтре
+101 | Crankcase pressure | Давление в картере
+103 | Turbocharger 1 speed | Турбокомпрессор 1: частота вращения
+104 | Turbocharger lube oil pressure 1 | Турбокомпрессор: давление масла 1
+106 | Intake air pressure | Давление воздуха на впуске
+112 | Coolant filter differential pressure | Перепад давления на фильтре охлаждающей жидкости
+116 | Brake application pressure | Давление торможения
+117 | Brake primary pressure | Давление в первичном тормозном контуре
+118 | Brake secondary pressure | Давление во вторичном тормозном контуре
+119 | Hydraulic retarder pressure | Гидравлический ретардер: давление
+120 | Hydraulic retarder oil temperature | Гидравлический ретардер: температура масла
+123 | Clutch pressure | Давление в сцеплении
+124 | Transmission oil level | КПП: уровень масла
+126 | Transmission filter differential pressure | КПП: перепад давления на фильтре
+127 | Transmission oil pressure | КПП: давление масла
+132 | Intake air mass flow rate | Массовый расход воздуха на впуске
+156 | Injector timing rail 1 pressure | Давление в рампе опережения впрыска 1
+158 | Key switch battery potential | Напряжение питания от замка зажигания
+159 | Gaseous fuel supply pressure | Давление подачи газового топлива
+160 | Transmission intermediate shaft speed | КПП: обороты промежуточного вала
+161 | Transmission input shaft speed | КПП: обороты входного вала
+164 | Injection control pressure | Давление управления впрыском (ICP)
+170 | Cab interior temperature | Температура в кабине
+176 | Turbocharger oil temperature | Турбокомпрессор: температура масла
+177 | Transmission oil temperature | КПП: температура масла
+234 | Software identification | Идентификатор программного обеспечения
+237 | Vehicle identification number (VIN) | VIN автомобиля
+241 | Tire pressure | Давление в шине
+242 | Tire temperature | Температура шины
+251 | Time (real-time clock) | Время (часы реального времени)
+411 | EGR differential pressure | EGR: перепад давления
+412 | EGR temperature | EGR: температура газов
+441 | Auxiliary temperature 1 | Дополнительная температура 1
+442 | Auxiliary temperature 2 | Дополнительная температура 2
+444 | Battery potential / power input 2 | Напряжение питания 2
+521 | Brake pedal position | Положение педали тормоза
+522 | Percent clutch slip | Пробуксовка сцепления
+558 | Accelerator pedal 1 low idle switch | Педаль акселератора 1: выключатель холостого хода
+559 | Accelerator pedal kickdown switch | Педаль акселератора: выключатель кик-дауна
+575 | ABS off-road switch | Выключатель ABS «бездорожье»
+576 | ASR off-road switch | Выключатель ASR «бездорожье»
+596 | Cruise control enable switch | Круиз-контроль: главный выключатель
+599 | Cruise control set switch | Круиз-контроль: кнопка «Set»
+600 | Cruise control coast (decelerate) switch | Круиз-контроль: кнопка замедления
+601 | Cruise control resume switch | Круиз-контроль: кнопка «Resume»
+602 | Cruise control accelerate switch | Круиз-контроль: кнопка ускорения
+603 | Brake pedal switch 2 | Выключатель педали тормоза 2
+604 | Transmission neutral switch | КПП: выключатель нейтрали
+605 | Refrigerant high pressure switch | Кондиционер: датчик высокого давления хладагента
+608 | J1587 data link | Линия связи J1587
+609 | Controller #2 | Блок управления #2
+611 | System diagnostic code #1 | Системный диагностический код #1
+612 | System diagnostic code #2 | Системный диагностический код #2
+613 | System diagnostic code #3 | Системный диагностический код #3
+614 | System diagnostic code #4 | Системный диагностический код #4
+615 | System diagnostic code #5 | Системный диагностический код #5
+617 | Parking brake on actuator | Стояночный тормоз: привод включения
+618 | Parking brake off actuator | Стояночный тормоз: привод выключения
+619 | Parking brake actuator | Стояночный тормоз: привод
+620 | 5 V DC supply | Питание 5 В
+622 | J1922 data link | Линия связи J1922
+623 | Red stop lamp | Красная лампа «STOP»
+624 | Amber warning lamp | Жёлтая лампа предупреждения
+625 | Proprietary network #1 | Внутренняя сеть производителя #1
+626 | Engine start enable device 1 | Средство облегчения пуска 1
+627 | Power supply | Электропитание блока
+628 | Program memory | Память программ
+630 | Calibration memory | Память калибровок
+631 | Calibration module | Модуль калибровки
+632 | Fuel shutoff 1 control | Отсечка топлива 1: управление
+633 | Fuel actuator 1 control command | Топливный регулятор 1: управление
+634 | Throttle bypass valve | Перепускной клапан дроссельной заслонки
+635 | Timing actuator 1 | Привод опережения впрыска 1
+638 | Fuel rack 1 actuator | Привод топливной рейки 1
+640 | External protection input | Вход внешней защиты двигателя
+642 | VGT actuator #2 | Привод турбины с изменяемой геометрией #2
+644 | External speed command input | Вход внешнего задания оборотов
+645 | Tachometer signal output | Выход сигнала тахометра
+646 | Turbocharger 1 wastegate drive | Турбокомпрессор 1: управление клапаном wastegate
+647 | Fan clutch 1 output driver | Муфта вентилятора 1: выход управления
+648 | Exhaust pressure sensor (old SPN) | Датчик давления отработавших газов (старый SPN)
+649 | Exhaust pressure regulator bank 1 control | Регулятор давления в выпуске (банк 1): управление
+657 | Injector cylinder 7 | Форсунка цилиндра 7
+658 | Injector cylinder 8 | Форсунка цилиндра 8
+659 | Injector cylinder 9 | Форсунка цилиндра 9
+660 | Injector cylinder 10 | Форсунка цилиндра 10
+661 | Injector cylinder 11 | Форсунка цилиндра 11
+662 | Injector cylinder 12 | Форсунка цилиндра 12
+663 | Injector cylinder 13 | Форсунка цилиндра 13
+664 | Injector cylinder 14 | Форсунка цилиндра 14
+665 | Injector cylinder 15 | Форсунка цилиндра 15
+666 | Injector cylinder 16 | Форсунка цилиндра 16
+667 | Injector cylinder 17 | Форсунка цилиндра 17
+668 | Injector cylinder 18 | Форсунка цилиндра 18
+669 | Injector cylinder 19 | Форсунка цилиндра 19
+670 | Injector cylinder 20 | Форсунка цилиндра 20
+675 | Glow plug lamp | Лампа свечей накаливания
+676 | Glow plug relay | Реле свечей накаливания
+677 | Starter motor relay | Реле стартера
+678 | ECU 8 V DC supply | Питание блока управления 8 В
+679 | Injection control pressure regulator | Регулятор давления управления впрыском (IPR)
+697 | Auxiliary PWM driver #1 | Дополнительный ШИМ-выход #1
+698 | Auxiliary PWM driver #2 | Дополнительный ШИМ-выход #2
+699 | Auxiliary PWM driver #3 | Дополнительный ШИМ-выход #3
+700 | Auxiliary PWM driver #4 | Дополнительный ШИМ-выход #4
+701 | Auxiliary I/O #01 | Дополнительный вход/выход #01
+702 | Auxiliary I/O #02 | Дополнительный вход/выход #02
+703 | Auxiliary I/O #03 | Дополнительный вход/выход #03
+704 | Auxiliary I/O #04 | Дополнительный вход/выход #04
+723 | Engine speed 2 | Обороты двигателя (датчик 2)
+724 | O2 sensor | Датчик кислорода (лямбда-зонд)
+729 | Intake air heater driver #1 | Подогреватель впускного воздуха: выход #1
+730 | Intake air heater driver #2 | Подогреватель впускного воздуха: выход #2
+731 | Engine knock 1 | Детонация, датчик 1
+734 | Transmission range clutch C1 solenoid | КПП: соленоид муфты C1
+735 | Transmission range clutch C2 solenoid | КПП: соленоид муфты C2
+736 | Transmission range clutch C3 solenoid | КПП: соленоид муфты C3
+737 | Transmission range clutch C4 solenoid | КПП: соленоид муфты C4
+738 | Transmission range clutch C5 solenoid | КПП: соленоид муфты C5
+739 | Transmission range clutch C6 solenoid | КПП: соленоид муфты C6
+740 | Torque converter lockup clutch actuator | КПП: привод муфты блокировки гидротрансформатора
+741 | Transmission forward solenoid valve | КПП: электроклапан переднего хода
+743 | Retarder enable solenoid valve | Ретардер: электроклапан включения
+744 | Retarder modulation solenoid valve | Ретардер: электроклапан модуляции
+745 | Retarder response solenoid valve | Ретардер: электроклапан отклика
+746 | Differential lock solenoid valve #1 | Электроклапан блокировки дифференциала #1
+747 | Engine/transmission match | Соответствие двигателя и КПП
+748 | Transmission output retarder | КПП: ретардер на выходном валу
+749 | Transmission neutral start output | КПП: выход разрешения пуска (нейтраль)
+750 | Transmission turbine speed sensor | КПП: датчик оборотов турбины
+751 | Transmission primary shift selector | КПП: основной селектор
+752 | Transmission secondary shift selector | КПП: дополнительный селектор
+768 | Transmission range high actuator | КПП: привод демультипликатора, высший диапазон
+769 | Transmission range low actuator | КПП: привод демультипликатора, низший диапазон
+770 | Transmission splitter direct actuator | КПП: привод делителя, прямая
+771 | Transmission splitter indirect actuator | КПП: привод делителя, непрямая
+772 | Transmission shift finger rail actuator 1 | КПП: привод выбора штока 1
+773 | Transmission shift finger gear actuator 1 | КПП: привод включения передачи 1
+778 | Transmission high range sense switch | КПП: датчик высшего диапазона
+779 | Transmission low range sense switch | КПП: датчик низшего диапазона
+780 | Transmission shift finger neutral indicator | КПП: датчик нейтрали пальца переключения
+781 | Transmission shift finger engagement indicator | КПП: датчик включения передачи
+782 | Transmission shift finger center rail indicator | КПП: датчик среднего штока
+783 | Transmission shift finger rail actuator 2 | КПП: привод выбора штока 2
+784 | Transmission shift finger gear actuator 2 | КПП: привод включения передачи 2
+785 | Transmission hydraulic system | КПП: гидросистема
+787 | Transmission inertia brake actuator | КПП: привод тормоза первичного вала
+788 | Transmission clutch actuator | Привод сцепления
+789 | ABS wheel speed sensor, axle 1 left | Датчик скорости колеса ABS: ось 1, левое
+790 | ABS wheel speed sensor, axle 1 right | Датчик скорости колеса ABS: ось 1, правое
+791 | ABS wheel speed sensor, axle 2 left | Датчик скорости колеса ABS: ось 2, левое
+792 | ABS wheel speed sensor, axle 2 right | Датчик скорости колеса ABS: ось 2, правое
+793 | ABS wheel speed sensor, axle 3 left | Датчик скорости колеса ABS: ось 3, левое
+794 | ABS wheel speed sensor, axle 3 right | Датчик скорости колеса ABS: ось 3, правое
+795 | ABS pressure modulation valve, axle 1 left | Модулятор ABS: ось 1, левый
+796 | ABS pressure modulation valve, axle 1 right | Модулятор ABS: ось 1, правый
+797 | ABS pressure modulation valve, axle 2 left | Модулятор ABS: ось 2, левый
+798 | ABS pressure modulation valve, axle 2 right | Модулятор ABS: ось 2, правый
+799 | ABS pressure modulation valve, axle 3 left | Модулятор ABS: ось 3, левый
+800 | ABS pressure modulation valve, axle 3 right | Модулятор ABS: ось 3, правый
+801 | Retarder control relay | Реле управления ретардером
+802 | ABS relay diagonal 1 | Реле диагонали 1 (ABS)
+803 | ABS relay diagonal 2 | Реле диагонали 2 (ABS)
+806 | ASR valve (differential 1) | Клапан ASR (дифференциал 1)
+807 | ASR valve (differential 2) | Клапан ASR (дифференциал 2)
+810 | Speed signal input | Вход сигнала скорости
+811 | ABS warning light bulb | Сигнальная лампа ABS
+812 | ASR light bulb | Лампа ASR
+816 | Drive axle relay valve pressure modulator | Модулятор давления релейного клапана ведущей оси
+817 | Drive axle relay valve pressure transducer | Датчик давления релейного клапана ведущей оси
+829 | Left fuel level sensor | Датчик уровня топлива, левый бак
+830 | Right fuel level sensor | Датчик уровня топлива, правый бак
+904 | Front axle speed | Скорость передней оси
+931 | Fuel supply pump actuator | Топливоподкачивающий насос: привод
+932 | ABS hold modulator valve solenoid, axle 1 left | Модулятор ABS: клапан удержания, ось 1, левый
+933 | ABS hold modulator valve solenoid, axle 1 right | Модулятор ABS: клапан удержания, ось 1, правый
+934 | ABS hold modulator valve solenoid, axle 2 left | Модулятор ABS: клапан удержания, ось 2, левый
+935 | ABS hold modulator valve solenoid, axle 2 right | Модулятор ABS: клапан удержания, ось 2, правый
+936 | ABS hold modulator valve solenoid, axle 3 left | Модулятор ABS: клапан удержания, ось 3, левый
+937 | ABS hold modulator valve solenoid, axle 3 right | Модулятор ABS: клапан удержания, ось 3, правый
+938 | ABS dump modulator valve solenoid, axle 1 left | Модулятор ABS: клапан сброса, ось 1, левый
+939 | ABS dump modulator valve solenoid, axle 1 right | Модулятор ABS: клапан сброса, ось 1, правый
+940 | ABS dump modulator valve solenoid, axle 2 left | Модулятор ABS: клапан сброса, ось 2, левый
+941 | ABS dump modulator valve solenoid, axle 2 right | Модулятор ABS: клапан сброса, ось 2, правый
+942 | ABS dump modulator valve solenoid, axle 3 left | Модулятор ABS: клапан сброса, ось 3, левый
+943 | ABS dump modulator valve solenoid, axle 3 right | Модулятор ABS: клапан сброса, ось 3, правый
+970 | Engine auxiliary shutdown switch | Выключатель дополнительной остановки двигателя
+974 | Remote accelerator pedal position | Положение выносной педали акселератора
+985 | A/C high pressure fan switch | Кондиционер: реле давления включения вентилятора
+1043 | Internal sensor voltage supply | Внутреннее питание датчиков
+1047 | EBS electronic pressure control, axle 1 | EBS: электронное регулирование давления, ось 1
+1048 | EBS pneumatic back-up pressure control, axle 1 | EBS: резервное пневматическое управление, ось 1
+1049 | Brake pressure sensing, axle 1 | EBS: датчик тормозного давления, ось 1
+1050 | EBS electronic pressure control, axle 2 | EBS: электронное регулирование давления, ось 2
+1051 | EBS pneumatic back-up pressure control, axle 2 | EBS: резервное пневматическое управление, ось 2
+1052 | Brake pressure sensing, axle 2 | EBS: датчик тормозного давления, ось 2
+1053 | EBS electronic pressure control, axle 3 | EBS: электронное регулирование давления, ось 3
+1054 | EBS pneumatic back-up pressure control, axle 3 | EBS: резервное пневматическое управление, ось 3
+1055 | Brake pressure sensing, axle 3 | EBS: датчик тормозного давления, ось 3
+1056 | EBS electronic pressure control, trailer control | EBS: электронное регулирование давления, управление прицепом
+1057 | EBS pneumatic back-up pressure control, trailer control | EBS: резервное пневматическое управление, управление прицепом
+1058 | Brake pressure sensing, trailer control | EBS: датчик тормозного давления, управление прицепом
+1059 | Axle load sensor | Датчик нагрузки на ось
+1060 | Brake lining wear sensor, axle 1 left | Датчик износа тормозных накладок: ось 1, левый
+1061 | Brake lining wear sensor, axle 1 right | Датчик износа тормозных накладок: ось 1, правый
+1062 | Brake lining wear sensor, axle 2 left | Датчик износа тормозных накладок: ось 2, левый
+1063 | Brake lining wear sensor, axle 2 right | Датчик износа тормозных накладок: ось 2, правый
+1064 | Brake lining wear sensor, axle 3 left | Датчик износа тормозных накладок: ось 3, левый
+1065 | Brake lining wear sensor, axle 3 right | Датчик износа тормозных накладок: ось 3, правый
+1066 | Brake signal transmitter | Датчик тормозного сигнала (тормозной кран)
+1067 | Brake signal sensor 1 | Датчик тормозного сигнала 1
+1068 | Brake signal sensor 2 | Датчик тормозного сигнала 2
+1069 | Tire dimension supervision | Контроль размерности шин
+1071 | Cooling fan drive output | Привод вентилятора: выход управления
+1072 | Compression brake output #1 | Компрессионный моторный тормоз: выход #1
+1073 | Compression brake output #2 | Компрессионный моторный тормоз: выход #2
+1074 | Exhaust brake output | Горный тормоз: выход управления
+1075 | Electric lift pump | Электрический подкачивающий насос
+1076 | Injection pump fuel control valve | ТНВД: клапан дозирования топлива
+1077 | Fuel injection pump controller | Блок управления ТНВД
+1078 | Injection pump speed/position sensor | ТНВД: датчик оборотов/положения
+1079 | Sensor supply voltage 1 (+5 V) | Напряжение питания датчиков 1 (+5 В)
+1080 | Sensor supply voltage 2 (+5 V) | Напряжение питания датчиков 2 (+5 В)
+1081 | Wait to start lamp | Лампа ожидания пуска (предпусковой подогрев)
+1087 | Service brake circuit 1 air pressure | Давление воздуха в контуре 1 рабочих тормозов
+1088 | Service brake circuit 2 air pressure | Давление воздуха в контуре 2 рабочих тормозов
+1089 | Auxiliary equipment supply pressure | Давление питания дополнительного оборудования
+1090 | Air suspension supply pressure | Давление питания пневмоподвески
+1112 | Compression brake output #3 | Компрессионный моторный тормоз: выход #3
+1121 | EBS brake switch | Выключатель тормоза EBS
+1127 | Turbocharger 1 boost pressure | Турбокомпрессор 1: давление наддува
+1128 | Turbocharger 2 boost pressure | Турбокомпрессор 2: давление наддува
+1131 | Intake manifold 2 temperature | Температура во впускном коллекторе 2
+1135 | Engine oil temperature 2 | Температура масла 2
+1136 | Engine ECU temperature | Температура блока управления двигателем
+1169 | Turbocharger 2 speed | Турбокомпрессор 2: частота вращения
+1172 | Turbocharger 1 compressor intake temperature | Турбокомпрессор 1: температура на входе компрессора
+1173 | Turbocharger 2 compressor intake temperature | Турбокомпрессор 2: температура на входе компрессора
+1176 | Turbocharger 1 compressor intake pressure | Турбокомпрессор 1: давление на входе компрессора
+1177 | Turbocharger 2 compressor intake pressure | Турбокомпрессор 2: давление на входе компрессора
+1180 | Turbocharger 1 turbine intake temperature | Турбокомпрессор 1: температура на входе турбины
+1181 | Turbocharger 2 turbine intake temperature | Турбокомпрессор 2: температура на входе турбины
+1184 | Turbocharger 1 turbine outlet temperature | Турбокомпрессор 1: температура на выходе турбины
+1185 | Turbocharger 2 turbine outlet temperature | Турбокомпрессор 2: температура на выходе турбины
+1188 | Turbocharger wastegate actuator 1 position | Клапан wastegate 1: положение привода
+1189 | Turbocharger wastegate actuator 2 position | Клапан wastegate 2: положение привода
+1192 | Turbocharger wastegate actuator control air pressure | Клапан wastegate: давление управляющего воздуха
+1208 | Oil filter intake pressure | Давление масла на входе фильтра
+1209 | Exhaust pressure 1 | Давление отработавших газов 1
+1231 | J1939 network #2 | Сеть J1939 #2
+1235 | J1939 network #3 | Сеть J1939 #3
+1239 | Fuel leakage 1 | Утечка топлива 1
+1240 | Fuel leakage 2 | Утечка топлива 2
+1268 | Ignition coil #1 | Катушка зажигания #1
+1269 | Ignition coil #2 | Катушка зажигания #2
+1270 | Ignition coil #3 | Катушка зажигания #3
+1271 | Ignition coil #4 | Катушка зажигания #4
+1272 | Ignition coil #5 | Катушка зажигания #5
+1273 | Ignition coil #6 | Катушка зажигания #6
+1292 | Ignition control module #1 | Модуль управления зажиганием #1
+1321 | Starter solenoid lockout relay driver circuit | Реле блокировки стартера: цепь управления
+1322 | Misfire, multiple cylinders | Пропуски воспламенения в нескольких цилиндрах
+1323 | Misfire, cylinder 1 | Пропуски воспламенения: цилиндр 1
+1324 | Misfire, cylinder 2 | Пропуски воспламенения: цилиндр 2
+1325 | Misfire, cylinder 3 | Пропуски воспламенения: цилиндр 3
+1326 | Misfire, cylinder 4 | Пропуски воспламенения: цилиндр 4
+1327 | Misfire, cylinder 5 | Пропуски воспламенения: цилиндр 5
+1328 | Misfire, cylinder 6 | Пропуски воспламенения: цилиндр 6
+1347 | Fuel pump pressurizing assembly 1 | ТНВД: нагнетательный узел 1
+1348 | Fuel pump pressurizing assembly 2 | ТНВД: нагнетательный узел 2
+1349 | Injector metering rail 2 pressure | Давление в топливной рампе 2
+1381 | Fuel supply pump intake pressure | Давление на входе топливоподкачивающего насоса
+1382 | Fuel filter (suction side) differential pressure | Перепад давления на топливном фильтре (сторона всасывания)
+1387 | Auxiliary pressure #1 | Дополнительное давление #1
+1388 | Auxiliary pressure #2 | Дополнительное давление #2
+1484 | Other ECUs have reported DTCs affecting operation | Другие блоки сообщили о неисправностях, влияющих на работу
+1485 | ECM main relay | Главное реле блока управления двигателем
+1620 | Tachograph performance | Тахограф: работоспособность
+1623 | Tachograph output shaft speed | Тахограф: обороты выходного вала
+1638 | Hydraulic temperature | Температура гидравлического масла
+1639 | Fan speed | Обороты вентилятора
+1659 | Engine coolant thermostat 1 | Термостат системы охлаждения 1
+1668 | J1939 network #4 | Сеть J1939 #4
+1693 | Turbocharger wastegate valve position | Клапан wastegate: положение
+1709 | Transmission controller power relay | Реле питания блока управления КПП
+1761 | DEF tank level (volume) | Мочевина (AdBlue): уровень в баке
+1807 | Steering wheel angle | Угол поворота рулевого колеса
+1808 | Yaw rate | Скорость рыскания
+1809 | Lateral acceleration | Поперечное ускорение
+1810 | Longitudinal acceleration | Продольное ускорение
+2000 | Source address 0 (Engine #1) | Адрес источника 0 (двигатель №1)
+2001 | Source address 1 (Engine #2) | Адрес источника 1 (двигатель №2)
+2002 | Source address 2 (Turbocharger) | Адрес источника 2 (турбокомпрессор)
+2003 | Source address 3 (Transmission #1) | Адрес источника 3 (КПП №1)
+2004 | Source address 4 (Transmission #2) | Адрес источника 4 (КПП №2)
+2005 | Source address 5 (Shift console, primary) | Адрес источника 5 (селектор КПП, основной)
+2006 | Source address 6 (Shift console, secondary) | Адрес источника 6 (селектор КПП, дополнительный)
+2007 | Source address 7 (Power takeoff, main or rear) | Адрес источника 7 (коробка отбора мощности, основная (задняя))
+2008 | Source address 8 (Axle, steering) | Адрес источника 8 (управляемая ось)
+2009 | Source address 9 (Axle, drive #1) | Адрес источника 9 (ведущая ось №1)
+2010 | Source address 10 (Axle, drive #2) | Адрес источника 10 (ведущая ось №2)
+2011 | Source address 11 (Brakes, system controller) | Адрес источника 11 (тормоза, блок ABS/EBS)
+2012 | Source address 12 (Brakes, steer axle) | Адрес источника 12 (тормоза управляемой оси)
+2013 | Source address 13 (Brakes, drive axle #1) | Адрес источника 13 (тормоза ведущей оси №1)
+2014 | Source address 14 (Brakes, drive axle #2) | Адрес источника 14 (тормоза ведущей оси №2)
+2015 | Source address 15 (Retarder, engine) | Адрес источника 15 (моторный ретардер)
+2016 | Source address 16 (Retarder, driveline) | Адрес источника 16 (трансмиссионный ретардер)
+2017 | Source address 17 (Cruise control) | Адрес источника 17 (круиз-контроль)
+2018 | Source address 18 (Fuel system) | Адрес источника 18 (топливная система)
+2019 | Source address 19 (Steering controller) | Адрес источника 19 (блок рулевого управления)
+2020 | Source address 20 (Suspension, steer axle) | Адрес источника 20 (подвеска управляемой оси)
+2021 | Source address 21 (Suspension, drive axle #1) | Адрес источника 21 (подвеска ведущей оси №1)
+2022 | Source address 22 (Suspension, drive axle #2) | Адрес источника 22 (подвеска ведущей оси №2)
+2023 | Source address 23 (Instrument cluster #1) | Адрес источника 23 (панель приборов №1)
+2024 | Source address 24 (Trip recorder) | Адрес источника 24 (регистратор поездок)
+2025 | Source address 25 (Climate control #1) | Адрес источника 25 (климат-контроль №1)
+2026 | Source address 26 (Alternator/charging system) | Адрес источника 26 (генератор / система зарядки)
+2027 | Source address 27 (Aerodynamic control) | Адрес источника 27 (управление аэродинамикой)
+2028 | Source address 28 (Vehicle navigation) | Адрес источника 28 (навигация)
+2029 | Source address 29 (Vehicle security) | Адрес источника 29 (охранная система)
+2030 | Source address 30 (Electrical system) | Адрес источника 30 (электросистема)
+2031 | Source address 31 (Starter system) | Адрес источника 31 (система пуска)
+2032 | Source address 32 (Tractor-trailer bridge #1) | Адрес источника 32 (интерфейс тягач-прицеп №1)
+2033 | Source address 33 (Body controller) | Адрес источника 33 (блок управления кузовом)
+2034 | Source address 34 (Auxiliary valve control) | Адрес источника 34 (управление вспомогательными клапанами)
+2035 | Source address 35 (Hitch control) | Адрес источника 35 (управление сцепным устройством)
+2036 | Source address 36 (Power takeoff, front or secondary) | Адрес источника 36 (коробка отбора мощности, передняя (дополнительная))
+2037 | Source address 37 (Off-vehicle gateway) | Адрес источника 37 (внешний шлюз)
+2038 | Source address 38 (Virtual terminal, in cab) | Адрес источника 38 (виртуальный терминал в кабине)
+2039 | Source address 39 (Management computer #1) | Адрес источника 39 (бортовой компьютер №1)
+2040 | Source address 40 (Cab display #1) | Адрес источника 40 (дисплей кабины №1)
+2041 | Source address 41 (Exhaust retarder, engine #1) | Адрес источника 41 (горный тормоз, двигатель №1)
+2042 | Source address 42 (Headway controller) | Адрес источника 42 (контроль дистанции)
+2043 | Source address 43 (On-board diagnostic unit) | Адрес источника 43 (блок бортовой диагностики)
+2044 | Source address 44 (Exhaust retarder, engine #2) | Адрес источника 44 (горный тормоз, двигатель №2)
+2045 | Source address 45 (Endurance braking system) | Адрес источника 45 (система вспомогательного торможения)
+2046 | Source address 46 (Hydraulic pump controller) | Адрес источника 46 (блок гидронасоса)
+2047 | Source address 47 (Suspension, system controller #1) | Адрес источника 47 (блок подвески №1)
+2048 | Source address 48 (Pneumatic system controller) | Адрес источника 48 (блок пневмосистемы)
+2049 | Source address 49 (Cab controller, primary) | Адрес источника 49 (блок кабины, основной)
+2050 | Source address 50 (Cab controller, secondary) | Адрес источника 50 (блок кабины, дополнительный)
+2051 | Source address 51 (Tire pressure controller) | Адрес источника 51 (блок контроля давления в шинах)
+2052 | Source address 52 (Ignition control module #1) | Адрес источника 52 (модуль зажигания №1)
+2053 | Source address 53 (Ignition control module #2) | Адрес источника 53 (модуль зажигания №2)
+2054 | Source address 54 (Seat control #1) | Адрес источника 54 (управление сиденьем №1)
+2055 | Source address 55 (Lighting, operator controls) | Адрес источника 55 (органы управления освещением)
+2056 | Source address 56 (Rear axle steering controller #1) | Адрес источника 56 (блок управления задней поворотной осью №1)
+2057 | Source address 57 (Water pump controller) | Адрес источника 57 (блок водяного насоса)
+2058 | Source address 58 (Climate control #2) | Адрес источника 58 (климат-контроль №2)
+2059 | Source address 59 (Transmission display, primary) | Адрес источника 59 (дисплей КПП, основной)
+2060 | Source address 60 (Transmission display, secondary) | Адрес источника 60 (дисплей КПП, дополнительный)
+2061 | Source address 61 (Exhaust emission controller) | Адрес источника 61 (блок управления нейтрализацией ОГ)
+2062 | Source address 62 (Vehicle dynamic stability controller) | Адрес источника 62 (блок курсовой устойчивости)
+2063 | Source address 63 (Oil sensor) | Адрес источника 63 (датчик масла)
+2064 | Source address 64 (Suspension, system controller #2) | Адрес источника 64 (блок подвески №2)
+2065 | Source address 65 (Information system controller #1) | Адрес источника 65 (блок информационной системы №1)
+2066 | Source address 66 (Ramp control) | Адрес источника 66 (управление пандусом)
+2067 | Source address 67 (Clutch/converter unit) | Адрес источника 67 (блок сцепления/гидротрансформатора)
+2068 | Source address 68 (Auxiliary heater #1) | Адрес источника 68 (автономный отопитель №1)
+2069 | Source address 69 (Auxiliary heater #2) | Адрес источника 69 (автономный отопитель №2)
+2070 | Source address 70 (Engine valve controller) | Адрес источника 70 (блок управления клапанами двигателя)
+2071 | Source address 71 (Chassis controller #1) | Адрес источника 71 (блок шасси №1)
+2072 | Source address 72 (Chassis controller #2) | Адрес источника 72 (блок шасси №2)
+2073 | Source address 73 (Propulsion battery charger) | Адрес источника 73 (зарядное устройство тяговой батареи)
+2074 | Source address 74 (Communications unit, cellular) | Адрес источника 74 (модуль сотовой связи)
+2075 | Source address 75 (Communications unit, satellite) | Адрес источника 75 (модуль спутниковой связи)
+2076 | Source address 76 (Communications unit, radio) | Адрес источника 76 (модуль радиосвязи)
+2077 | Source address 77 (Steering column unit) | Адрес источника 77 (блок рулевой колонки)
+2078 | Source address 78 (Fan drive controller) | Адрес источника 78 (блок привода вентилятора)
+2079 | Source address 79 (Seat control #2) | Адрес источника 79 (управление сиденьем №2)
+2080 | Source address 80 (Parking brake controller) | Адрес источника 80 (блок стояночного тормоза)
+2081 | Source address 81 (Aftertreatment #1 gas intake sensor) | Адрес источника 81 (датчик газов на входе системы нейтрализации №1)
+2082 | Source address 82 (Aftertreatment #1 gas outlet sensor) | Адрес источника 82 (датчик газов на выходе системы нейтрализации №1)
+2083 | Source address 83 (Safety restraint system) | Адрес источника 83 (система пассивной безопасности)
+2084 | Source address 84 (Cab display #2) | Адрес источника 84 (дисплей кабины №2)
+2085 | Source address 85 (DPF controller) | Адрес источника 85 (блок сажевого фильтра)
+2086 | Source address 86 (Aftertreatment #2 gas intake sensor) | Адрес источника 86 (датчик газов на входе системы нейтрализации №2)
+2087 | Source address 87 (Aftertreatment #2 gas outlet sensor) | Адрес источника 87 (датчик газов на выходе системы нейтрализации №2)
+2088 | Source address 88 (Safety restraint system #2) | Адрес источника 88 (система пассивной безопасности №2)
+2089 | Source address 89 (Atmospheric sensor) | Адрес источника 89 (атмосферный датчик)
+2090 | Source address 90 (Powertrain control module) | Адрес источника 90 (блок управления силовым агрегатом)
+2091 | Source address 91 (Power systems manager) | Адрес источника 91 (блок управления энергосистемой)
+2348 | High beam headlights | Фары дальнего света
+2350 | Low beam headlights | Фары ближнего света
+2368 | Left turn signal lights | Левые указатели поворота
+2370 | Right turn signal lights | Правые указатели поворота
+2372 | Left stop light | Левый стоп-сигнал
+2374 | Right stop light | Правый стоп-сигнал
+2376 | Center stop light | Центральный стоп-сигнал
+2388 | Front fog lights | Передние противотуманные фары
+2390 | Rear fog lights | Задние противотуманные фонари
+2392 | Back-up light and alarm horn | Фонарь заднего хода и звуковой сигнал
+2404 | Running lights | Ходовые огни
+2434 | Exhaust manifold bank 1 temperature 1 | Температура в выпускном коллекторе (банк 1), датчик 1
+2580 | Hydraulic brake pressure, circuit 1 | Давление в гидроприводе тормозов, контур 1
+2581 | Hydraulic brake pressure, circuit 2 | Давление в гидроприводе тормозов, контур 2
+2602 | Hydraulic oil level | Уровень гидравлического масла
+2623 | Accelerator pedal 1 channel 2 | Педаль акселератора 1: канал 2
+2624 | Accelerator pedal 1 channel 3 | Педаль акселератора 1: канал 3
+2629 | Turbocharger 1 compressor outlet temperature | Турбокомпрессор 1: температура на выходе компрессора
+2630 | Charge air cooler outlet temperature | Интеркулер: температура на выходе
+2631 | Charge air cooler outlet pressure | Интеркулер: давление на выходе
+2632 | Charge air cooler bypass | Интеркулер: байпас
+2633 | VGT nozzle position | Турбина VGT: положение сопловых лопаток
+2659 | EGR mass flow rate | EGR: массовый расход газов
+2789 | Turbocharger 1 calculated turbine intake temperature | Турбокомпрессор 1: расчётная температура на входе турбины
+2790 | Turbocharger 1 calculated turbine outlet temperature | Турбокомпрессор 1: расчётная температура на выходе турбины
+2791 | EGR valve control | Клапан EGR: управление
+2795 | VGT actuator position | Турбина VGT: положение привода
+2797 | Injector group 1 | Форсунки: группа 1
+2798 | Injector group 2 | Форсунки: группа 2
+2807 | Fuel shutoff 2 control | Отсечка топлива 2: управление
+2900 | Transmission engine crank enable | КПП: разрешение пуска двигателя
+2931 | Hydraulic brake fluid level switch | Датчик уровня тормозной жидкости
+3027 | Transmission oil level high/low | КПП: уровень масла выше/ниже нормы
+3031 | DEF tank temperature | Мочевина (AdBlue): температура в баке
+3187 | Transmission shift console data link | КПП: линия связи с селектором
+3217 | Intake NOx sensor: percent oxygen | Датчик NOx на входе SCR: содержание O2
+3218 | Intake NOx sensor power in range | Датчик NOx на входе SCR: напряжение питания
+3222 | Intake NOx sensor heater (preliminary FMI) | Датчик NOx на входе SCR: нагреватель
+3224 | Intake NOx sensor (preliminary FMI) | Датчик NOx на входе SCR: собственная диагностика
+3227 | Outlet NOx sensor: percent oxygen | Датчик NOx на выходе SCR: содержание O2
+3228 | Outlet NOx sensor power in range | Датчик NOx на выходе SCR: напряжение питания
+3232 | Outlet NOx sensor heater (preliminary FMI) | Датчик NOx на выходе SCR: нагреватель
+3234 | Outlet NOx sensor (preliminary FMI) | Датчик NOx на выходе SCR: собственная диагностика
+3236 | Aftertreatment exhaust gas mass flow rate | Массовый расход отработавших газов
+3241 | Aftertreatment exhaust temperature 1 | Температура ОГ 1 (система нейтрализации)
+3242 | DPF intake temperature | Сажевый фильтр (DPF): температура на входе
+3245 | Aftertreatment exhaust temperature 3 | Температура ОГ 3 (система нейтрализации)
+3246 | DPF outlet temperature | Сажевый фильтр (DPF): температура на выходе
+3249 | Aftertreatment exhaust temperature 2 | Температура ОГ 2 (система нейтрализации)
+3250 | DPF intermediate temperature | Сажевый фильтр (DPF): промежуточная температура
+3358 | EGR intake pressure | EGR: давление на входе
+3359 | Transmission oil filter restriction switch | КПП: датчик засорения масляного фильтра
+3360 | DEF controller | Мочевина (AdBlue): блок управления
+3361 | DEF dosing unit | Мочевина (AdBlue): дозирующий модуль
+3362 | DEF dosing unit input lines | Мочевина (AdBlue): входные магистрали дозирующего модуля
+3363 | DEF tank heater | Мочевина (AdBlue): подогрев бака
+3364 | DEF tank quality | Мочевина (AdBlue): качество в баке
+3464 | Throttle actuator 1 control command | Дроссельная заслонка 1: управление приводом
+3468 | Fuel temperature 2 | Температура топлива 2
+3471 | Aftertreatment fuel pressure control actuator | Топливо системы нейтрализации: регулятор давления
+3472 | Aftertreatment air pressure control actuator | Система нейтрализации: привод регулятора давления воздуха
+3473 | Aftertreatment failed to ignite | Система нейтрализации: нет воспламенения
+3479 | Aftertreatment fuel pressure 1 control | Топливо системы нейтрализации: управление давлением 1
+3480 | Aftertreatment fuel pressure 1 | Топливо системы нейтрализации: давление 1
+3482 | Aftertreatment fuel enable actuator | Топливо системы нейтрализации: отсечной клапан
+3484 | Aftertreatment ignition | Система нейтрализации: зажигание
+3485 | Aftertreatment supply air pressure | Система нейтрализации: давление подаваемого воздуха
+3486 | Aftertreatment purge air pressure | Система нейтрализации: давление продувочного воздуха
+3487 | Aftertreatment air pressure control | Система нейтрализации: регулирование давления воздуха
+3488 | Aftertreatment air pressure actuator position | Система нейтрализации: положение привода давления воздуха
+3490 | Aftertreatment purge air actuator | Система нейтрализации: привод продувочного воздуха
+3491 | Aftertreatment atomization air actuator | Система нейтрализации: привод воздуха распыления
+3492 | Aftertreatment air system relay | Система нейтрализации: реле воздушной системы
+3509 | Sensor supply voltage 1 | Напряжение питания датчиков 1
+3510 | Sensor supply voltage 2 | Напряжение питания датчиков 2
+3511 | Sensor supply voltage 3 | Напряжение питания датчиков 3
+3512 | Sensor supply voltage 4 | Напряжение питания датчиков 4
+3513 | Sensor supply voltage 5 | Напряжение питания датчиков 5
+3514 | Sensor supply voltage 6 | Напряжение питания датчиков 6
+3515 | DEF temperature 2 | Мочевина (AdBlue): температура 2
+3516 | DEF concentration | Мочевина (AdBlue): концентрация
+3517 | DEF tank level | Мочевина (AdBlue): высота уровня в баке
+3518 | DEF conductivity | Мочевина (AdBlue): электропроводность
+3521 | DEF property | Мочевина (AdBlue): свойства жидкости
+3533 | Transmission oil level switch | КПП: датчик уровня масла
+3541 | Brake light relay | Реле стоп-сигналов
+3549 | Oil filter outlet pressure | Давление масла на выходе фильтра
+3556 | Hydrocarbon doser 1 | Дозатор топлива HC 1
+3562 | Intake manifold 2 pressure | Давление во впускном коллекторе 2
+3563 | Intake manifold 1 absolute pressure | Абсолютное давление во впускном коллекторе 1
+3585 | Engine emergency shutdown switch | Выключатель аварийной остановки двигателя
+3597 | ECU power output supply voltage #1 | Выходное напряжение питания блока #1
+3598 | ECU power output supply voltage #2 | Выходное напряжение питания блока #2
+3599 | ECU power output supply voltage #3 | Выходное напряжение питания блока #3
+3609 | DPF intake pressure | Сажевый фильтр (DPF): давление на входе
+3610 | DPF outlet pressure | Сажевый фильтр (DPF): давление на выходе
+3672 | EGR cooler bypass actuator position | Байпас охладителя EGR: положение привода
+3673 | Throttle valve 2 position | Дроссельная заслонка 2: положение
+3675 | Turbocharger compressor bypass actuator 1 position | Перепуск компрессора: положение привода 1
+3695 | Regeneration inhibit switch | Выключатель запрета регенерации
+3696 | Regeneration force switch | Выключатель принудительной регенерации
+3697 | DPF lamp | Лампа сажевого фильтра (DPF)
+3698 | Exhaust system high temperature lamp | Лампа высокой температуры выпуска
+3719 | DPF soot load | Сажевый фильтр (DPF): загрузка сажей
+3720 | DPF ash load | Сажевый фильтр (DPF): загрузка золой
+3721 | DPF time since last active regeneration | Сажевый фильтр (DPF): время после последней регенерации
+3749 | Engine overcooled | Переохлаждение двигателя
+3750 | DPF conditions not met for active regeneration | Сажевый фильтр (DPF): условия для регенерации не выполнены
+3823 | Torque converter oil outlet temperature | КПП: температура масла на выходе гидротрансформатора
+3825 | Transmission output speed 2 | КПП: обороты выходного вала (датчик 2)
+3936 | DPF system | Система сажевого фильтра (DPF)
+4076 | Engine coolant temperature 2 | Температура охлаждающей жидкости 2
+4077 | Aftertreatment fuel pressure 2 | Топливо системы нейтрализации: давление 2
+4094 | NOx limits exceeded: insufficient DEF quality | Превышение NOx: низкое качество мочевины
+4095 | NOx limits exceeded: interrupted DEF dosing | Превышение NOx: прерывание дозирования мочевины
+4096 | NOx limits exceeded: empty DEF tank | Превышение NOx: пустой бак мочевины
+4097 | Aftertreatment fuel drain actuator | Топливо системы нейтрализации: клапан слива
+4192 | Fuel filter water level sensor | Датчик уровня воды в топливном фильтре
+4201 | Engine speed 1 | Обороты двигателя (датчик 1)
+4202 | Engine speed 3 | Обороты двигателя (датчик 3)
+4218 | Transmission shift rail 1 position | КПП: положение штока 1
+4219 | Transmission shift rail 2 position | КПП: положение штока 2
+4220 | Transmission shift rail 3 position | КПП: положение штока 3
+4227 | Crankcase breather oil separator | Маслоотделитель вентиляции картера
+4228 | VGT actuator temperature | Привод турбины VGT: температура
+4229 | Retarder electromagnetic coil 1 | Электромагнитный ретардер: катушка 1
+4230 | Retarder electromagnetic coil 2 | Электромагнитный ретардер: катушка 2
+4231 | Retarder electromagnetic coil 3 | Электромагнитный ретардер: катушка 3
+4232 | Retarder electromagnetic coil 4 | Электромагнитный ретардер: катушка 4
+4257 | Injector group 3 | Форсунки: группа 3
+4334 | DEF doser absolute pressure | Мочевина (AdBlue): давление дозирования
+4335 | SCR dosing air assist pressure | Мочевина (AdBlue): давление воздуха распыления
+4336 | SCR dosing air assist valve | Мочевина (AdBlue): клапан подачи воздуха
+4337 | DEF doser temperature | Мочевина (AdBlue): температура дозатора
+4340 | DEF line heater 1 state | Мочевина (AdBlue): подогрев магистрали 1 (состояние)
+4342 | DEF line heater 2 state | Мочевина (AdBlue): подогрев магистрали 2 (состояние)
+4344 | DEF line heater 3 state | Мочевина (AdBlue): подогрев магистрали 3 (состояние)
+4354 | DEF line heater 1 | Мочевина (AdBlue): подогрев магистрали 1
+4355 | DEF line heater 2 | Мочевина (AdBlue): подогрев магистрали 2
+4356 | DEF line heater 3 | Мочевина (AdBlue): подогрев магистрали 3
+4357 | DEF line heater 4 | Мочевина (AdBlue): подогрев магистрали 4
+4358 | SCR differential pressure | Нейтрализатор SCR: перепад давления
+4360 | SCR intake temperature | Нейтрализатор SCR: температура на входе
+4363 | SCR outlet temperature | Нейтрализатор SCR: температура на выходе
+4374 | DEF pump motor speed | Мочевина (AdBlue): обороты насоса
+4375 | DEF pump drive percentage | Мочевина (AdBlue): управление насосом
+4376 | DEF dosing unit diverter (return) valve | Мочевина (AdBlue): клапан реверса (возврата)
+4750 | EGR cooler intake temperature | Охладитель EGR: температура на входе
+4752 | EGR cooler efficiency | Охладитель EGR: эффективность
+4765 | DOC intake temperature | Окислительный нейтрализатор (DOC): температура на входе
+4766 | DOC outlet temperature | Окислительный нейтрализатор (DOC): температура на выходе
+4767 | DOC differential pressure | Окислительный нейтрализатор (DOC): перепад давления
+4792 | SCR system | Система SCR
+4794 | SCR system missing | Нейтрализатор SCR отсутствует
+4795 | DPF missing | Сажевый фильтр (DPF) отсутствует
+4796 | DOC missing | Окислительный нейтрализатор (DOC) отсутствует
+5018 | DOC system | Система окислительного нейтрализатора (DOC)
+5019 | EGR outlet pressure | EGR: давление на выходе
+5125 | Sensor supply voltage 7 | Напряжение питания датчиков 7
+5126 | Sensor supply voltage 8 | Напряжение питания датчиков 8
+5245 | DEF tank low level indicator | Мочевина (AdBlue): индикатор низкого уровня
+5285 | Charge air cooler efficiency | Интеркулер: эффективность
+5298 | DOC conversion efficiency | Окислительный нейтрализатор (DOC): эффективность
+5319 | DPF incomplete regeneration | Сажевый фильтр (DPF): неполная регенерация
+5324 | Glow plug 1 | Свеча накаливания 1
+5325 | Glow plug 2 | Свеча накаливания 2
+5326 | Glow plug 3 | Свеча накаливания 3
+5327 | Glow plug 4 | Свеча накаливания 4
+5328 | Glow plug 5 | Свеча накаливания 5
+5329 | Glow plug 6 | Свеча накаливания 6
+5330 | Glow plug 7 | Свеча накаливания 7
+5331 | Glow plug 8 | Свеча накаливания 8
+5357 | Fuel injection quantity error, multiple cylinders | Ошибка цикловой подачи в нескольких цилиндрах
+5392 | DEF dosing unit loss of prime | Мочевина (AdBlue): потеря заполнения дозирующего модуля
+5393 | EGR cooler bypass actuator | Байпас охладителя EGR: привод
+5394 | DEF doser valve | Мочевина (AdBlue): дозирующий клапан (форсунка)
+5396 | Crankcase ventilation hose disconnected | Шланг вентиляции картера отсоединён
+5397 | DPF regeneration too frequent | Сажевый фильтр (DPF): слишком частая регенерация
+5418 | Fuel actuator 1 | Топливный регулятор 1
+5419 | Throttle actuator 1 | Дроссельная заслонка 1: привод
+5420 | Turbocharger compressor bypass actuator 1 | Перепуск компрессора: привод 1
+5421 | Turbocharger 1 wastegate actuator 1 | Турбокомпрессор 1: привод клапана wastegate
+5441 | Fuel injection timing error, multiple cylinders | Ошибка момента впрыска в нескольких цилиндрах
+5442 | Fuel injection pressure error, multiple cylinders | Ошибка давления впрыска в нескольких цилиндрах
+5443 | Hydrocarbon dosing system | Система дозирования топлива HC
+5456 | Hydrocarbon doser intake fuel temperature | Дозатор топлива HC: температура топлива
+5484 | Fan clutch 2 output driver | Муфта вентилятора 2: выход управления
+5491 | DEF line heater relay 1 | Мочевина (AdBlue): реле подогрева магистралей 1
+5541 | Turbocharger 1 turbine outlet pressure | Турбокомпрессор 1: давление на выходе турбины
+5571 | Common rail pressure relief valve | Предохранительный клапан топливной рампы
+5584 | Fuel filter degradation | Засорение топливного фильтра
+5585 | Injector metering rail 1 cranking pressure | Давление в топливной рампе при пуске
+5614 | Transmission clutch coarse engagement actuator | Сцепление: привод грубого включения
+5615 | Transmission clutch fine engagement actuator | Сцепление: привод точного включения
+5616 | Transmission clutch coarse disengagement actuator | Сцепление: привод грубого выключения
+5617 | Transmission clutch fine disengagement actuator | Сцепление: привод точного выключения
+5618 | Transmission gear shift cylinder 1 actuator 1 | КПП: цилиндр переключения 1, привод 1
+5619 | Transmission gear shift cylinder 1 actuator 2 | КПП: цилиндр переключения 1, привод 2
+5620 | Transmission gear shift cylinder 2 actuator 1 | КПП: цилиндр переключения 2, привод 1
+5621 | Transmission gear shift cylinder 2 actuator 2 | КПП: цилиндр переключения 2, привод 2
+5622 | Transmission splitter engagement system | КПП: система включения делителя
+5623 | Transmission range engagement system | КПП: система включения демультипликатора
+5625 | Exhaust pressure regulator bank 1 position | Регулятор давления в выпуске (банк 1): положение
+5656 | Retarder coolant outlet temperature | Ретардер: температура охлаждающей жидкости на выходе
+5706 | DEF pump heater | Мочевина (AdBlue): подогрев насоса
+5742 | DPF temperature sensor module | Сажевый фильтр (DPF): модуль датчиков температуры
+5743 | SCR temperature sensor module | Нейтрализатор SCR: модуль датчиков температуры
+5745 | DEF dosing unit heater | Мочевина (AdBlue): подогрев дозирующего модуля
+5746 | DEF dosing unit heater relay | Мочевина (AdBlue): реле подогрева дозирующего модуля
+5758 | Intake NOx sensor power supply | Датчик NOx на входе SCR: цепь питания
+5759 | Outlet NOx sensor power supply | Датчик NOx на выходе SCR: цепь питания
+5798 | DEF dosing unit heater temperature | Мочевина (AdBlue): температура подогрева дозирующего модуля
+5829 | EGR valve position error | Клапан EGR: ошибка положения
+5835 | Particulate matter (PM) sensor | Датчик твёрдых частиц (PM)
+5838 | EGR valve malfunction | Клапан EGR: неисправность
+5900 | Transmission pressure control solenoid 1 | КПП: соленоид регулирования давления 1
+5901 | Transmission pressure control solenoid 2 | КПП: соленоид регулирования давления 2
+5902 | Transmission pressure control solenoid 3 | КПП: соленоид регулирования давления 3
+5903 | Transmission pressure control solenoid 4 | КПП: соленоид регулирования давления 4
+5904 | Transmission pressure control solenoid 5 | КПП: соленоид регулирования давления 5
+5905 | Transmission pressure control solenoid 6 | КПП: соленоид регулирования давления 6
+5906 | Transmission pressure control solenoid 7 | КПП: соленоид регулирования давления 7
+5907 | Transmission pressure control solenoid 8 | КПП: соленоид регулирования давления 8
+5908 | Transmission shift solenoid 1 | КПП: соленоид переключения 1
+5909 | Transmission shift solenoid 2 | КПП: соленоид переключения 2
+5910 | Transmission shift solenoid 3 | КПП: соленоид переключения 3
+5911 | Transmission shift solenoid 4 | КПП: соленоид переключения 4
+5912 | Transmission ECU temperature | КПП: температура блока управления
+5913 | Transmission oil temperature 2 | КПП: температура масла 2
+5927 | Engine coolant pump | Насос охлаждающей жидкости
+5928 | EGR valve control 2 | Клапан EGR: управление 2
+5965 | DEF control module relay | Мочевина (AdBlue): реле блока управления
+5966 | DEF control module power supply 1 | Мочевина (AdBlue): питание блока управления 1
+6304 | Brake switch and accelerator pedal position incompatible | Одновременно нажаты педали тормоза и акселератора
+6323 | Fuel supply pump | Топливоподкачивающий насос
+6650 | Throttle valve 1 position 2 | Дроссельная заслонка 1: положение (датчик 2)
+6802 | DEF dosing system frozen | Мочевина (AdBlue): система дозирования замёрзла
+7030 | Aftertreatment control module (ACM) | Блок управления системой нейтрализации (ACM)
+7107 | DEF pump | Мочевина (AdBlue): насос
+8159 | Engine oil pressure switch | Датчик-выключатель давления масла

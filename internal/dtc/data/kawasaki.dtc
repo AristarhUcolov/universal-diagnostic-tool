@@ -1,0 +1,34 @@
+# Kawasaki motorcycle fuel injection self-diagnosis codes (KDS, about
+# 2004-2015): the two-digit service codes the dashboard shows in
+# self-diagnosis mode and the service manuals list. Not every code exists
+# on every model.
+# Format: CODE | English | Russian
+11 | Main throttle sensor | Основной датчик положения дроссельной заслонки
+12 | Inlet air pressure sensor | Датчик давления воздуха во впуске
+13 | Inlet air temperature sensor | Датчик температуры воздуха на впуске
+14 | Water (coolant) temperature sensor | Датчик температуры охлаждающей жидкости
+15 | Atmospheric pressure sensor | Датчик атмосферного давления
+21 | Crankshaft sensor | Датчик положения коленчатого вала
+23 | Camshaft position sensor | Датчик положения распределительного вала
+24 | Speed sensor | Датчик скорости
+25 | Gear position switch | Датчик включённой передачи
+31 | Vehicle-down (tip-over) sensor | Датчик опрокидывания
+32 | Subthrottle sensor | Датчик положения вспомогательной дроссельной заслонки
+33 | Oxygen sensor | Кислородный датчик
+34 | Exhaust butterfly valve actuator sensor | Датчик привода заслонки выпуска
+35 | Immobiliser amplifier | Усилитель иммобилайзера
+36 | Blank key detected (immobiliser) | Обнаружен неизвестный ключ (иммобилайзер)
+39 | Control unit communication error | Ошибка связи блока управления
+41 | Fuel injector, cylinder 1 | Форсунка цилиндра 1
+42 | Fuel injector, cylinder 2 | Форсунка цилиндра 2
+43 | Fuel injector, cylinder 3 | Форсунка цилиндра 3
+44 | Fuel injector, cylinder 4 | Форсунка цилиндра 4
+51 | Stick coil, cylinder 1 | Катушка зажигания цилиндра 1
+52 | Stick coil, cylinder 2 | Катушка зажигания цилиндра 2
+53 | Stick coil, cylinder 3 | Катушка зажигания цилиндра 3
+54 | Stick coil, cylinder 4 | Катушка зажигания цилиндра 4
+56 | Radiator fan relay | Реле вентилятора радиатора
+62 | Subthrottle valve actuator | Привод вспомогательной дроссельной заслонки
+63 | Exhaust butterfly valve actuator | Привод заслонки выпуска
+64 | Air switching valve | Клапан подачи вторичного воздуха
+67 | Oxygen sensor heater | Нагреватель кислородного датчика

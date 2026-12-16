@@ -26,6 +26,7 @@ var (
 	procWrite     = dll.NewProc("canWrite")
 	procReadWait  = dll.NewProc("canReadWait")
 	procNumChan   = dll.NewProc("canGetNumberOfChannels")
+	procOutputCtl = dll.NewProc("canSetBusOutputControl")
 	initOnce      sync.Once
 )
 
@@ -35,6 +36,8 @@ const (
 	msgExt      = 0x0004
 	msgErrFrame = 0x0020
 	errNoMsg    = -2
+	// canSetBusOutputControl driver types.
+	driverSilent = 1
 )
 
 func status(r uintptr) int32 { return int32(uint32(r)) }
@@ -44,8 +47,16 @@ type Bus struct {
 	h       int32
 	channel int
 	bitrate int
-	mu      sync.Mutex
+	// mu: a CANlib handle is used by one thread at a time. Reading waits
+	// in short slices, so that a frame to send (an ISO-TP flow control,
+	// say) never waits for a whole receive timeout.
+	mu     sync.Mutex
+	closed bool
+	silent bool
 }
+
+// readSlice is the longest a receive holds the handle.
+const readSlice = 5 * time.Millisecond
 
 // Channels returns the number of CANlib channels.
 func Channels() int {
@@ -59,7 +70,13 @@ func Channels() int {
 }
 
 // Open opens channel n at a bit rate.
-func Open(channel, bitrate int) (can.Bus, error) {
+func Open(channel, bitrate int) (can.Bus, error) { return open(channel, bitrate, false) }
+
+// OpenSilent opens channel n as a silent monitor (no frames, no
+// acknowledgements), to find the bit rate of a bus without disturbing it.
+func OpenSilent(channel, bitrate int) (can.Bus, error) { return open(channel, bitrate, true) }
+
+func open(channel, bitrate int, silent bool) (can.Bus, error) {
 	if err := dll.Load(); err != nil {
 		return nil, fmt.Errorf("kvaser: canlib32.dll not found (install Kvaser drivers): %w", err)
 	}
@@ -77,14 +94,27 @@ func Open(channel, bitrate int) (can.Bus, error) {
 		procClose.Call(uintptr(h))
 		return nil, fmt.Errorf("kvaser: canSetBusParams failed (%d)", status(r))
 	}
+	if silent {
+		if procOutputCtl.Find() != nil {
+			procClose.Call(uintptr(h))
+			return nil, can.ErrNoListen
+		}
+		if r, _, _ := procOutputCtl.Call(uintptr(h), driverSilent); status(r) < 0 {
+			procClose.Call(uintptr(h))
+			return nil, can.ErrNoListen
+		}
+	}
 	if r, _, _ := procBusOn.Call(uintptr(h)); status(r) < 0 {
 		procClose.Call(uintptr(h))
 		return nil, fmt.Errorf("kvaser: canBusOn failed (%d)", status(r))
 	}
-	return &Bus{h: h, channel: channel, bitrate: bitrate}, nil
+	return &Bus{h: h, channel: channel, bitrate: bitrate, silent: silent}, nil
 }
 
 func (b *Bus) Send(ctx context.Context, f can.Frame) error {
+	if b.silent {
+		return can.ErrNoListen
+	}
 	flags := uintptr(msgStd)
 	if f.Ext {
 		flags = msgExt
@@ -98,6 +128,10 @@ func (b *Bus) Send(ctx context.Context, f can.Frame) error {
 		p = uintptr(unsafe.Pointer(&data[0]))
 	}
 	b.mu.Lock()
+	if b.closed {
+		b.mu.Unlock()
+		return can.ErrClosed
+	}
 	r, _, _ := procWrite.Call(uintptr(b.h), uintptr(f.ID), p, uintptr(len(data)), flags)
 	b.mu.Unlock()
 	runtime.KeepAlive(data)
@@ -112,14 +146,31 @@ func (b *Bus) Recv(ctx context.Context, timeout time.Duration) (can.Frame, error
 	var dlc, flags uint32
 	var t uint32
 	var data [8]byte
-	b.mu.Lock()
-	r, _, _ := procReadWait.Call(uintptr(b.h), uintptr(unsafe.Pointer(&id)), uintptr(unsafe.Pointer(&data[0])),
-		uintptr(unsafe.Pointer(&dlc)), uintptr(unsafe.Pointer(&flags)), uintptr(unsafe.Pointer(&t)), uintptr(timeout/time.Millisecond))
-	b.mu.Unlock()
-	if s := status(r); s == errNoMsg {
-		return can.Frame{}, can.ErrTimeout
-	} else if s < 0 {
-		return can.Frame{}, fmt.Errorf("kvaser: canReadWait failed (%d)", s)
+	deadline := time.Now().Add(timeout)
+	for {
+		wait := min(max(time.Until(deadline), 0), readSlice)
+		b.mu.Lock()
+		if b.closed {
+			b.mu.Unlock()
+			return can.Frame{}, can.ErrClosed
+		}
+		r, _, _ := procReadWait.Call(uintptr(b.h), uintptr(unsafe.Pointer(&id)), uintptr(unsafe.Pointer(&data[0])),
+			uintptr(unsafe.Pointer(&dlc)), uintptr(unsafe.Pointer(&flags)), uintptr(unsafe.Pointer(&t)), uintptr(wait/time.Millisecond))
+		b.mu.Unlock()
+		s := status(r)
+		if s == errNoMsg {
+			if err := ctx.Err(); err != nil {
+				return can.Frame{}, err
+			}
+			if !time.Now().Before(deadline) {
+				return can.Frame{}, can.ErrTimeout
+			}
+			continue
+		}
+		if s < 0 {
+			return can.Frame{}, fmt.Errorf("kvaser: canReadWait failed (%d)", s)
+		}
+		break
 	}
 	if flags&msgErrFrame != 0 {
 		return can.Frame{}, can.ErrTimeout
@@ -140,6 +191,10 @@ func (b *Bus) Info() can.BusInfo {
 func (b *Bus) Close() error {
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	if b.closed {
+		return nil
+	}
+	b.closed = true
 	procBusOff.Call(uintptr(b.h))
 	procClose.Call(uintptr(b.h))
 	return nil

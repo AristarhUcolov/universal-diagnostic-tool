@@ -110,6 +110,7 @@ func IsSAE(code string) bool {
 func ApplyKWPStatus(d *DTC, status byte) {
 	d.Status = status
 	d.Flags = d.Flags[:0]
+	d.MIL, d.Active, d.Confirmed, d.Pending = false, false, false, false
 	if status&0x80 != 0 {
 		d.MIL = true
 		d.Flags = append(d.Flags, FlagMIL)
@@ -149,6 +150,13 @@ func ApplyUDSStatus(d *DTC, status byte) {
 		d.Flags = append(d.Flags, FlagHistory)
 	}
 }
+
+// UDSFault tells whether an ISO 14229 status byte describes a fault:
+// failed now or this cycle, pending, confirmed, failed since the last
+// clearing, or lighting the warning lamp. Units also list codes whose
+// tests simply have not run yet (status 0x10, 0x40, 0x50); those are
+// not faults and are not shown.
+func UDSFault(status byte) bool { return status&0xAF != 0 }
 
 // VAGCode converts a KW1281 five-digit fault code to text. Codes from
 // 16384 encode SAE P-codes: 16384 + 1024*first digit + remaining three

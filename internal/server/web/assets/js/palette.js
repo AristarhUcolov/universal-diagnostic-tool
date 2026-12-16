@@ -9,7 +9,7 @@ import {
 } from './app.js';
 import { groupName } from './pages/common.js';
 
-const needsCar = new Set(['dashboard', 'dtc', 'live', 'info', 'tests', 'checks', 'gauges', 'monitors', 'terminal']);
+const needsCar = new Set(['dashboard', 'scan', 'dtc', 'live', 'info', 'tests', 'checks', 'gauges', 'monitors', 'terminal']);
 const codeLike = /^([pcbu][0-9a-f]{4}|\d{3,5}|[0-9a-f]{4,6})$/i;
 
 let dlg = null;

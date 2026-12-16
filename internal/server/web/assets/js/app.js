@@ -16,13 +16,15 @@ import * as support from './pages/support.js';
 import * as checks from './pages/checks.js';
 import * as gauges from './pages/gauges.js';
 import * as monitors from './pages/monitors.js';
+import * as scan from './pages/scan.js';
+import * as garage from './pages/garage.js';
 import { startAlerts } from './alerts.js';
 import { openPalette } from './palette.js';
 import { releases } from './changelog.js';
-import { keyParams } from './pages/common.js';
+import { keyParams, forgetSupply, ecuName } from './pages/common.js';
 
-const pages = { connect, dashboard, dtc: dtcPage, live, info, tests, checks, gauges, monitors, terminal, bus, journal, reference, settings: settingsPage, support };
-const needsConnection = new Set(['dashboard', 'dtc', 'live', 'info', 'tests', 'checks', 'gauges', 'monitors', 'terminal']);
+const pages = { connect, dashboard, scan, dtc: dtcPage, live, info, tests, checks, gauges, monitors, terminal, bus, garage, journal, reference, settings: settingsPage, support };
+const needsConnection = new Set(['dashboard', 'scan', 'dtc', 'live', 'info', 'tests', 'checks', 'gauges', 'monitors', 'terminal']);
 
 // store is the shared state of the interface.
 export const store = {
@@ -56,10 +58,19 @@ export function currentECU() {
   return ecus.find(e => e.id === store.ecu) || ecus[0] || null;
 }
 
+// saveSettings sends only the changed fields: the server keeps the rest,
+// including what it changes itself (the last connection, the chosen
+// live values).
 export async function saveSettings(patch) {
   Object.assign(store.settings, patch);
-  store.settings = await api.post('/api/settings', store.settings);
   applyTheme();
+  store.settings = await api.post('/api/settings', patch);
+  applyTheme();
+}
+
+// reloadSettings fetches the settings the server changed by itself.
+async function reloadSettings() {
+  try { store.settings = await api.get('/api/settings'); } catch (e) { /* keep the old copy */ }
 }
 
 // autoPoll starts polling ids when nothing is polled yet, so that a page
@@ -120,7 +131,7 @@ function updateHeader() {
   if (s.state === 'connected') {
     pill.classList.add('ok');
     const e = currentECU();
-    text.textContent = [s.adapter, e ? e.desc.name : '', e ? e.desc.protocol : ''].filter(Boolean).join(' · ');
+    text.textContent = [s.adapter, ecuName(e), e ? e.desc.protocol : ''].filter(Boolean).join(' · ');
   } else if (s.state === 'connecting') {
     pill.classList.add('busy');
     text.textContent = t('conn.connecting') + ' ' + ((s.progress || []).slice(-1)[0] || '');
@@ -423,8 +434,11 @@ function startEvents() {
       if (s.ecus && !s.ecus.find(e => e.id === store.ecu)) store.ecu = s.ecus[0].id;
       updateHeader();
       emit('status', s);
+      if (was !== s.state && s.state === 'connecting') { reloadSettings(); forgetSupply(); }
       if (was !== s.state && (s.state === 'connected' || was === 'connected')) {
-        if (s.state === 'connected' && currentPage === 'connect') location.hash = '#/dashboard';
+        // A CAN monitor session has no control unit: its page is the bus.
+        const home = (s.ecus || []).length ? '#/dashboard' : (s.canBus ? '#/bus' : '#/dashboard');
+        if (s.state === 'connected' && currentPage === 'connect') location.hash = home;
         else route();
       } else if (s.state === 'connected' && wasUnits !== (s.ecus || []).map(e => e.id).join()) {
         route();

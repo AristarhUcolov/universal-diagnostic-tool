@@ -15,12 +15,14 @@ export function render(view) {
   const startBtn = el('button.primary');
   let on = false;
   const sendBox = el('div.row');
-  if (store.settings.expert) {
+  // An ELM327 that listens with AT MA cannot send frames.
+  if (store.settings.expert && !store.status.busListenOnly) {
     const inp = el('input', { placeholder: t('bus.sendPh'), size: 28, style: { fontFamily: 'var(--mono)' } });
     const b = el('button', t('common.send'));
     b.onclick = () => busy(b, async () => { await api.post('/api/monitor/send', { frame: inp.value.trim() }); toast('→ ' + inp.value, 'good'); });
     sendBox.append(el('span.muted.small', t('bus.send') + ':'), inp, b);
   }
+  if (store.status.busListenOnly) view.append(el('p.muted.small', t('bus.listenOnly')));
   view.append(el('div.card', el('div.row', startBtn, filter, sendBox),
     el('div.table-wrap', { style: { marginTop: '10px' } }, el('table.bus-table',
       el('thead', el('tr', el('th', t('bus.id')), el('th', t('bus.len')), el('th', t('bus.data')), el('th', 'ASCII'),
@@ -42,6 +44,13 @@ export function render(view) {
     const bytes = e.data.split(' ').filter(Boolean);
     return bytes.map((b, i) => el((e.changed / Math.pow(2, i)) % 2 >= 1 ? 'span.ch' : 'span', b + ' '));
   }
+
+  // The filter applies at once to every row, also to identifiers that
+  // do not change (only changed ones arrive with each update).
+  filter.oninput = () => {
+    const f = filter.value.trim().toUpperCase();
+    for (const r of rows.values()) r.tr.classList.toggle('hidden', !!f && !r.id.includes(f));
+  };
 
   const unsub = subscribe('can', entries => {
     const f = filter.value.trim().toUpperCase();

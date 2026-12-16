@@ -1,0 +1,1065 @@
+# SAE J1587 (revised February 2002) identifiers, read from the standard's tables:
+# M message identifiers (Table 1), P parameters (Appendix A), S subsystems
+# (Table 6; "*" = common to all units, else the units the list belongs to),
+# F failure modes (Table 7). Format: kind, [units,] number, English name, then
+# " | " and the Russian name. Names only: scaling is in params.go.
+M 128 Engine #1 | Двигатель #1
+M 129 Turbocharger | Турбокомпрессор
+M 130 Transmission | Коробка передач
+M 131 Power Takeoff | Коробка отбора мощности
+M 132 Axle, Power Unit | Мост тягача
+M 133 Axle, Trailer #1 | Мост прицепа #1
+M 134 Axle, Trailer #2 | Мост прицепа #2
+M 135 Axle, Trailer #3 | Мост прицепа #3
+M 136 Brakes, Power Unit | Тормоза тягача (ABS)
+M 137 Brakes, Trailer #1 | Тормоза прицепа #1
+M 138 Brakes, Trailer #2 | Тормоза прицепа #2
+M 139 Brakes, Trailer #3 | Тормоза прицепа #3
+M 140 Instrument Cluster | Панель приборов
+M 141 Trip Recorder | Регистратор поездок
+M 142 Vehicle Management System | Система управления автомобилем
+M 143 Fuel System | Топливная система
+M 144 Cruise Control | Круиз-контроль
+M 145 Road Speed Indicator | Указатель скорости
+M 146 Cab Climate Control | Климат-контроль кабины
+M 147 Cargo Refrigeration/Heating, Trailer #1 | Холодильник и отопитель груза, прицеп #1
+M 148 Cargo Refrigeration/Heating, Trailer #2 | Холодильник и отопитель груза, прицеп #2
+M 149 Cargo Refrigeration/Heating, Trailer #3 | Холодильник и отопитель груза, прицеп #3
+M 150 Suspension, Power Unit | Подвеска тягача
+M 151 Suspension, Trailer #1 | Подвеска прицепа #1
+M 152 Suspension, Trailer #2 | Подвеска прицепа #2
+M 153 Suspension, Trailer #3 | Подвеска прицепа #3
+M 154 Diagnostic Systems, Power Unit | Системы диагностики тягача
+M 155 Diagnostic Systems, Trailer #1 | Системы диагностики прицепа #1
+M 156 Diagnostic Systems, Trailer #2 | Системы диагностики прицепа #2
+M 157 Diagnostic Systems, Trailer #3 | Системы диагностики прицепа #3
+M 158 Electrical Charging System | Система зарядки
+M 159 Proximity Detector, Front | Датчик препятствий спереди
+M 160 Proximity Detector, Rear | Датчик препятствий сзади
+M 161 Aerodynamic Control Unit | Блок аэродинамики
+M 162 Vehicle Navigation Unit | Навигационный блок
+M 163 Vehicle Security | Охранная система
+M 164 Multiplex | Мультиплексная система
+M 165 Communication Unit--Ground | Блок наземной связи
+M 166 Tires, Power Unit | Шины тягача
+M 167 Tires, Trailer #1 | Шины прицепа #1
+M 168 Tires, Trailer #2 | Шины прицепа #2
+M 169 Tires, Trailer #3 | Шины прицепа #3
+M 170 Electrical | Электрооборудование
+M 171 Driver Information Center | Информационный центр водителя
+M 172 Off-board Diagnostics #1 | Внешний диагностический прибор #1
+M 173 Engine Retarder | Моторный тормоз
+M 174 Cranking/Starting System | Система пуска
+M 175 Engine #2 | Двигатель #2
+M 176 Transmission, Additional | Дополнительная коробка передач
+M 177 Particulate Trap System | Сажевый фильтр
+M 178 Vehicle Sensors to Data Converter | Преобразователь сигналов датчиков
+M 179 Data Logging Computer | Регистратор данных
+M 180 Off-board Diagnostics #2 | Внешний диагностический прибор #2
+M 181 Communication Unit--Satellite | Блок спутниковой связи
+M 182 Off-board Programming Station | Станция программирования
+M 183 Engine #3 | Двигатель #3
+M 184 Engine #4 | Двигатель #4
+M 185 Engine #5 | Двигатель #5
+M 186 Engine #6 | Двигатель #6
+M 187 Vehicle Control Head Unit/Vehicle Management System #2 | Головной блок / система управления автомобилем #2
+M 188 Vehicle Logic Control Unit/Vehicle Management System #3 | Логический блок / система управления автомобилем #3
+M 189 Vehicle Head Signs | Маршрутные указатели
+M 190 Refrigerant Management Protection and Diagnostics | Защита и диагностика системы хладагента
+M 191 Vehicle Location Unit--Differential Correction | Блок местоположения (дифференциальная поправка)
+M 192 Front Door Status Unit | Блок состояния передней двери
+M 193 Middle Door Status Unit | Блок состояния средней двери
+M 194 Rear Door Status Unit | Блок состояния задней двери
+M 195 Annunciator Unit | Блок объявлений
+M 196 Fare Collection Unit | Блок оплаты проезда
+M 197 Passenger Counter Unit #1 | Счётчик пассажиров #1
+M 198 Schedule Adherence Unit | Блок соблюдения расписания
+M 199 Route Adherence Unit | Блок соблюдения маршрута
+M 200 Environment Monitor Unit/Auxiliary Cab Climate Control | Контроль среды / дополнительный климат кабины
+M 201 Vehicle Status Points Monitor Unit | Блок контроля состояния автомобиля
+M 202 High Speed Communications Unit | Блок высокоскоростной связи
+M 203 Mobile Data Terminal Unit | Мобильный терминал данных
+M 204 Vehicle Proximity, Right Side | Датчик препятствий справа
+M 205 Vehicle Proximity, Left Side | Датчик препятствий слева
+M 206 Base Unit (Radio Gateway to Fixed End) | Базовый блок (радиошлюз)
+M 207 Bridge from SAE J1708 Drivetrain Link | Мост из сети трансмиссии J1708
+M 208 Maintenance Printer | Сервисный принтер
+M 209 Vehicle Turntable | Поворотный круг
+M 210 Bus Chassis Identification Unit | Блок идентификации шасси автобуса
+M 211 Smart Card Terminal | Терминал смарт-карт
+M 212 Mobile Data Terminal | Мобильный терминал данных
+M 213 Vehicle Control Head Touch Screen | Сенсорный экран головного блока
+M 214 Silent Alarm Unit | Блок тревожной кнопки
+M 215 Surveillance Microphone | Микрофон наблюдения
+M 216 Lighting Control Administrator Unit | Блок управления освещением
+M 217 Tractor/Trailer Bridge, Tractor Mounted | Мост тягач-прицеп (на тягаче)
+M 218 Tractor/Trailer Bridge, Trailer Mounted | Мост тягач-прицеп (на прицепе)
+M 219 Collision Avoidance Systems | Система предотвращения столкновений
+M 220 Tachograph | Тахограф
+M 221 Driver Information Center #2 | Информационный центр водителя #2
+M 222 Driveline Retarder | Трансмиссионный ретардер
+M 223 Transmission Shift Console--Primary | Пульт переключения передач (основной)
+M 224 Parking Heater | Автономный отопитель
+M 225 Weighing System, Axle Group #1/Vehicle | Система взвешивания, группа осей #1 / автомобиль
+M 226 Weighing System, Axle Group #2 | Система взвешивания, группа осей #2
+M 227 Weighing System, Axle Group #3 | Система взвешивания, группа осей #3
+M 228 Weighing System, Axle Group #4 | Система взвешивания, группа осей #4
+M 229 Weighing System, Axle Group #5 | Система взвешивания, группа осей #5
+M 230 Weighing System, Axle Group #6 | Система взвешивания, группа осей #6
+M 231 Communication Unit--Cellular | Блок сотовой связи
+M 232 Safety Restraint System | Система пассивной безопасности (SRS)
+M 233 Intersection Preemption Emitter | Передатчик приоритета на перекрёстках
+M 234 Instrument Cluster #2 | Панель приборов #2
+M 235 Engine Oil Control System | Система контроля масла двигателя
+M 236 Entry Assist Control #1 | Помощь при посадке #1
+M 237 Entry Assist Control #2 | Помощь при посадке #2
+M 238 Idle Adjust System | Система регулировки холостого хода
+M 239 Passenger Counter Unit #2 | Счётчик пассажиров #2
+M 240 Passenger Counter Unit #3 | Счётчик пассажиров #3
+M 241 Fuel Tank Monitor | Контроль топливного бака
+M 242 Axles, Trailer #4 | Мосты прицепа #4
+M 243 Axles, Trailer #5 | Мосты прицепа #5
+M 244 Diagnostic Systems, Trailer #4 | Системы диагностики прицепа #4
+M 245 Diagnostic Systems, Trailer #5 | Системы диагностики прицепа #5
+M 246 Brakes, Trailer #4 | Тормоза прицепа #4
+M 247 Brakes, Trailer #5 | Тормоза прицепа #5
+M 248 Forward Road Image Processor | Обработка изображения дороги
+M 249 Body Controller | Блок управления кузовом
+M 250 Steering Column Unit | Блок рулевой колонки
+P 0 Request Parameter | Запрос параметра
+P 1 Invalid Data Parameter | Недостоверные данные параметра
+P 2 Transmitter System Status | Состояние передающего блока
+P 3 Transmitter System Diagnostic | Диагностика передающего блока
+P 5 Under Range Warning Condition | Предупреждение: ниже диапазона
+P 6 PID Over Range Warning Condition | Предупреждение: выше диапазона
+P 7 Axle #2 Lift Air Pressure | Давление воздуха подъёма оси #2
+P 8 Brake System Air Pressure Low Warning Switch Status | Датчик низкого давления воздуха в тормозах
+P 9 Axle Lift Status | Состояние подъёма оси
+P 10 Axle Slider Status | Состояние сдвижной оси
+P 11 Cargo Securement | Крепление груза
+P 12 Brake Stroke Status | Ход тормозных камер
+P 13 Entry Assist Position/Deployment | Положение подножки
+P 14 Entry Assist Motor Current | Ток мотора подножки
+P 15 Fuel Supply Pump Inlet Pressure | Давление на входе топливоподкачивающего насоса
+P 16 Suction Side Fuel Filter Differential Pressure | Перепад давления на фильтре грубой очистки топлива
+P 17 Engine Oil Level Remote Reservoir | Уровень масла в выносном бачке
+P 18 Extended Range Fuel Pressure | Давление топлива (расширенный диапазон)
+P 19 Extended Range Engine Oil Pressure | Давление масла (расширенный диапазон)
+P 20 Extended Range Engine Coolant Pressure | Давление охлаждающей жидкости (расширенный диапазон)
+P 21 Engine ECU Temperature | Температура блока управления двигателем
+P 22 Extended Crankcase Blow-by Pressure | Давление картерных газов (расширенный диапазон)
+P 23 Generator Oil Pressure | Давление масла генераторной установки
+P 24 Generator Coolant Temperature | Температура охлаждающей жидкости генераторной установки
+P 25 Air Conditioner System Status #2 | Состояние кондиционера #2
+P 26 Estimated Percent Fan Speed | Расчётная скорость вентилятора
+P 27 Percent Exhaust Gas Recirculation Valve #1 Position | Положение клапана EGR #1
+P 28 Percent Accelerator Position #3 | Положение педали акселератора #3
+P 29 Percent Accelerator Position #2 | Положение педали акселератора #2
+P 30 Crankcase Blow-by Pressure | Давление картерных газов
+P 31 Transmission Range Position | КПП: положение демультипликатора
+P 32 Transmission Splitter Position | КПП: положение делителя
+P 33 Clutch Cylinder Position | Положение цилиндра сцепления
+P 34 Clutch Cylinder Actuator Status | Состояние привода цилиндра сцепления
+P 35 Shift Finger Actuator Status #2 | Состояние привода механизма переключения #2
+P 36 Clutch Plates Wear Condition | Износ дисков сцепления
+P 37 Transmission Tank Air Pressure | КПП: давление в ресивере
+P 38 Second Fuel Level (Right Side) | Уровень топлива во втором (правом) баке
+P 39 Tire Pressure Check Interval | Интервал проверки давления в шинах
+P 40 Engine Retarder Switches Status | Переключатели моторного тормоза
+P 41 Cruise Control Switches Status | Переключатели круиз-контроля
+P 42 Pressure Switch Status | Датчики-выключатели давления
+P 43 Ignition Switch Status | Замок зажигания
+P 44 Attention/Warning Indicator Lamps Status | Контрольные лампы
+P 45 Inlet Air Heater Status | Подогреватель впускного воздуха
+P 46 Vehicle Wet Tank Pressure | Давление в ресивере
+P 47 Retarder Status | Состояние ретардера
+P 48 Extended Range Barometric Pressure | Атмосферное давление (расширенный диапазон)
+P 49 ABS Control Status | Состояние ABS
+P 50 Air Conditioner System Status/Command #1 | Состояние и команда кондиционера #1
+P 51 Throttle Position | Положение дросселя
+P 52 Engine Intercooler Temperature | Температура интеркулера
+P 53 Transmission Synchronizer Clutch Value | КПП: муфта синхронизатора
+P 54 Transmission Synchronizer Brake Value | КПП: тормоз синхронизатора
+P 55 Shift Finger Positional Status | Положение механизма переключения
+P 56 Transmission Range Switch Status | КПП: выключатель диапазона
+P 57 Transmission Actuator Status #2 | КПП: исполнительные механизмы #2
+P 58 Shift Finger Actuator Status | Состояние привода механизма переключения
+P 59 Shift Finger Gear Position | Механизм переключения: положение передачи
+P 60 Shift Finger Rail Position | Механизм переключения: положение штока
+P 61 Parking Brake Actuator Status | Привод стояночного тормоза
+P 62 Retarder Inhibit Status | Запрет ретардера
+P 63 Transmission Actuator Status #1 | КПП: исполнительные механизмы #1
+P 64 Direction Switch Status | Переключатель направления движения
+P 65 Brake Switch Status | Выключатель тормоза
+P 66 Vehicle Enabling Component Status | Компоненты разрешения движения
+P 67 Shift Request Switch Status | Переключатель запроса передачи
+P 68 Torque Limiting Factor | Коэффициент ограничения момента
+P 69 Two Speed Axle Switch Status | Переключатель двухступенчатого моста
+P 70 Parking Brake Switch Status | Выключатель стояночного тормоза
+P 71 Idle Shutdown Timer Status | Таймер остановки на холостом ходу
+P 72 Blower Bypass Valve Position | Положение перепускного клапана нагнетателя
+P 73 Auxiliary Water Pump Pressure | Давление дополнительного водяного насоса
+P 74 Maximum Road Speed Limit | Ограничение максимальной скорости
+P 75 Steering Axle Temperature | Температура управляемой оси
+P 76 Axle #1 Lift Air Pressure | Давление воздуха подъёма оси #1
+P 77 Forward Rear Drive Axle Temperature | Температура переднего ведущего моста тележки
+P 78 Rear Rear Drive Axle Temperature | Температура заднего ведущего моста тележки
+P 79 Road Surface Temperature | Температура дорожного покрытия
+P 80 Washer Fluid Level | Уровень омывающей жидкости
+P 81 Particulate Trap Inlet Pressure | Давление на входе сажевого фильтра
+P 82 Air Start Pressure | Давление воздуха пневмостартера
+P 83 Road Speed Limit Status | Ограничитель скорости
+P 84 Road Speed | Скорость автомобиля
+P 85 Cruise Control Status | Состояние круиз-контроля
+P 86 Cruise Control Set Speed | Скорость круиз-контроля
+P 87 Cruise Control High Set Limit Speed | Верхний предел скорости круиз-контроля
+P 88 Cruise Control Low Set Limit Speed | Нижний предел скорости круиз-контроля
+P 89 Power Takeoff Status | Состояние отбора мощности
+P 90 Power Takeoff Oil Temperature | Температура масла коробки отбора мощности
+P 91 Percent Accelerator Pedal Position | Положение педали акселератора
+P 92 Percent Engine Load | Нагрузка двигателя
+P 93 Output Torque | Выходной крутящий момент
+P 94 Fuel Delivery Pressure | Давление подачи топлива
+P 95 Fuel Filter Differential Pressure | Перепад давления на топливном фильтре
+P 96 Fuel Level | Уровень топлива
+P 97 Water in Fuel Indicator | Вода в топливе
+P 98 Engine Oil Level | Уровень масла
+P 99 Engine Oil Filter Differential Pressure | Перепад давления на масляном фильтре
+P 100 Engine Oil Pressure | Давление масла
+P 101 Crankcase Pressure | Давление в картере
+P 102 Boost Pressure | Давление наддува
+P 103 Turbo Speed | Обороты турбины
+P 104 Turbo Oil Pressure | Давление масла турбины
+P 105 Intake Manifold Temperature | Температура во впускном коллекторе
+P 106 Air Inlet Pressure | Давление воздуха на впуске
+P 107 Air Filter Differential Pressure | Перепад давления на воздушном фильтре
+P 108 Barometric Pressure | Атмосферное давление
+P 109 Coolant Pressure | Давление охлаждающей жидкости
+P 110 Engine Coolant Temperature | Температура охлаждающей жидкости
+P 111 Coolant Level | Уровень охлаждающей жидкости
+P 112 Coolant Filter Differential Pressure | Перепад давления на фильтре охлаждающей жидкости
+P 113 Governor Droop | Статизм регулятора
+P 114 Net Battery Current | Ток батареи
+P 115 Alternator Current | Ток генератора
+P 116 Brake Application Pressure | Давление управления тормозами
+P 117 Brake Primary Pressure | Давление в первичном тормозном контуре
+P 118 Brake Secondary Pressure | Давление во вторичном тормозном контуре
+P 119 Hydraulic Retarder Pressure | Давление гидроретардера
+P 120 Hydraulic Retarder Oil Temperature | Температура масла гидроретардера
+P 121 Engine Retarder Status | Состояние моторного тормоза
+P 122 Engine Retarder Percent | Моторный тормоз, процент
+P 123 Clutch Pressure | Давление сцепления
+P 124 Transmission Oil Level | КПП: уровень масла
+P 125 Transmission Oil Level High/Low | КПП: уровень масла выше или ниже нормы
+P 126 Transmission Filter Differential Pressure | КПП: перепад давления на фильтре
+P 127 Transmission Oil Pressure | КПП: давление масла
+P 128 Component Specific Parameter Request | Запрос параметра у блока
+P 129 Injector Metering Rail #2 Pressure | Давление в дозирующей рампе форсунок #2
+P 130 Power Specific Fuel Economy | Удельный расход топлива
+P 131 Exhaust Back Pressure | Противодавление выхлопа
+P 132 Mass Air Flow | Массовый расход воздуха
+P 133 Average Fuel Rate | Средний расход топлива
+P 134 Wheel Speed Sensor Status | Датчики скорости колёс
+P 135 Extended Range Fuel Delivery Pressure (Absolute) | Абсолютное давление подачи топлива (расширенный диапазон)
+P 136 Auxiliary Vacuum Pressure Reading | Дополнительный датчик разрежения
+P 137 Auxiliary Gage Pressure Reading #1 | Дополнительный датчик давления #1
+P 138 Auxiliary Absolute Pressure Reading | Дополнительный датчик абсолютного давления
+P 139 Tire Pressure Control System Channel Functional Mode | Подкачка шин: режим канала
+P 140 Tire Pressure Control System Solenoid Status | Подкачка шин: клапаны
+P 141 Trailer #1, Tag #1, or Push Channel #1 Tire Pressure Target | Заданное давление в шинах, прицеп или доп. ось #1
+P 142 Drive Channel Tire Pressure Target | Заданное давление в шинах ведущих осей
+P 143 Steer Channel Tire Pressure Target | Заданное давление в шинах управляемой оси
+P 144 Trailer #1, Tag #1, or Push Channel #1 Tire Pressure | Давление в шинах, прицеп или доп. ось #1
+P 145 Drive Channel Tire Pressure | Давление в шинах ведущих осей
+P 146 Steer Channel Tire Pressure | Давление в шинах управляемой оси
+P 147 Average Fuel Economy (Natural Gas) | Средняя экономичность (природный газ)
+P 148 Instantaneous Fuel Economy (Natural Gas) | Мгновенная экономичность (природный газ)
+P 149 Mass Flow Rate (Natural Gas) | Массовый расход (природный газ)
+P 150 PTO Engagement Control Status | Управление включением отбора мощности
+P 151 ATC Control Status | Противобуксовочная система (ATC)
+P 152 Number of ECU Resets | Число перезапусков блока
+P 153 Crankcase Pressure | Давление в картере
+P 154 Auxiliary Input and Output Status #2 | Дополнительные входы и выходы #2
+P 155 Auxiliary Input and Output Status #1 | Дополнительные входы и выходы #1
+P 156 Injector Timing Rail Pressure | Давление в рампе управления впрыском
+P 157 Injector Metering Rail Pressure | Давление в дозирующей рампе форсунок
+P 158 Battery Potential (Voltage) | Напряжение батареи
+P 159 Gas Supply Pressure | Давление подачи газа
+P 160 Main Shaft Speed | КПП: обороты главного вала
+P 161 Input Shaft Speed | КПП: обороты первичного вала
+P 162 Transmission Range Selected | КПП: выбранный диапазон
+P 163 Transmission Range Attained | КПП: включённый диапазон
+P 164 Injection Control Pressure | Давление управления впрыском
+P 165 Compass Bearing | Курс по компасу
+P 166 Rated Engine Power | Номинальная мощность двигателя
+P 167 Alternator Potential (Voltage) | Напряжение генератора
+P 168 Battery Potential (Voltage) | Напряжение батареи
+P 169 Cargo Ambient Temperature | Температура в грузовом отсеке
+P 170 Cab Interior Temperature | Температура в кабине
+P 171 Ambient Air Temperature | Температура наружного воздуха
+P 172 Air Inlet Temperature | Температура воздуха на впуске
+P 173 Exhaust Gas Temperature | Температура отработавших газов
+P 174 Fuel Temperature | Температура топлива
+P 175 Engine Oil Temperature | Температура масла
+P 176 Turbo Oil Temperature | Температура масла турбины
+P 177 Transmission #1 Oil Temperature | КПП: температура масла
+P 178 Front Axle Weight | Нагрузка на передний мост
+P 179 Rear Axle Weight | Нагрузка на задний мост
+P 180 Trailer Weight | Масса прицепа
+P 181 Cargo Weight | Масса груза
+P 182 Trip Fuel | Топливо за поездку
+P 183 Fuel Rate (Instantaneous) | Расход топлива
+P 184 Instantaneous Fuel Economy | Мгновенная экономичность
+P 185 Average Fuel Economy | Средняя экономичность
+P 186 Power Takeoff Speed | Обороты отбора мощности
+P 187 Power Takeoff Set Speed | Заданные обороты отбора мощности
+P 188 Idle Engine Speed | Обороты холостого хода
+P 189 Rated Engine Speed | Номинальные обороты двигателя
+P 190 Engine Speed | Обороты двигателя
+P 191 Transmission Output Shaft Speed | Обороты выходного вала КПП
+P 192 Multisection Parameter | Параметр из нескольких частей
+P 193 Transmitter System Diagnostic Table | Таблица диагностики блока
+P 194 Transmitter System Diagnostic Code and Occurrence Count Table | Коды неисправностей и счётчики
+P 195 Diagnostic Data Request/Clear Count | Запрос данных кода или сброс счётчиков
+P 196 Diagnostic Data/Count Clear Response | Ответ: данные кода или сброс счётчиков
+P 197 Communication Management | Управление соединением
+P 198 Connection Mode Data Transfer | Передача данных в режиме соединения
+P 199 Traction Control Disable State | Отключение противобуксовочной системы
+P 209 ABS Control Status, Trailer | Состояние ABS прицепа
+P 210 Tire Temperature (By Sequence Number) | Температура шины (по порядковому номеру)
+P 211 Tire Pressure (By Sequence Number) | Давление в шине (по порядковому номеру)
+P 212 Tire Pressure Target (By Sequence Number) | Заданное давление в шине (по порядковому номеру)
+P 213 Wheel End Assembly Vibration Level | Вибрация ступицы
+P 214 Vehicle Wheel Speeds | Скорости колёс
+P 215 Brake Temperature | Температура тормозов
+P 216 Wheel Bearing Temperature | Температура подшипников колёс
+P 217 Fuel Tank/Nozzle Identification | Идентификация бака или топливного пистолета
+P 218 State Line Crossing | Пересечение границы штата
+P 219 Current State | Текущий штат
+P 220 Engine Torque History | История крутящего момента
+P 221 Anti-theft Request | Запрос противоугонной системы
+P 222 Anti-theft Response | Ответ противоугонной системы
+P 223 Auxiliary A/D Counts | Дополнительные значения АЦП
+P 224 Immobilizer Security Code | Код иммобилайзера
+P 228 Speed Sensor Calibration | Калибровка датчика скорости
+P 229 Total Fuel Used (Natural Gas) | Израсходовано газа всего
+P 230 Total Idle Fuel Used (Natural Gas) | Израсходовано газа на холостом ходу
+P 231 Trip Fuel (Natural Gas) | Газ за поездку
+P 232 DGPS Differential Correction | Дифференциальная поправка DGPS
+P 233 Unit Number (Power Unit) | Номер тягача
+P 234 Software Identification | Идентификатор программного обеспечения
+P 235 Total Idle Hours | Часы работы на холостом ходу
+P 236 Total Idle Fuel Used | Израсходовано топлива на холостом ходу
+P 237 Vehicle Identification Number | VIN автомобиля
+P 238 Velocity Vector | Вектор скорости
+P 239 Position | Местоположение
+P 240 Change Reference Number | Номер изменения настроек
+P 241 Tire Pressure by Position | Давление в шинах по положению
+P 242 Tire Temperature by Position | Температура шин по положению
+P 243 Component Identification Parameter | Идентификация компонента
+P 244 Trip Distance | Пробег за поездку
+P 245 Total Vehicle Distance | Общий пробег
+P 246 Total Vehicle Hours | Часы работы автомобиля
+P 247 Total Engine Hours | Моточасы
+P 248 Total PTO Hours | Часы работы отбора мощности
+P 249 Total Engine Revolutions | Общее число оборотов двигателя
+P 250 Total Fuel Used | Израсходовано топлива всего
+P 251 Clock | Часы
+P 252 Date | Дата
+P 253 Elapsed Time | Прошедшее время
+P 254 Data Link Escape | Данные производителя
+P 255 Extension | Переход на страницу 2
+P 256 Request Parameter | Запрос параметра
+P 257 Cold Restart of Specific Component | Холодный перезапуск блока
+P 258 Warm Restart of Specific Component | Тёплый перезапуск блока
+P 259 Component Restart Response | Ответ о перезапуске блока
+P 362 Percent Exhaust Gas Recirculation Valve #2 Position | Положение клапана EGR #2
+P 363 Hydraulic Retarder Control Air Pressure | Давление воздуха управления гидроретардером
+P 364 HVAC Unit Discharge Temperature | Температура на выходе отопителя и кондиционера
+P 365 Weighing System Status Command | Команда системы взвешивания
+P 366 Engine Oil Level High/Low | Уровень масла выше или ниже нормы
+P 367 Lane Tracking System Status | Система контроля полосы
+P 368 Lane Departure Indication | Предупреждение о выходе из полосы
+P 369 Distance to Rear Object (Reverse) | Расстояние до препятствия сзади
+P 370 Trailer Pneumatic Brake Control Line Pressure | Давление в управляющей магистрали прицепа
+P 371 Trailer Pneumatic Supply Line Pressure | Давление в питающей магистрали прицепа
+P 372 Remote Accelerator | Выносной акселератор
+P 373 Center Rear Drive Axle Temperature | Температура среднего ведущего моста
+P 374 Alternator AC Voltage | Переменное напряжение генератора
+P 375 Fuel Return Pressure | Давление в обратной топливной магистрали
+P 376 Fuel Pump Inlet Vacuum | Разрежение на входе топливного насоса
+P 377 Compression Unbalance | Неравномерность компрессии
+P 378 Fare Collection Unit Status | Состояние блока оплаты проезда
+P 379 Door Status | Состояние дверей
+P 380 Articulation Angle | Угол складывания
+P 381 Vehicle Use Status | Режим использования автомобиля
+P 382 Transit Silent Alarm Status | Тревожная кнопка
+P 383 Vehicle Acceleration | Ускорение автомобиля
+P 384 Component-specific Request Parameter | Запрос параметра у блока (страница 2)
+P 406 HVAC Blower Motor Speed | Скорость вентилятора отопителя
+P 407 Axle Group Full Weight Calibration | Калибровка полной нагрузки группы осей
+P 408 Axle Group Empty Weight Calibration | Калибровка нагрузки порожней группы осей
+P 409 Axle Group Weight | Нагрузка на группу осей
+P 410 Extended Range Road Surface Temperature | Температура дорожного покрытия (расширенный диапазон)
+P 411 Recirculated Engine Exhaust Gas Differential Pressure | Перепад давления EGR
+P 412 Recirculated Engine Exhaust Gas Temperature | Температура газов EGR
+P 413 Net Vehicle Weight Change | Изменение массы автомобиля
+P 414 Air Conditioner Refrigerant Low Side Pressure | Давление хладагента, низкая сторона
+P 415 Air Conditioner Refrigerant High Side Pressure | Давление хладагента, высокая сторона
+P 416 Evaporator Temperature | Температура испарителя
+P 417 Gross Vehicle Weight | Полная масса автомобиля
+P 418 Transmission #2 Oil Temperature | КПП #2: температура масла
+P 419 Starter Circuit Resistance | Сопротивление цепи стартера
+P 420 Starter Current (Average) | Ток стартера (средний)
+P 421 Alternator/Generator Negative Cable Voltage | Напряжение на минусовом проводе генератора
+P 422 Auxiliary Current | Дополнительный ток
+P 423 Extended Range Net Battery Current | Ток батареи (расширенный диапазон)
+P 424 DC Voltage | Постоянное напряжение
+P 425 Auxiliary Frequency | Дополнительная частота
+P 426 Alternator/Generator Field Voltage | Напряжение обмотки возбуждения генератора
+P 427 Battery Resistance Change | Изменение сопротивления батареи
+P 428 Battery Internal Resistance | Внутреннее сопротивление батареи
+P 429 Starter Current Peak | Пиковый ток стартера
+P 430 Starter Solenoid Voltage | Напряжение на тяговом реле стартера
+P 431 Starter Negative Cable Voltage | Напряжение на минусовом проводе стартера
+P 432 Starter Motor Voltage | Напряжение на стартере
+P 433 Fuel Shutoff Solenoid Voltage | Напряжение на клапане отсечки топлива
+P 434 AC Voltage | Переменное напряжение
+P 435 Cargo Ambient Temperature (By location) | Температура в грузовом отсеке (по месту)
+P 436 Trip Sudden Decelerations | Резкие торможения за поездку
+P 437 Trailer #2, Tag #2, or Push Channel #2 Tire Pressure Target | Заданное давление в шинах, прицеп или доп. ось #2
+P 438 Trailer #2, Tag #2, or Push Channel #2 Tire Pressure | Давление в шинах, прицеп или доп. ось #2
+P 439 Extended Range Boost Pressure #1 | Давление наддува #1 (расширенный диапазон)
+P 440 Extended Range Boost Pressure #2 | Давление наддува #2 (расширенный диапазон)
+P 441 Auxiliary Temperature #1 | Дополнительная температура #1
+P 442 Auxiliary Temperature #2 | Дополнительная температура #2
+P 443 Auxiliary Gage Pressure Reading #2 | Дополнительный датчик давления #2
+P 444 Battery #2 Potential (Voltage) | Напряжение батареи #2
+P 445 Cylinder Head Temperature Bank B (right) | Температура головки блока, ряд B (правый)
+P 446 Cylinder Head Temperature Bank A (left) | Температура головки блока, ряд A (левый)
+P 447 Passenger Counter | Счётчик пассажиров
+P 448 Page 2 Multisection Parameter | Параметр из нескольких частей (страница 2)
+P 449 Reporting Interval Request | Запрос интервала передачи
+P 450 Bridge Filter Control | Управление фильтром моста сетей
+P 498 Send Keypress Command | Команда нажатия клавиши
+P 499 Driver Interface Unit (DIU) Object/Form Command | Команда интерфейса водителя (DIU)
+P 500 Intersection Preemption Status and Configuration | Приоритет на перекрёстках: состояние и настройка
+P 501 Signage Message | Сообщение для табло
+P 502 Fare Collection Unit | Блок оплаты проезда
+P 503 Fare Collection Unit | Блок оплаты проезда
+P 504 Annunciator Voice Message | Голосовое объявление
+P 505 Vehicle Control Head Keyboard Message | Сообщение клавиатуры головного блока
+P 506 Vehicle Control Head Display Message | Сообщение дисплея головного блока
+P 507 Driver Identification | Идентификация водителя
+P 508 Transit Route Identification | Идентификатор маршрута
+P 509 Milepost Identification | Идентификатор путевого столба
+P 510 Page 2 Data Link Escape | Данные производителя (страница 2)
+P 511 Page 2 Extension | Переход на страницу 3
+S * 151 System Diagnostic Code #1 | Системный диагностический код #1
+S * 152 System Diagnostic Code #2 | Системный диагностический код #2
+S * 153 System Diagnostic Code #3 | Системный диагностический код #3
+S * 154 System Diagnostic Code #4 | Системный диагностический код #4
+S * 155 System Diagnostic Code #5 | Системный диагностический код #5
+S * 207 Battery #1 Temperature | Температура батареи #1
+S * 208 Battery #2 Temperature | Температура батареи #2
+S * 209 Start Enable Device #2 | Устройство разрешения пуска #2
+S * 210 Oil Temperature Sensor | Датчик температуры масла
+S * 211 Sensor Supply Voltage #2 (+5V DC) | Питание датчиков #2 (+5 В)
+S * 212 Sensor Supply Voltage #1 (+5V DC) | Питание датчиков #1 (+5 В)
+S * 213 PLC Data Link | Линия связи PLC
+S * 214 ECU Backup Battery | Резервная батарея блока
+S * 215 Cab Interior Temperature Thermostat | Термостат температуры в кабине
+S * 216 Other ECUs Have Reported Fault Codes Affecting Operation | Другие блоки сообщили о неисправностях, влияющих на работу
+S * 217 Anti-theft Start Inhibit (Password Valid Indicator) | Запрет пуска противоугонной системой
+S * 218 ECM Main Relay | Главное реле блока управления
+S * 219 Start Signal Indicator | Сигнал пуска
+S * 220 Electronic Tractor/Trailer Interface (ISO 11992) | Электронный интерфейс тягач-прицеп (ISO 11992)
+S * 221 Internal Sensor Voltage Supply | Внутреннее питание датчиков
+S * 222 Protect Lamp | Лампа защиты
+S * 223 Ambient Light Sensor | Датчик освещённости
+S * 224 Audible Alarm | Звуковой сигнал
+S * 225 Green Lamp | Зелёная лампа
+S * 226 Transmission Neutral Switch | Выключатель нейтрали КПП
+S * 227 Auxiliary Analog Input #1 | Дополнительный аналоговый вход #1
+S * 228 High Side Refrigerant Pressure Switch | Датчик высокого давления хладагента
+S * 229 Kickdown Switch | Выключатель кикдауна
+S * 230 Idle Validation Switch | Выключатель подтверждения холостого хода
+S * 231 SAE J1939 Data Link | Линия связи SAE J1939
+S * 232 5 Volts DC Supply | Питание 5 В
+S * 233 Controller #2 | Блок управления #2
+S * 234 Parking Brake On Actuator | Привод включения стояночного тормоза
+S * 235 Parking Brake Off Actuator | Привод выключения стояночного тормоза
+S * 236 Power Connect Device | Устройство подключения питания
+S * 237 Start Enable Device | Устройство разрешения пуска
+S * 238 Diagnostic Lamp--Red | Диагностическая лампа, красная
+S * 239 Diagnostic Light--Amber | Диагностическая лампа, жёлтая
+S * 240 Program Memory | Память программы
+S * 242 Cruise Control Resume Switch | Выключатель возобновления круиз-контроля
+S * 243 Cruise Control Set Switch | Выключатель установки круиз-контроля
+S * 244 Cruise Control Enable Switch | Выключатель круиз-контроля
+S * 245 Clutch Pedal Switch #1 | Выключатель педали сцепления #1
+S * 246 Brake Pedal Switch #1 | Выключатель педали тормоза #1
+S * 247 Brake Pedal Switch #2 | Выключатель педали тормоза #2
+S * 248 Proprietary Data Link | Линия связи производителя
+S * 249 SAE J1922 Data Link | Линия связи SAE J1922
+S * 250 SAE J1708 (J1587) Data Link | Линия связи SAE J1708 (J1587)
+S * 251 Power Supply | Питание
+S * 252 Calibration Module | Модуль калибровки
+S * 253 Calibration Memory | Память калибровки
+S * 254 Controller #1 | Блок управления #1
+S 128,175,183,184,185,186 1 Injector Cylinder #1 | Форсунка цилиндра 1
+S 128,175,183,184,185,186 2 Injector Cylinder #2 | Форсунка цилиндра 2
+S 128,175,183,184,185,186 3 Injector Cylinder #3 | Форсунка цилиндра 3
+S 128,175,183,184,185,186 4 Injector Cylinder #4 | Форсунка цилиндра 4
+S 128,175,183,184,185,186 5 Injector Cylinder #5 | Форсунка цилиндра 5
+S 128,175,183,184,185,186 6 Injector Cylinder #6 | Форсунка цилиндра 6
+S 128,175,183,184,185,186 7 Injector Cylinder #7 | Форсунка цилиндра 7
+S 128,175,183,184,185,186 8 Injector Cylinder #8 | Форсунка цилиндра 8
+S 128,175,183,184,185,186 9 Injector Cylinder #9 | Форсунка цилиндра 9
+S 128,175,183,184,185,186 10 Injector Cylinder #10 | Форсунка цилиндра 10
+S 128,175,183,184,185,186 11 Injector Cylinder #11 | Форсунка цилиндра 11
+S 128,175,183,184,185,186 12 Injector Cylinder #12 | Форсунка цилиндра 12
+S 128,175,183,184,185,186 13 Injector Cylinder #13 | Форсунка цилиндра 13
+S 128,175,183,184,185,186 14 Injector Cylinder #14 | Форсунка цилиндра 14
+S 128,175,183,184,185,186 15 Injector Cylinder #15 | Форсунка цилиндра 15
+S 128,175,183,184,185,186 16 Injector Cylinder #16 | Форсунка цилиндра 16
+S 128,175,183,184,185,186 17 Fuel Shutoff Valve | Клапан отсечки топлива
+S 128,175,183,184,185,186 18 Fuel Control Valve | Клапан управления подачей топлива
+S 128,175,183,184,185,186 19 Throttle Bypass Valve | Перепускной клапан дросселя
+S 128,175,183,184,185,186 20 Timing Actuator | Механизм опережения впрыска
+S 128,175,183,184,185,186 21 Engine Position Sensor | Датчик положения двигателя
+S 128,175,183,184,185,186 22 Timing Sensor | Датчик синхронизации
+S 128,175,183,184,185,186 23 Rack Actuator | Привод рейки ТНВД
+S 128,175,183,184,185,186 24 Rack Position Sensor | Датчик положения рейки ТНВД
+S 128,175,183,184,185,186 25 External Engine Protection Input | Внешний вход защиты двигателя
+S 128,175,183,184,185,186 26 Auxiliary Output Device Driver #1 | Вспомогательный выход #1
+S 128,175,183,184,185,186 27 Variable Geometry Turbocharger Actuator #1 | Привод турбины с изменяемой геометрией #1
+S 128,175,183,184,185,186 28 Variable Geometry Turbocharger Actuator #2 | Привод турбины с изменяемой геометрией #2
+S 128,175,183,184,185,186 29 External Fuel Command Input | Внешний вход команды подачи топлива
+S 128,175,183,184,185,186 30 External Speed Command Input | Внешний вход команды оборотов
+S 128,175,183,184,185,186 31 Tachometer Signal Output | Выход сигнала тахометра
+S 128,175,183,184,185,186 32 Turbocharger #1 Wastegate Drive | Привод перепускного клапана турбины #1
+S 128,175,183,184,185,186 33 Fan Clutch Output Device Driver | Выход муфты вентилятора
+S 128,175,183,184,185,186 34 Exhaust Back Pressure Sensor | Датчик противодавления выхлопа
+S 128,175,183,184,185,186 35 Exhaust Back Pressure Regulator Solenoid | Клапан регулятора противодавления выхлопа
+S 128,175,183,184,185,186 36 Glow Plug Lamp | Лампа свечей накаливания
+S 128,175,183,184,185,186 37 Electronic Drive Unit Power Relay | Реле питания электронного блока привода
+S 128,175,183,184,185,186 38 Glow Plug Relay | Реле свечей накаливания
+S 128,175,183,184,185,186 39 Engine Starter Motor Relay | Реле стартера
+S 128,175,183,184,185,186 40 Auxiliary Output Device Driver #2 | Вспомогательный выход #2
+S 128,175,183,184,185,186 41 ECM 8 Volts DC Supply | Питание 8 В блока управления
+S 128,175,183,184,185,186 42 Injection Control Pressure Regulator | Регулятор давления управления впрыском
+S 128,175,183,184,185,186 43 Autoshift High Gear Actuator | Autoshift: привод высшей передачи
+S 128,175,183,184,185,186 44 Autoshift Low Gear Actuator | Autoshift: привод низшей передачи
+S 128,175,183,184,185,186 45 Autoshift Neutral Actuator | Autoshift: привод нейтрали
+S 128,175,183,184,185,186 46 Autoshift Common Low Side (Return) | Autoshift: общий минус
+S 128,175,183,184,185,186 47 Injector Cylinder #17 | Форсунка цилиндра 17
+S 128,175,183,184,185,186 48 Injector Cylinder #18 | Форсунка цилиндра 18
+S 128,175,183,184,185,186 49 Injector Cylinder #19 | Форсунка цилиндра 19
+S 128,175,183,184,185,186 50 Injector Cylinder #20 | Форсунка цилиндра 20
+S 128,175,183,184,185,186 51 Auxiliary Output Device Driver #3 | Вспомогательный выход #3
+S 128,175,183,184,185,186 52 Auxiliary Output Device Driver #4 | Вспомогательный выход #4
+S 128,175,183,184,185,186 53 Auxiliary Output Device Driver #5 | Вспомогательный выход #5
+S 128,175,183,184,185,186 54 Auxiliary Output Device Driver #6 | Вспомогательный выход #6
+S 128,175,183,184,185,186 55 Auxiliary Output Device Driver #7 | Вспомогательный выход #7
+S 128,175,183,184,185,186 56 Auxiliary Output Device Driver #8 | Вспомогательный выход #8
+S 128,175,183,184,185,186 57 Auxiliary PWM Driver #1 | Вспомогательный ШИМ-выход #1
+S 128,175,183,184,185,186 58 Auxiliary PWM Driver #2 | Вспомогательный ШИМ-выход #2
+S 128,175,183,184,185,186 59 Auxiliary PWM Driver #3 | Вспомогательный ШИМ-выход #3
+S 128,175,183,184,185,186 60 Auxiliary PWM Driver #4 | Вспомогательный ШИМ-выход #4
+S 128,175,183,184,185,186 61 Variable Swirl System Valve | Клапан изменяемого завихрения
+S 128,175,183,184,185,186 62 Prestroke Sensor | Датчик предхода плунжера
+S 128,175,183,184,185,186 63 Prestroke Actuator | Привод предхода плунжера
+S 128,175,183,184,185,186 64 Engine Speed Sensor #2 | Датчик оборотов двигателя #2
+S 128,175,183,184,185,186 65 Heated Oxygen Sensor | Подогреваемый кислородный датчик
+S 128,175,183,184,185,186 66 Ignition Control Mode Signal | Сигнал режима управления зажиганием
+S 128,175,183,184,185,186 67 Ignition Control Timing Signal | Сигнал угла зажигания
+S 128,175,183,184,185,186 68 Secondary Turbo Inlet Pressure | Давление на входе второй турбины
+S 128,175,183,184,185,186 69 After Cooler-Oil Cooler Coolant Temperature | Температура жидкости охладителя наддува и масла
+S 128,175,183,184,185,186 70 Inlet Air Heater Driver #1 | Подогреватель впускного воздуха #1
+S 128,175,183,184,185,186 71 Inlet Air Heater Driver #2 | Подогреватель впускного воздуха #2
+S 128,175,183,184,185,186 72 Injector Cylinder #21 | Форсунка цилиндра 21
+S 128,175,183,184,185,186 73 Injector Cylinder #22 | Форсунка цилиндра 22
+S 128,175,183,184,185,186 74 Injector Cylinder #23 | Форсунка цилиндра 23
+S 128,175,183,184,185,186 75 Injector Cylinder #24 | Форсунка цилиндра 24
+S 128,175,183,184,185,186 76 Knock Sensor | Датчик детонации
+S 128,175,183,184,185,186 77 Gas Metering Valve | Дозирующий клапан газа
+S 128,175,183,184,185,186 78 Fuel Supply Pump Actuator | Привод топливоподкачивающего насоса
+S 128,175,183,184,185,186 79 Engine (Compression) Brake Output #1 | Выход компрессионного моторного тормоза #1
+S 128,175,183,184,185,186 80 Engine (Compression) Brake Output #2 | Выход компрессионного моторного тормоза #2
+S 128,175,183,184,185,186 81 Engine (Exhaust) Brake Output | Выход моторного тормоза (заслонка выпуска)
+S 128,175,183,184,185,186 82 Engine (Compression) Brake Output #3 | Выход компрессионного моторного тормоза #3
+S 128,175,183,184,185,186 83 Fuel Control Valve #2 | Клапан управления подачей топлива #2
+S 128,175,183,184,185,186 84 Timing Actuator #2 | Механизм опережения впрыска #2
+S 128,175,183,184,185,186 85 Engine Oil Burn Valve | Клапан дожигания масла
+S 128,175,183,184,185,186 86 Engine Oil Replacement Valve | Клапан замены масла
+S 128,175,183,184,185,186 87 Idle Shutdown Vehicle Accessories Relay Driver | Реле отключения потребителей при остановке на холостом ходу
+S 128,175,183,184,185,186 88 Turbocharger #2 Wastegate Drive | Привод перепускного клапана турбины #2
+S 128,175,183,184,185,186 89 Air Compressor Actuator Circuit | Цепь привода воздушного компрессора
+S 128,175,183,184,185,186 90 Engine Cylinder #1 Knock Sensor | Датчик детонации цилиндра 1
+S 128,175,183,184,185,186 91 Engine Cylinder #2 Knock Sensor | Датчик детонации цилиндра 2
+S 128,175,183,184,185,186 92 Engine Cylinder #3 Knock Sensor | Датчик детонации цилиндра 3
+S 128,175,183,184,185,186 93 Engine Cylinder #4 Knock Sensor | Датчик детонации цилиндра 4
+S 128,175,183,184,185,186 94 Engine Cylinder #5 Knock Sensor | Датчик детонации цилиндра 5
+S 128,175,183,184,185,186 95 Engine Cylinder #6 Knock Sensor | Датчик детонации цилиндра 6
+S 128,175,183,184,185,186 96 Engine Cylinder #7 Knock Sensor | Датчик детонации цилиндра 7
+S 128,175,183,184,185,186 97 Engine Cylinder #8 Knock Sensor | Датчик детонации цилиндра 8
+S 128,175,183,184,185,186 98 Engine Cylinder #9 Knock Sensor | Датчик детонации цилиндра 9
+S 128,175,183,184,185,186 99 Engine Cylinder #10 Knock Sensor | Датчик детонации цилиндра 10
+S 128,175,183,184,185,186 100 Engine Cylinder #11 Knock Sensor | Датчик детонации цилиндра 11
+S 128,175,183,184,185,186 101 Engine Cylinder #12 Knock Sensor | Датчик детонации цилиндра 12
+S 128,175,183,184,185,186 102 Engine Cylinder #13 Knock Sensor | Датчик детонации цилиндра 13
+S 128,175,183,184,185,186 103 Engine Cylinder #14 Knock Sensor | Датчик детонации цилиндра 14
+S 128,175,183,184,185,186 104 Engine Cylinder #15 Knock Sensor | Датчик детонации цилиндра 15
+S 128,175,183,184,185,186 105 Engine Cylinder #16 Knock Sensor | Датчик детонации цилиндра 16
+S 128,175,183,184,185,186 106 Engine Cylinder #17 Knock Sensor | Датчик детонации цилиндра 17
+S 128,175,183,184,185,186 107 Engine Cylinder #18 Knock Sensor | Датчик детонации цилиндра 18
+S 128,175,183,184,185,186 108 Engine Cylinder #19 Knock Sensor | Датчик детонации цилиндра 19
+S 128,175,183,184,185,186 109 Engine Cylinder #20 Knock Sensor | Датчик детонации цилиндра 20
+S 128,175,183,184,185,186 110 Engine Cylinder #21 Knock Sensor | Датчик детонации цилиндра 21
+S 128,175,183,184,185,186 111 Engine Cylinder #22 Knock Sensor | Датчик детонации цилиндра 22
+S 128,175,183,184,185,186 112 Engine Cylinder #23 Knock Sensor | Датчик детонации цилиндра 23
+S 128,175,183,184,185,186 113 Engine Cylinder #24 Knock Sensor | Датчик детонации цилиндра 24
+S 128,175,183,184,185,186 114 Multiple Unit Synchronization Switch | Выключатель синхронизации агрегатов
+S 128,175,183,184,185,186 115 Engine Oil Change Interval | Интервал замены масла
+S 128,175,183,184,185,186 116 Engine was Shut Down Hot | Двигатель заглушен горячим
+S 128,175,183,184,185,186 117 Engine has been Shut Down from Data Link Information | Двигатель заглушен по команде из сети
+S 128,175,183,184,185,186 118 Injector Needle Lift Sensor #1 | Датчик подъёма иглы форсунки #1
+S 128,175,183,184,185,186 119 Injector Needle Lift Sensor #2 | Датчик подъёма иглы форсунки #2
+S 128,175,183,184,185,186 120 Coolant System Thermostat | Термостат системы охлаждения
+S 128,175,183,184,185,186 121 Engine Automatic Start Alarm | Сигнал автоматического пуска двигателя
+S 128,175,183,184,185,186 122 Engine Automatic Start Lamp | Лампа автоматического пуска двигателя
+S 128,175,183,184,185,186 123 Engine Automatic Start Safety Interlock Circuit | Цепь блокировки автоматического пуска
+S 128,175,183,184,185,186 124 Engine Automatic Start Failed (Engine) | Автоматический пуск не удался
+S 128,175,183,184,185,186 125 Fuel Heater Driver Signal | Сигнал подогревателя топлива
+S 128,175,183,184,185,186 126 Fuel Pump Pressurizing Assembly #1 | Насосная секция ТНВД #1
+S 128,175,183,184,185,186 127 Fuel Pump Pressurizing Assembly #2 | Насосная секция ТНВД #2
+S 128,175,183,184,185,186 128 Starter Solenoid Lockout Relay Driver Circuit | Цепь реле блокировки стартера
+S 128,175,183,184,185,186 129 Cylinder #1 Exhaust Gas Port Temperature | Температура выпуска цилиндра 1
+S 128,175,183,184,185,186 130 Cylinder #2 Exhaust Gas Port Temperature | Температура выпуска цилиндра 2
+S 128,175,183,184,185,186 131 Cylinder #3 Exhaust Gas Port Temperature | Температура выпуска цилиндра 3
+S 128,175,183,184,185,186 132 Cylinder #4 Exhaust Gas Port Temperature | Температура выпуска цилиндра 4
+S 128,175,183,184,185,186 133 Cylinder #5 Exhaust Gas Port Temperature | Температура выпуска цилиндра 5
+S 128,175,183,184,185,186 134 Cylinder #6 Exhaust Gas Port Temperature | Температура выпуска цилиндра 6
+S 128,175,183,184,185,186 135 Cylinder #7 Exhaust Gas Port Temperature | Температура выпуска цилиндра 7
+S 128,175,183,184,185,186 136 Cylinder #8 Exhaust Gas Port Temperature | Температура выпуска цилиндра 8
+S 128,175,183,184,185,186 137 Cylinder #9 Exhaust Gas Port Temperature | Температура выпуска цилиндра 9
+S 128,175,183,184,185,186 138 Cylinder #10 Exhaust Gas Port Temperature | Температура выпуска цилиндра 10
+S 128,175,183,184,185,186 139 Cylinder #11 Exhaust Gas Port Temperature | Температура выпуска цилиндра 11
+S 128,175,183,184,185,186 140 Cylinder #12 Exhaust Gas Port Temperature | Температура выпуска цилиндра 12
+S 128,175,183,184,185,186 141 Cylinder #13 Exhaust Gas Port Temperature | Температура выпуска цилиндра 13
+S 128,175,183,184,185,186 142 Cylinder #14 Exhaust Gas Port Temperature | Температура выпуска цилиндра 14
+S 128,175,183,184,185,186 143 Cylinder #15 Exhaust Gas Port Temperature | Температура выпуска цилиндра 15
+S 128,175,183,184,185,186 144 Cylinder #16 Exhaust Gas Port Temperature | Температура выпуска цилиндра 16
+S 128,175,183,184,185,186 145 Adaptive Cruise Control Mode | Режим адаптивного круиз-контроля
+S 128,175,183,184,185,186 146 Exhaust Gas Re-Circulation (EGR) Valve Mechanism | Механизм клапана EGR
+S 128,175,183,184,185,186 147 Variable Nozzle Turbocharger (VNT) Mechanism | Механизм турбины с изменяемым сопловым аппаратом (VNT)
+S 128,175,183,184,185,186 148 Engine (Compression) Brake Output #4 | Выход компрессионного моторного тормоза #4
+S 128,175,183,184,185,186 149 Engine (Compression) Brake Output #5 | Выход компрессионного моторного тормоза #5
+S 128,175,183,184,185,186 150 Engine (Compression) Brake Output #6 | Выход компрессионного моторного тормоза #6
+S 130 1 C1 Solenoid Valve | Электромагнитный клапан C1
+S 130 2 C2 Solenoid Valve | Электромагнитный клапан C2
+S 130 3 C3 Solenoid Valve | Электромагнитный клапан C3
+S 130 4 C4 Solenoid Valve | Электромагнитный клапан C4
+S 130 5 C5 Solenoid Valve | Электромагнитный клапан C5
+S 130 6 C6 Solenoid Valve | Электромагнитный клапан C6
+S 130 7 Lockup Solenoid Valve | Клапан блокировки гидротрансформатора
+S 130 8 Forward Solenoid Valve | Клапан переднего хода
+S 130 9 Low Signal Solenoid Valve | Клапан пониженного сигнала
+S 130 10 Retarder Enable Solenoid Valve | Клапан включения ретардера
+S 130 11 Retarder Modulation Solenoid Valve | Клапан модуляции ретардера
+S 130 12 Retarder Response Solenoid Valve | Клапан отклика ретардера
+S 130 13 Differential Lock Solenoid Valve | Клапан блокировки дифференциала
+S 130 14 Engine/Transmission Match | Соответствие двигателя и КПП
+S 130 15 Retarder Modulation Request Sensor | Датчик запроса модуляции ретардера
+S 130 16 Neutral Start Output | Выход разрешения пуска на нейтрали
+S 130 17 Turbine Speed Sensor | Датчик оборотов турбины гидротрансформатора
+S 130 18 Primary Shift Selector | Основной селектор передач
+S 130 19 Secondary Shift Selector | Дополнительный селектор передач
+S 130 20 Special Function Inputs | Входы специальных функций
+S 130 21 C1 Clutch Pressure Indicator | Индикатор давления муфты C1
+S 130 22 C2 Clutch Pressure Indicator | Индикатор давления муфты C2
+S 130 23 C3 Clutch Pressure Indicator | Индикатор давления муфты C3
+S 130 24 C4 Clutch Pressure Indicator | Индикатор давления муфты C4
+S 130 25 C5 Clutch Pressure Indicator | Индикатор давления муфты C5
+S 130 26 C6 Clutch Pressure Indicator | Индикатор давления муфты C6
+S 130 27 Lockup Clutch Pressure Indicator | Индикатор давления муфты блокировки
+S 130 28 Forward Range Pressure Indicator | Индикатор давления переднего хода
+S 130 29 Neutral Range Pressure Indicator | Индикатор давления нейтрали
+S 130 30 Reverse Range Pressure Indicator | Индикатор давления заднего хода
+S 130 31 Retarder Response System Pressure Indicator | Индикатор давления системы ретардера
+S 130 32 Differential Lock Clutch Pressure Indicator | Индикатор давления муфты блокировки дифференциала
+S 130 33 Multiple Pressure Indicators | Несколько индикаторов давления
+S 130 34 Reverse Switch | Выключатель заднего хода
+S 130 35 Range High Actuator | Привод повышенного диапазона
+S 130 36 Range Low Actuator | Привод пониженного диапазона
+S 130 37 Splitter Direct Actuator | Привод делителя, прямая
+S 130 38 Splitter Indirect Actuator | Привод делителя, непрямая
+S 130 39 Shift Finger Rail Actuator 1 | Привод выбора штока 1
+S 130 40 Shift Finger Gear Actuator 1 | Привод включения передачи 1
+S 130 41 Upshift Request Switch | Выключатель запроса повышения
+S 130 42 Downshift Request Switch | Выключатель запроса понижения
+S 130 43 Torque Converter Interrupt Actuator | Привод разъединения гидротрансформатора
+S 130 44 Torque Converter Lockup Actuator | Привод блокировки гидротрансформатора
+S 130 45 Range High Indicator | Индикатор повышенного диапазона
+S 130 46 Range Low Indicator | Индикатор пониженного диапазона
+S 130 47 Shift Finger Neutral Indicator | Индикатор нейтрали механизма переключения
+S 130 48 Shift Finger Engagement Indicator | Индикатор включения передачи
+S 130 49 Shift Finger Center Rail Indicator | Индикатор среднего штока
+S 130 50 Shift Finger Rail Actuator 2 | Привод выбора штока 2
+S 130 51 Shift Finger Gear Actuator 2 | Привод включения передачи 2
+S 130 52 Hydraulic System | Гидросистема
+S 130 53 Defuel Actuator | Привод сброса подачи топлива
+S 130 54 Inertia Brake Actuator | Привод тормоза первичного вала
+S 130 55 Clutch Actuator | Привод сцепления
+S 130 56 Auxiliary Range Mechanical System | Механизм дополнительного диапазона
+S 130 57 Shift Console Data Link | Линия связи пульта переключения
+S 130 58 Main Box Shift Engagement System | Основная КПП: включение передач
+S 130 59 Main Box Rail Selection System | Основная КПП: выбор штока
+S 130 60 Main Box Shift Neutralization System | Основная КПП: выключение передач
+S 130 61 Auxiliary Splitter Mechanical System | Механизм делителя
+S 130 62 Transmission Controller Power Relay | Реле питания блока КПП
+S 130 63 Output Shaft Speed Sensor | Датчик оборотов выходного вала
+S 130 64 Throttle Position Device | Датчик положения дросселя
+S 136,137,138,139,246,247 1 Wheel Sensor ABS Axle 1 Left | Датчик скорости колеса, ось 1, слева
+S 136,137,138,139,246,247 2 Wheel Sensor ABS Axle 1 Right | Датчик скорости колеса, ось 1, справа
+S 136,137,138,139,246,247 3 Wheel Sensor ABS Axle 2 Left | Датчик скорости колеса, ось 2, слева
+S 136,137,138,139,246,247 4 Wheel Sensor ABS Axle 2 Right | Датчик скорости колеса, ось 2, справа
+S 136,137,138,139,246,247 5 Wheel Sensor ABS Axle 3 Left | Датчик скорости колеса, ось 3, слева
+S 136,137,138,139,246,247 6 Wheel Sensor ABS Axle 3 Right | Датчик скорости колеса, ось 3, справа
+S 136,137,138,139,246,247 7 Pressure Modulation Valve ABS Axle 1 Left | Модулятор давления ABS, ось 1, слева
+S 136,137,138,139,246,247 8 Pressure Modulation Valve ABS Axle 1 Right | Модулятор давления ABS, ось 1, справа
+S 136,137,138,139,246,247 9 Pressure Modulation Valve ABS Axle 2 Left | Модулятор давления ABS, ось 2, слева
+S 136,137,138,139,246,247 10 Pressure Modulation Valve ABS Axle 2 Right | Модулятор давления ABS, ось 2, справа
+S 136,137,138,139,246,247 11 Pressure Modulation Valve ABS Axle 3 Left | Модулятор давления ABS, ось 3, слева
+S 136,137,138,139,246,247 12 Pressure Modulation Valve ABS Axle 3 Right | Модулятор давления ABS, ось 3, справа
+S 136,137,138,139,246,247 13 Retarder Control Relay | Реле управления ретардером
+S 136,137,138,139,246,247 14 Relay Diagonal 1 | Реле диагонали 1
+S 136,137,138,139,246,247 15 Relay Diagonal 2 | Реле диагонали 2
+S 136,137,138,139,246,247 16 Mode Switch ABS | Переключатель режима ABS
+S 136,137,138,139,246,247 17 Mode Switch ASR | Переключатель режима ASR
+S 136,137,138,139,246,247 18 DIF 1--ASR Valve | Клапан ASR, дифференциал 1
+S 136,137,138,139,246,247 19 DIF 2--ASR Valve | Клапан ASR, дифференциал 2
+S 136,137,138,139,246,247 20 Pneumatic Engine Control | Пневматическое управление двигателем
+S 136,137,138,139,246,247 21 Electronic Engine Control (Servomotor) | Электронное управление двигателем (сервомотор)
+S 136,137,138,139,246,247 22 Speed Signal Input | Вход сигнала скорости
+S 136,137,138,139,246,247 23 Tractor ABS Warning Light Bulb | Лампа ABS тягача
+S 136,137,138,139,246,247 24 ASR Light Bulb | Лампа ASR
+S 136,137,138,139,246,247 25 Wheel Sensor, ABS Axle 1 Average | Датчики скорости колёс оси 1 (среднее)
+S 136,137,138,139,246,247 26 Wheel Sensor, ABS Axle 2 Average | Датчики скорости колёс оси 2 (среднее)
+S 136,137,138,139,246,247 27 Wheel Sensor, ABS Axle 3 Average | Датчики скорости колёс оси 3 (среднее)
+S 136,137,138,139,246,247 28 Pressure Modulator, Drive Axle Relay Valve | Модулятор давления, ускорительный клапан ведущего моста
+S 136,137,138,139,246,247 29 Pressure Transducer, Drive Axle Relay Valve | Датчик давления, ускорительный клапан ведущего моста
+S 136,137,138,139,246,247 30 Master Control Relay | Главное реле управления
+S 136,137,138,139,246,247 31 Trailer Brake Slack Out of Adjustment Forward Axle Left | Нарушена регулировка тормоза прицепа, передняя ось, слева
+S 136,137,138,139,246,247 32 Trailer Brake Slack Out of Adjustment Forward Axle Right | Нарушена регулировка тормоза прицепа, передняя ось, справа
+S 136,137,138,139,246,247 33 Trailer Brake Slack Out of Adjustment Rear Axle Left | Нарушена регулировка тормоза прицепа, задняя ось, слева
+S 136,137,138,139,246,247 34 Trailer Brake Slack Out of Adjustment Rear Axle Right | Нарушена регулировка тормоза прицепа, задняя ось, справа
+S 136,137,138,139,246,247 35 Tractor Brake Slack Out of Adjustment Axle 1 Left | Нарушена регулировка тормоза тягача, ось 1, слева
+S 136,137,138,139,246,247 36 Tractor Brake Slack Out of Adjustment Axle 1 Right | Нарушена регулировка тормоза тягача, ось 1, справа
+S 136,137,138,139,246,247 37 Tractor Brake Slack Out of Adjustment Axle 2 Left | Нарушена регулировка тормоза тягача, ось 2, слева
+S 136,137,138,139,246,247 38 Tractor Brake Slack Out of Adjustment Axle 2 Right | Нарушена регулировка тормоза тягача, ось 2, справа
+S 136,137,138,139,246,247 39 Tractor Brake Slack Out of Adjustment Axle 3 Left | Нарушена регулировка тормоза тягача, ось 3, слева
+S 136,137,138,139,246,247 40 Tractor Brake Slack Out of Adjustment Axle 3 Right | Нарушена регулировка тормоза тягача, ось 3, справа
+S 136,137,138,139,246,247 41 Ride Height Relay | Реле высоты подвески
+S 136,137,138,139,246,247 42 Hold Modulator Valve Solenoid Axle 1 Left | Клапан удержания модулятора, ось 1, слева
+S 136,137,138,139,246,247 43 Hold Modulator Valve Solenoid Axle 1 Right | Клапан удержания модулятора, ось 1, справа
+S 136,137,138,139,246,247 44 Hold Modulator Valve Solenoid Axle 2 Left | Клапан удержания модулятора, ось 2, слева
+S 136,137,138,139,246,247 45 Hold Modulator Valve Solenoid Axle 2 Right | Клапан удержания модулятора, ось 2, справа
+S 136,137,138,139,246,247 46 Hold Modulator Valve Solenoid Axle 3 Left | Клапан удержания модулятора, ось 3, слева
+S 136,137,138,139,246,247 47 Hold Modulator Valve Solenoid Axle 3 Right | Клапан удержания модулятора, ось 3, справа
+S 136,137,138,139,246,247 48 Dump Modulator Valve Solenoid Axle 1 Left | Клапан сброса модулятора, ось 1, слева
+S 136,137,138,139,246,247 49 Dump Modulator Valve Solenoid Axle 1 Right | Клапан сброса модулятора, ось 1, справа
+S 136,137,138,139,246,247 50 Dump Modulator Valve Solenoid Axle 2 Left | Клапан сброса модулятора, ось 2, слева
+S 136,137,138,139,246,247 51 Dump Modulator Valve Solenoid Axle 2 Right | Клапан сброса модулятора, ось 2, справа
+S 136,137,138,139,246,247 52 Dump Modulator Valve Solenoid Axle 3 Left | Клапан сброса модулятора, ось 3, слева
+S 136,137,138,139,246,247 53 Dump Modulator Valve Solenoid Axle 3 Right | Клапан сброса модулятора, ось 3, справа
+S 136,137,138,139,246,247 54 Hydraulic Pump Motor | Электродвигатель гидронасоса
+S 136,137,138,139,246,247 55 Brake Light Switch 1 | Выключатель стоп-сигнала 1
+S 136,137,138,139,246,247 56 Brake Light Switch 2 | Выключатель стоп-сигнала 2
+S 136,137,138,139,246,247 57 Electronic Pressure Control, Axle 1 | Электронное управление давлением, ось 1
+S 136,137,138,139,246,247 58 Pneumatic Back-up Pressure Control, Axle 1 | Резервное пневматическое управление давлением, ось 1
+S 136,137,138,139,246,247 59 Brake Pressure Sensing, Axle 1 | Датчик тормозного давления, ось 1
+S 136,137,138,139,246,247 60 Electronic Pressure Control, Axle 2 | Электронное управление давлением, ось 2
+S 136,137,138,139,246,247 61 Pneumatic Back-up Pressure Control, Axle 2 | Резервное пневматическое управление давлением, ось 2
+S 136,137,138,139,246,247 62 Brake Pressure Sensing, Axle 2 | Датчик тормозного давления, ось 2
+S 136,137,138,139,246,247 63 Electronic Pressure Control, Axle 3 | Электронное управление давлением, ось 3
+S 136,137,138,139,246,247 64 Pneumatic Back-up Pressure Control, Axle 3 | Резервное пневматическое управление давлением, ось 3
+S 136,137,138,139,246,247 65 Brake Pressure Sensing, Axle 3 | Датчик тормозного давления, ось 3
+S 136,137,138,139,246,247 66 Electronic Pressure Control, Trailer Control | Электронное управление давлением, управление прицепом
+S 136,137,138,139,246,247 67 Pneumatic Back-up Pressure Control, Trailer Control | Резервное пневматическое управление давлением, управление прицепом
+S 136,137,138,139,246,247 68 Brake Pressure Sensing, Trailer Control | Датчик тормозного давления, управление прицепом
+S 136,137,138,139,246,247 69 Axle Load Sensor | Датчик нагрузки на ось
+S 136,137,138,139,246,247 70 Lining Wear Sensor, Axle 1 Left | Датчик износа накладок, ось 1, слева
+S 136,137,138,139,246,247 71 Lining Wear Sensor, Axle 1 Right | Датчик износа накладок, ось 1, справа
+S 136,137,138,139,246,247 72 Lining Wear Sensor, Axle 2 Left | Датчик износа накладок, ось 2, слева
+S 136,137,138,139,246,247 73 Lining Wear Sensor, Axle 2 Right | Датчик износа накладок, ось 2, справа
+S 136,137,138,139,246,247 74 Lining Wear Sensor, Axle 3 Left | Датчик износа накладок, ось 3, слева
+S 136,137,138,139,246,247 75 Lining Wear Sensor, Axle 3 Right | Датчик износа накладок, ось 3, справа
+S 136,137,138,139,246,247 76 Brake Signal Transmitter | Датчик тормозного сигнала
+S 136,137,138,139,246,247 77 Brake Signal Sensor 1 | Датчик тормозного сигнала 1
+S 136,137,138,139,246,247 78 Brake Signal Sensor 2 | Датчик тормозного сигнала 2
+S 136,137,138,139,246,247 79 Tire Dimension Supervision | Контроль размера шин
+S 136,137,138,139,246,247 80 Vehicle Deceleration Control | Управление замедлением
+S 136,137,138,139,246,247 81 Trailer ABS Warning Light Bulb | Лампа ABS прицепа
+S 136,137,138,139,246,247 82 Brake Torque Output Axle 1 Left | Выход тормозного момента, ось 1, слева
+S 136,137,138,139,246,247 83 Brake Torque Output Axle 1 Right | Выход тормозного момента, ось 1, справа
+S 136,137,138,139,246,247 84 Brake Torque Output Axle 2 Left | Выход тормозного момента, ось 2, слева
+S 136,137,138,139,246,247 85 Brake Torque Output Axle 2 Right | Выход тормозного момента, ось 2, справа
+S 136,137,138,139,246,247 86 Brake Torque Output Axle 3 Left | Выход тормозного момента, ось 3, слева
+S 136,137,138,139,246,247 87 Brake Torque Output Axle 3 Right | Выход тормозного момента, ось 3, справа
+S 136,137,138,139,246,247 88 Vehicle Dynamic Stability Control System (VDC) | Система курсовой устойчивости (VDC)
+S 136,137,138,139,246,247 89 Steering Angle Sensor | Датчик угла поворота руля
+S 136,137,138,139,246,247 90 Voltage Supply for Stability Control System | Питание системы курсовой устойчивости
+S 136,137,138,139,246,247 91 Brake Lining Display | Индикатор износа накладок
+S 136,137,138,139,246,247 92 Pressure Limitation Valve | Клапан ограничения давления
+S 136,137,138,139,246,247 93 Auxiliary Valve | Дополнительный клапан
+S 136,137,138,139,246,247 94 Hill holder System | Система удержания на подъёме
+S 136,137,138,139,246,247 95 Voltage Supply, Lining Wear Sensors, Axle 1 | Питание датчиков износа накладок, ось 1
+S 136,137,138,139,246,247 96 Voltage Supply, Lining Wear Sensors, Axle 2 | Питание датчиков износа накладок, ось 2
+S 136,137,138,139,246,247 97 Voltage Supply, Lining Wear Sensors, Axle 3 | Питание датчиков износа накладок, ось 3
+S 140,234 1 Left Fuel Level Sensor | Левый датчик уровня топлива
+S 140,234 2 Right Fuel Level Sensor | Правый датчик уровня топлива
+S 140,234 3 Fuel Feed Rate Sensor | Датчик расхода подачи топлива
+S 140,234 4 Fuel Return Rate Sensor | Датчик расхода в обратной магистрали
+S 140,234 5 Tachometer Gauge Coil | Катушка указателя: тахометр
+S 140,234 6 Speedometer Gauge Coil | Катушка указателя: спидометр
+S 140,234 7 Turbocharger Air Pressure Gauge Coil | Катушка указателя: давление наддува
+S 140,234 8 Fuel Pressure Gauge Coil | Катушка указателя: давление топлива
+S 140,234 9 Fuel Level Gauge Coil | Катушка указателя: уровень топлива
+S 140,234 10 Second Fuel Level Gauge Coil | Катушка указателя: уровень топлива 2
+S 140,234 11 Engine Oil Pressure Gauge Coil | Катушка указателя: давление масла
+S 140,234 12 Engine Oil Temperature Gauge Coil | Катушка указателя: температура масла
+S 140,234 13 Engine Coolant Temperature Gauge Coil | Катушка указателя: температура охлаждающей жидкости
+S 140,234 14 Pyrometer Gauge Coil | Катушка указателя: пирометр
+S 140,234 15 Transmission Oil Temperature Gauge Coil | Катушка указателя: температура масла КПП
+S 140,234 16 Transmission Oil Pressure Gauge Coil | Катушка указателя: давление масла КПП
+S 140,234 17 Forward Rear Axle Temperature Gauge Coil | Катушка указателя: температура переднего моста тележки
+S 140,234 18 Rear Rear Axle Temperature Gauge Coil | Катушка указателя: температура заднего моста тележки
+S 140,234 19 Voltmeter Gauge Coil | Катушка указателя: вольтметр
+S 140,234 20 Primary Air Pressure Gauge Coil | Катушка указателя: давление воздуха, первичный контур
+S 140,234 21 Secondary Air Pressure Gauge Coil | Катушка указателя: давление воздуха, вторичный контур
+S 140,234 22 Ammeter Gauge Coil | Катушка указателя: амперметр
+S 140,234 23 Air Application Gauge Coil | Катушка указателя: давление управления тормозами
+S 140,234 24 Air Restriction Gauge Coil | Катушка указателя: сопротивление воздушного фильтра
+S 142 1 Timing Sensor | Датчик синхронизации
+S 142 2 Timing Actuator | Механизм опережения впрыска
+S 142 3 Fuel Rack Position Sensor | Датчик положения топливной рейки
+S 142 4 Fuel Rack Actuator | Привод топливной рейки
+S 142 5 Oil Level Indicator Output | Выход индикатора уровня масла
+S 142 6 Tachometer Drive Output | Выход привода тахометра
+S 142 7 Speedometer Drive Output | Выход привода спидометра
+S 142 8 PWM Input (ABS/ASR) | ШИМ-вход (ABS/ASR)
+S 142 9 PWM Output | ШИМ-выход
+S 142 10 Auxiliary Output #1 | Вспомогательный выход #1
+S 142 11 Auxiliary Output #2 | Вспомогательный выход #2
+S 142 12 Auxiliary Output #3 | Вспомогательный выход #3
+S 143 1 Injector Cylinder #1 | Форсунка цилиндра 1
+S 143 2 Injector Cylinder #2 | Форсунка цилиндра 2
+S 143 3 Injector Cylinder #3 | Форсунка цилиндра 3
+S 143 4 Injector Cylinder #4 | Форсунка цилиндра 4
+S 143 5 Injector Cylinder #5 | Форсунка цилиндра 5
+S 143 6 Injector Cylinder #6 | Форсунка цилиндра 6
+S 143 7 Injector Cylinder #7 | Форсунка цилиндра 7
+S 143 8 Injector Cylinder #8 | Форсунка цилиндра 8
+S 143 9 Injector Cylinder #9 | Форсунка цилиндра 9
+S 143 10 Injector Cylinder #10 | Форсунка цилиндра 10
+S 143 11 Injector Cylinder #11 | Форсунка цилиндра 11
+S 143 12 Injector Cylinder #12 | Форсунка цилиндра 12
+S 143 13 Injector Cylinder #13 | Форсунка цилиндра 13
+S 143 14 Injector Cylinder #14 | Форсунка цилиндра 14
+S 143 15 Injector Cylinder #15 | Форсунка цилиндра 15
+S 143 16 Injector Cylinder #16 | Форсунка цилиндра 16
+S 143 17 Fuel Shutoff Valve | Клапан отсечки топлива
+S 143 18 Fuel Control Valve | Клапан управления подачей топлива
+S 143 19 Throttle Bypass Valve | Перепускной клапан дросселя
+S 143 20 Timing Actuator | Механизм опережения впрыска
+S 143 21 Engine Position Sensor | Датчик положения двигателя
+S 143 22 Timing Sensor | Датчик синхронизации
+S 143 23 Rack Actuator | Привод рейки ТНВД
+S 143 24 Rack Position Sensor | Датчик положения рейки ТНВД
+S 143 25 External Engine Protection Input | Внешний вход защиты двигателя
+S 143 26 Auxiliary Output Device Driver | Вспомогательный выход
+S 143 27 Cooling Fan Drive Output | Выход привода вентилятора
+S 143 28 Engine (Compression) Brake Output #1 | Выход компрессионного моторного тормоза #1
+S 143 29 Engine (Compression) Brake Output #2 | Выход компрессионного моторного тормоза #2
+S 143 30 Engine (Exhaust) Brake Output | Выход моторного тормоза (заслонка выпуска)
+S 143 31 Pressure Control Valve #1 | Клапан управления давлением #1
+S 143 32 Pressure Control Valve #2 | Клапан управления давлением #2
+S 146,200 1 HVAC Unit Discharge Temperature Sensor | Датчик температуры на выходе отопителя и кондиционера
+S 146,200 2 Evaporator Temperature Sensor | Датчик температуры испарителя
+S 146,200 3 Solar Load Sensor #1 | Датчик солнечной нагрузки #1
+S 146,200 4 Solar Load Sensor #2 | Датчик солнечной нагрузки #2
+S 146,200 5 Fresh/Recirculation Air Intake Door Actuator | Привод заслонки рециркуляции
+S 146,200 6 Mode Door #1 Actuator | Привод заслонки режима #1
+S 146,200 7 Mode Door #2 Actuator | Привод заслонки режима #2
+S 146,200 8 Mode Door #3 Actuator | Привод заслонки режима #3
+S 146,200 9 Blend Door Actuator | Привод заслонки смешивания
+S 146,200 10 Blower Motor | Электродвигатель вентилятора
+S 146,200 11 A/C Clutch Relay | Реле муфты компрессора кондиционера
+S 146,200 12 Water Valve | Кран отопителя
+S 146,200 13 Heater Exchanger Temperature Sensor | Датчик температуры радиатора отопителя
+S 146,200 14 In Cabin Temperature Sensor Blower | Вентилятор датчика температуры в кабине
+S 146,200 15 Blower Clutch | Муфта вентилятора отопителя
+S 146,200 16 Stepper Motor Phase 1 | Шаговый двигатель, фаза 1
+S 146,200 17 Stepper Motor Phase 2 | Шаговый двигатель, фаза 2
+S 146,200 18 Stepper Motor Phase 3 | Шаговый двигатель, фаза 3
+S 146,200 19 Stepper Motor Phase 4 | Шаговый двигатель, фаза 4
+S 146,200 20 Refrigerant Evaporator Inlet Temperature Sensor | Датчик температуры хладагента на входе испарителя
+S 146,200 21 Refrigerant Evaporator Outlet Temperature Sensor | Датчик температуры хладагента на выходе испарителя
+S 146,200 22 Refrigerant Evaporator Inlet Pressure Sensor | Датчик давления хладагента на входе испарителя
+S 146,200 23 Refrigerant Evaporator Outlet Pressure Sensor | Датчик давления хладагента на выходе испарителя
+S 146,200 24 Refrigerant Compressor Inlet Temperature Sensor | Датчик температуры хладагента на входе компрессора
+S 146,200 25 Refrigerant Compressor Outlet Temperature Sensor | Датчик температуры хладагента на выходе компрессора
+S 146,200 26 Refrigerant Compressor Inlet Pressure Sensor | Датчик давления хладагента на входе компрессора
+S 146,200 27 Refrigerant Compressor Outlet Pressure Sensor | Датчик давления хладагента на выходе компрессора
+S 146,200 28 Refrigerant Condenser Outlet Temperature Sensor | Датчик температуры хладагента на выходе конденсатора
+S 146,200 29 Refrigerant Condenser Outlet Pressure Sensor | Датчик давления хладагента на выходе конденсатора
+S 166,167,168,169 1 Operator Control Panel (OCP) | Панель управления (OCP)
+S 166,167,168,169 2 Pneumatic Control Unit (PCU) | Пневматический блок управления (PCU)
+S 166,167,168,169 3 PCU Steer Solenoid | PCU: клапан управляемой оси
+S 166,167,168,169 4 PCU Drive Solenoid | PCU: клапан ведущих осей
+S 166,167,168,169 5 PCU Solenoid Trailer #1, Tag #1, or Push #1 | PCU: клапан прицепа или доп. оси #1
+S 166,167,168,169 6 PCU Supply Solenoid | PCU: клапан питания
+S 166,167,168,169 7 PCU Control Solenoid | PCU: клапан управления
+S 166,167,168,169 8 PCU Deflate Solenoid | PCU: клапан стравливания
+S 166,167,168,169 9 Pneumatic--Steer Channel | Пневматика: канал управляемой оси
+S 166,167,168,169 10 Pneumatic--Drive Channel | Пневматика: канал ведущих осей
+S 166,167,168,169 11 Pneumatic--Trailer #1, Tag #1, or Push #1 Channel | Пневматика: канал прицепа или доп. оси #1
+S 166,167,168,169 12 Drive Axle Manifold Deflation Solenoid | Клапан стравливания коллектора ведущей оси
+S 166,167,168,169 13 Steer Axle Manifold Deflation Solenoid | Клапан стравливания коллектора управляемой оси
+S 166,167,168,169 14 PCU Solenoid Trailer #2, Tag #2, or Push #2 | PCU: клапан прицепа или доп. оси #2
+S 166,167,168,169 15 Brake Priority Pressure Switch | Датчик приоритета давления тормозов
+S 166,167,168,169 16 Pneumatic-Trailer #2, Tag #2, or Push #2 Channel | Пневматика: канал прицепа или доп. оси #2
+S 166,167,168,169 17 Wiring Harness | Жгут проводов
+S 166,167,168,169 18 Tire Pressure Sensor - # 1 | Датчик давления в шине #1
+S 166,167,168,169 19 Tire Pressure Sensor - # 2 | Датчик давления в шине #2
+S 166,167,168,169 20 Tire Pressure Sensor - # 3 | Датчик давления в шине #3
+S 166,167,168,169 21 Tire Pressure Sensor - # 4 | Датчик давления в шине #4
+S 166,167,168,169 22 Tire Pressure Sensor - # 5 | Датчик давления в шине #5
+S 166,167,168,169 23 Tire Pressure Sensor - # 6 | Датчик давления в шине #6
+S 166,167,168,169 24 Tire Pressure Sensor - # 7 | Датчик давления в шине #7
+S 166,167,168,169 25 Tire Pressure Sensor - # 8 | Датчик давления в шине #8
+S 166,167,168,169 26 Tire Pressure Sensor - # 9 | Датчик давления в шине #9
+S 166,167,168,169 27 Tire Pressure Sensor - # 10 | Датчик давления в шине #10
+S 166,167,168,169 28 Tire Pressure Sensor - # 11 | Датчик давления в шине #11
+S 166,167,168,169 29 Tire Pressure Sensor - # 12 | Датчик давления в шине #12
+S 166,167,168,169 30 Tire Pressure Sensor - # 13 | Датчик давления в шине #13
+S 166,167,168,169 31 Tire Pressure Sensor - # 14 | Датчик давления в шине #14
+S 166,167,168,169 32 Tire Pressure Sensor - # 15 | Датчик давления в шине #15
+S 166,167,168,169 33 Tire Pressure Sensor - # 16 | Датчик давления в шине #16
+S 166,167,168,169 34 Tire Temperature Sensor - # 1 | Датчик температуры шины #1
+S 166,167,168,169 35 Tire Temperature Sensor - # 2 | Датчик температуры шины #2
+S 166,167,168,169 36 Tire Temperature Sensor - # 3 | Датчик температуры шины #3
+S 166,167,168,169 37 Tire Temperature Sensor - # 4 | Датчик температуры шины #4
+S 166,167,168,169 38 Tire Temperature Sensor - # 5 | Датчик температуры шины #5
+S 166,167,168,169 39 Tire Temperature Sensor - # 6 | Датчик температуры шины #6
+S 166,167,168,169 40 Tire Temperature Sensor - # 7 | Датчик температуры шины #7
+S 166,167,168,169 41 Tire Temperature Sensor - # 8 | Датчик температуры шины #8
+S 166,167,168,169 42 Tire Temperature Sensor - # 9 | Датчик температуры шины #9
+S 166,167,168,169 43 Tire Temperature Sensor - # 10 | Датчик температуры шины #10
+S 166,167,168,169 44 Tire Temperature Sensor - # 11 | Датчик температуры шины #11
+S 166,167,168,169 45 Tire Temperature Sensor - # 12 | Датчик температуры шины #12
+S 166,167,168,169 46 Tire Temperature Sensor - # 13 | Датчик температуры шины #13
+S 166,167,168,169 47 Tire Temperature Sensor - # 14 | Датчик температуры шины #14
+S 166,167,168,169 48 Tire Temperature Sensor - # 15 | Датчик температуры шины #15
+S 166,167,168,169 49 Tire Temperature Sensor - # 16 | Датчик температуры шины #16
+S 166,167,168,169 50 Tire Sensor Voltage - # 1 | Напряжение датчика шины #1
+S 166,167,168,169 51 Tire Sensor Voltage - # 2 | Напряжение датчика шины #2
+S 166,167,168,169 52 Tire Sensor Voltage - # 3 | Напряжение датчика шины #3
+S 166,167,168,169 53 Tire Sensor Voltage - # 4 | Напряжение датчика шины #4
+S 166,167,168,169 54 Tire Sensor Voltage - # 5 | Напряжение датчика шины #5
+S 166,167,168,169 55 Tire Sensor Voltage - # 6 | Напряжение датчика шины #6
+S 166,167,168,169 56 Tire Sensor Voltage - # 7 | Напряжение датчика шины #7
+S 166,167,168,169 57 Tire Sensor Voltage - # 8 | Напряжение датчика шины #8
+S 166,167,168,169 58 Tire Sensor Voltage - # 9 | Напряжение датчика шины #9
+S 166,167,168,169 59 Tire Sensor Voltage - # 10 | Напряжение датчика шины #10
+S 166,167,168,169 60 Tire Sensor Voltage - # 11 | Напряжение датчика шины #11
+S 166,167,168,169 61 Tire Sensor Voltage - # 12 | Напряжение датчика шины #12
+S 166,167,168,169 62 Tire Sensor Voltage - # 13 | Напряжение датчика шины #13
+S 166,167,168,169 63 Tire Sensor Voltage - # 14 | Напряжение датчика шины #14
+S 166,167,168,169 64 Tire Sensor Voltage - # 15 | Напряжение датчика шины #15
+S 166,167,168,169 65 Tire Sensor Voltage - # 16 | Напряжение датчика шины #16
+S 177 1 Heater Circuit #1 | Цепь нагревателя #1
+S 177 2 Heater Circuit #2 | Цепь нагревателя #2
+S 177 3 Heater Circuit #3 | Цепь нагревателя #3
+S 177 4 Heater Circuit #4 | Цепь нагревателя #4
+S 177 5 Heater Circuit #5 | Цепь нагревателя #5
+S 177 6 Heater Circuit #6 | Цепь нагревателя #6
+S 177 7 Heater Circuit #7 | Цепь нагревателя #7
+S 177 8 Heater Circuit #8 | Цепь нагревателя #8
+S 177 9 Heater Circuit #9 | Цепь нагревателя #9
+S 177 10 Heater Circuit #10 | Цепь нагревателя #10
+S 177 11 Heater Circuit #11 | Цепь нагревателя #11
+S 177 12 Heater Circuit #12 | Цепь нагревателя #12
+S 177 13 Heater Circuit #13 | Цепь нагревателя #13
+S 177 14 Heater Circuit #14 | Цепь нагревателя #14
+S 177 15 Heater Circuit #15 | Цепь нагревателя #15
+S 177 16 Heater Circuit #16 | Цепь нагревателя #16
+S 177 17 Heater Regeneration System | Система регенерации нагревом
+S 178 1 Battery Positive Input | Вход: плюс батареи
+S 178 2 Battery Negative Input | Вход: минус батареи
+S 178 3 Current Shunt (-) Input | Вход: шунт тока (-)
+S 178 4 Current Shunt (+) Input | Вход: шунт тока (+)
+S 178 5 Starter Negative Input | Вход: минус стартера
+S 178 6 Alternator Negative Input | Вход: минус генератора
+S 178 7 Transducer +5V Excitation | Питание датчиков +5 В
+S 178 8 Starter Positive Input | Вход: плюс стартера
+S 178 9 Starter Solenoid Input | Вход: тяговое реле стартера
+S 178 10 Alternator Positive Input | Вход: плюс генератора
+S 178 11 Alternator Field Input | Вход: обмотка возбуждения генератора
+S 178 12 Fuel Solenoid Positive Input | Вход: плюс топливного клапана
+S 178 13 User Probe Input | Вход: щуп пользователя
+S 178 14 Fuel Supply Sender Input | Вход: датчик подачи топлива
+S 178 15 Air Cleaner Delta P Sender Input | Вход: датчик перепада на воздушном фильтре
+S 178 16 Fuel Filter Delta P Sender Input | Вход: датчик перепада на топливном фильтре
+S 178 17 Oil Filter Inlet Sender Input | Вход: датчик на входе масляного фильтра
+S 178 18 Fuel Return Sender Input | Вход: датчик обратной топливной магистрали
+S 178 19 Oil Filter Outlet Sender Input | Вход: датчик на выходе масляного фильтра
+S 178 20 Fuel Vacuum Sender Input | Вход: датчик разрежения топлива
+S 178 21 Battery Negative Input Circuit | Цепь входа: минус батареи
+S 178 22 Battery Positive Input Circuit | Цепь входа: плюс батареи
+S 178 23 Starter Positive Input Circuit | Цепь входа: плюс стартера
+S 178 24 Starter Negative Input Circuit | Цепь входа: минус стартера
+S 178 25 Starter Solenoid Input Circuit | Цепь входа: тяговое реле стартера
+S 178 26 Alternator Field Input Circuit | Цепь входа: обмотка возбуждения генератора
+S 178 27 Alternator Positive Input Circuit | Цепь входа: плюс генератора
+S 178 28 Alternator Negative Input Circuit | Цепь входа: минус генератора
+S 178 29 Current Sensor Discharge Circuit | Цепь датчика тока разряда
+S 178 30 Current Sensor Charge Circuit | Цепь датчика тока заряда
+S 222 1 Retarder Enable Solenoid Valve | Клапан включения ретардера
+S 222 2 Retarder Modulation Solenoid Valve | Клапан модуляции ретардера
+S 222 3 Retarder Response Solenoid Valve | Клапан отклика ретардера
+S 222 4 Retarder Modulation Request Sensor | Датчик запроса модуляции ретардера
+S 222 5 Retarder Response System Pressure Indicator | Индикатор давления системы ретардера
+S 232 1 Driver Air Bag Ignitor Loop | Цепь пиропатрона подушки водителя
+S 232 2 Passenger Air Bag Ignitor Loop | Цепь пиропатрона подушки пассажира
+S 232 3 Left Belt Tensioner Ignitor Loop | Цепь пиропатрона левого преднатяжителя ремня
+S 232 4 Right Belt Tensioner Ignitor Loop | Цепь пиропатрона правого преднатяжителя ремня
+S 232 5 Safety Restraint System (SRS) Lamp--directly controlled by the ECU | Лампа SRS (управляется блоком напрямую)
+S 232 6 Automotive Seat Occupancy Sensor (AOS)--Passenger Side | Датчик занятости сиденья пассажира (AOS)
+S 232 7 Side Collision Detector (SDC)--Left | Датчик бокового удара слева (SDC)
+S 232 8 Side Bag Ignitor Loop 1--Left | Цепь пиропатрона боковой подушки 1, слева
+S 232 9 Side Bag Ignitor Loop 2--Left | Цепь пиропатрона боковой подушки 2, слева
+S 232 10 Side Collision Detector--Right | Датчик бокового удара справа
+S 232 11 Side Bag Ignitor Loop 1--Right | Цепь пиропатрона боковой подушки 1, справа
+S 232 12 Side Bag Ignitor Loop 2--Right | Цепь пиропатрона боковой подушки 2, справа
+S 232 13 Rollover Sensor | Датчик опрокидывания
+S 232 14 Driver Air Bag Stage 2 Igniter Loop | Цепь пиропатрона второй ступени подушки водителя
+S 232 15 Passenger Air Bag Stage 2 Igniter Loop | Цепь пиропатрона второй ступени подушки пассажира
+F 0 Data valid but above normal operational range | значение выше нормы
+F 1 Data valid but below normal operational range | значение ниже нормы
+F 2 Data erratic, intermittent, or incorrect | данные нестабильны или неверны
+F 3 Voltage above normal or shorted high | напряжение выше нормы или замыкание на плюс
+F 4 Voltage below normal or shorted low | напряжение ниже нормы или замыкание на массу
+F 5 Current below normal or open circuit | ток ниже нормы или обрыв цепи
+F 6 Current above normal or grounded circuit | ток выше нормы или замыкание на массу
+F 7 Mechanical system not responding properly | механическая система не отвечает
+F 8 Abnormal frequency, pulse width, or period | неверная частота или длительность импульса
+F 9 Abnormal update rate | неверная частота обновления
+F 10 Abnormal rate of change | неверная скорость изменения
+F 11 Failure mode not identifiable | причина не определена
+F 12 Bad intelligent device or component | неисправен компонент
+F 13 Out of calibration | нарушена калибровка
+F 14 Special instructions | особые указания
+F 15 Reserved | зарезервировано

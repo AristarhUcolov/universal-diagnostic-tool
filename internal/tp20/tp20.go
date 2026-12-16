@@ -64,8 +64,12 @@ func Connect(ctx context.Context, mux *can.Mux, module byte, log journal.Logger)
 	if len(p) < 7 || p[1] != 0xD0 {
 		return nil, fmt.Errorf("%w: answer % X", ErrNoChannel, p)
 	}
-	c.txID = uint32(p[2]) | uint32(p[3]&0x0F)<<8
-	c.rxID = uint32(p[4]) | uint32(p[5]&0x0F)<<8
+	// The answer names the identifier the tester receives on (bytes 2-3,
+	// the module transmits there) and the one it sends on (bytes 4-5):
+	// "00 D0 00 03 40 07 01" means the module answers on 0x300 and
+	// listens on 0x740.
+	c.rxID = uint32(p[2]) | uint32(p[3]&0x0F)<<8
+	c.txID = uint32(p[4]) | uint32(p[5]&0x0F)<<8
 	rx := c.rxID
 	c.sub = mux.Subscribe(func(f *can.Frame) bool { return !f.Ext && f.ID == rx }, 256)
 	// Channel parameters: block size 15, ACK timeout 100 ms, 5 ms

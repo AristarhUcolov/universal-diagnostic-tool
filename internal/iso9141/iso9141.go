@@ -84,11 +84,31 @@ func (l *Link) readByte(timeout time.Duration) (byte, error) {
 	return l.line.RecvByte(timeout)
 }
 
-// Recv implements diag.Channel.
+// Recv implements diag.Channel. A corrupt or partial frame (line noise,
+// or two units answering on top of each other) is logged and skipped:
+// the next good frame before the deadline is returned.
 func (l *Link) Recv(ctx context.Context, timeout time.Duration) (diag.Message, error) {
-	if l.closed {
-		return diag.Message{}, diag.ErrClosed
+	deadline := time.Now().Add(timeout)
+	for {
+		if l.closed {
+			return diag.Message{}, diag.ErrClosed
+		}
+		if err := ctx.Err(); err != nil {
+			return diag.Message{}, err
+		}
+		remaining := time.Until(deadline)
+		if remaining <= 0 {
+			return diag.Message{}, diag.ErrTimeout
+		}
+		m, err := l.recvFrame(remaining)
+		if err == nil || diag.IsTimeout(err) {
+			return m, err
+		}
+		journal.Warnf(l.log, "iso9141", "%v (skipped)", err)
 	}
+}
+
+func (l *Link) recvFrame(timeout time.Duration) (diag.Message, error) {
 	first, err := l.readByte(timeout)
 	if err != nil {
 		return diag.Message{}, diag.ErrTimeout

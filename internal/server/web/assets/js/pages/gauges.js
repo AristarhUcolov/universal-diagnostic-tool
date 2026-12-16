@@ -158,8 +158,8 @@ function mafToRate(v, unit) {
 
 function tripSources(ecuId, params) {
   const by = o => params.find(p => p.obd === o && p.kind === 'num');
-  const speed = by('0D') || params.find(p => p.id === 'j1939.spn84');
-  const rate = by('5E') || params.find(p => p.id === 'j1939.spn183');
+  const speed = by('0D') || params.find(p => p.id === 'j1939.spn84' || p.id === 'j1587.pid84');
+  const rate = by('5E') || params.find(p => p.id === 'j1939.spn183' || p.id === 'j1587.pid183');
   const maf = by('10');
   return { ecu: ecuId, speed, rate: rate && rate.unit === 'l/h' ? rate : null, maf };
 }
@@ -235,12 +235,21 @@ function resultLabel(r) {
   return p ? presetLabel(p) : r.label;
 }
 
+// Acceleration results live in the settings file: the interface's
+// address (and with it the browser's storage) changes at every start.
+// Results kept by older versions in the browser are taken over once.
 function loadResults() {
-  try { return JSON.parse(localStorage.getItem('udt-accel') || '[]'); } catch (e) { return []; }
+  if (Array.isArray(store.settings.accel)) return store.settings.accel;
+  try {
+    const old = JSON.parse(localStorage.getItem('udt-accel') || '[]');
+    if (Array.isArray(old) && old.length) saveResults(old);
+    return Array.isArray(old) ? old : [];
+  } catch (e) { return []; }
 }
 
 function saveResults(list) {
-  try { localStorage.setItem('udt-accel', JSON.stringify(list.slice(0, 20))); } catch (e) { /* private mode */ }
+  const accel = list.slice(0, 20);
+  saveSettings({ accel }).catch(() => { /* kept for this session */ });
 }
 
 // crossing returns the moment a value passed level between two samples,
@@ -369,12 +378,35 @@ export function render(view) {
   }
 
   // ---- trip computer ----
-  function paintTrip() {
+  // The trip card is built once and its numbers change in place: a card
+  // rebuilt at every value would take the Reset button from under the
+  // finger.
+  let tripView = null;
+  function buildTrip(avail) {
     clear(tripBox);
-    if (!tripSrc || (!tripSrc.speed && !tripSrc.rate && !tripSrc.maf)) {
+    tripView = { avail };
+    if (!avail) {
       tripBox.append(el('div.card', el('h2', t('trip.title')), el('p.muted', t('trip.unavailable'))));
       return;
     }
+    const cell = (key, label) => {
+      const v = el('span.value', '—'), u = el('span.unit');
+      tripView[key] = { v, u };
+      return el('div.trip-cell', el('span.label', label), el('div', v, ' ', u));
+    };
+    tripView.note = el('p.muted.small');
+    tripBox.append(el('div.card.trip',
+      el('div.row.trip-head', el('h2', t('trip.title')), el('span.grow'),
+        el('button.small', { onclick: () => { resetTrip(); paintTrip(); } }, t('trip.reset'))),
+      el('div.trip-grid', cell('now', t('trip.now')), cell('avg', t('trip.avg')), cell('fuel', t('trip.fuel')),
+        cell('dist', t('trip.dist')), cell('time', t('trip.time')), cell('avgSpeed', t('trip.avgSpeed')), cell('vmax', t('trip.vmax'))),
+      tripView.note));
+  }
+
+  function paintTrip() {
+    const avail = !!(tripSrc && (tripSrc.speed || tripSrc.rate || tripSrc.maf));
+    if (!tripView || tripView.avail !== avail) buildTrip(avail);
+    if (!avail) return;
     const d = convert(trip.dist, 'km', units), vmax = convert(trip.vmax, 'km/h', units);
     const avgSpeed = trip.moving > 0 ? convert(trip.dist / trip.moving, 'km/h', units) : null;
     const avg = trip.dist > 0.2 && trip.fuel > 0 ? convert(trip.fuel / trip.dist * 100, 'l/100km', units) : null;
@@ -383,25 +415,23 @@ export function render(view) {
       inst = trip.speed !== null && trip.speed > 5 ? convert(trip.rate / trip.speed * 100, 'l/100km', units) : convert(trip.rate, 'l/h', units);
     }
     const fuel = units === 'imperial' ? { v: trip.fuel * 0.264172, unit: 'gal' } : { v: trip.fuel, unit: 'l' };
-    const cell = (label, v, unit, digits = 1) => el('div.trip-cell', el('span.label', label),
-      el('div', el('span.value', v === null || v === undefined ? '—' : fmt(v, digits)), ' ', el('span.unit', unitName(unit))));
-    const cells = [
-      inst ? cell(t('trip.now'), inst.v, inst.unit) : cell(t('trip.now'), null, ''),
-      cell(t('trip.avg'), avg && avg.v, avg ? avg.unit : (units === 'imperial' ? 'mpg' : 'l/100km')),
-      cell(t('trip.fuel'), tripSrc.rate || tripSrc.maf ? fuel.v : null, fuel.unit, 2),
-      cell(t('trip.dist'), tripSrc.speed ? d.v : null, d.unit, 2),
-      el('div.trip-cell', el('span.label', t('trip.time')), el('div', el('span.value', hms(trip.time)))),
-      cell(t('trip.avgSpeed'), avgSpeed && avgSpeed.v, avgSpeed ? avgSpeed.unit : 'km/h', 0),
-      cell(t('trip.vmax'), tripSrc.speed ? vmax.v : null, vmax.unit, 0),
-    ];
-    tripBox.append(el('div.card.trip',
-      el('div.row.trip-head', el('h2', t('trip.title')), el('span.grow'),
-        el('button.small', { onclick: () => { resetTrip(); paintTrip(); } }, t('trip.reset'))),
-      el('div.trip-grid', cells),
-      el('p.muted.small', [
-        !tripSrc.speed ? t('trip.noSpeed') : '',
-        trip.est || (!tripSrc.rate && tripSrc.maf) ? t('trip.estimated') : '',
-      ].filter(Boolean).join(' '))));
+    const set = (key, v, unit, digits = 1) => {
+      const c = tripView[key];
+      const text = v === null || v === undefined ? '—' : fmt(v, digits);
+      if (c.v.textContent !== text) c.v.textContent = text;
+      const u = unitName(unit);
+      if (c.u.textContent !== u) c.u.textContent = u;
+    };
+    set('now', inst ? inst.v : null, inst ? inst.unit : '');
+    set('avg', avg && avg.v, avg ? avg.unit : (units === 'imperial' ? 'mpg' : 'l/100km'));
+    set('fuel', tripSrc.rate || tripSrc.maf ? fuel.v : null, fuel.unit, 2);
+    set('dist', tripSrc.speed ? d.v : null, d.unit, 2);
+    tripView.time.v.textContent = hms(trip.time);
+    set('avgSpeed', avgSpeed && avgSpeed.v, avgSpeed ? avgSpeed.unit : 'km/h', 0);
+    set('vmax', tripSrc.speed ? vmax.v : null, vmax.unit, 0);
+    const note = [!tripSrc.speed ? t('trip.noSpeed') : '',
+      trip.est || (!tripSrc.rate && tripSrc.maf) ? t('trip.estimated') : ''].filter(Boolean).join(' ');
+    if (tripView.note.textContent !== note) tripView.note.textContent = note;
   }
 
   // ---- acceleration timing ----
@@ -496,9 +526,22 @@ export function render(view) {
     return h.length > 2 ? (h.length - 1) / ((h[h.length - 1] - h[0]) / 1000) : 0;
   }
 
+  // The acceleration card is rebuilt only when its state, preset or
+  // results change; the running time and the speed change in place, so
+  // the preset list stays open and the buttons stay under the finger.
+  let accelView = null;
   function paintAccel() {
-    clear(accelBox);
     const sp = speedParam();
+    const key = [!!sp, run.state, run.preset.id, run.results.length, run.last && run.last.at].join('|');
+    if (accelView && accelView.key === key) {
+      const sv = run.prev ? convert(run.prev.v, 'km/h', units) : null;
+      const speed = t('accel.speed') + ': ' + (sv ? fmt(sv.v, 0) + ' ' + unitName(sv.unit) : '—');
+      if (accelView.speed.textContent !== speed) accelView.speed.textContent = speed;
+      if (run.state === 'run' && run.prev) accelView.big.firstChild.textContent = ((run.prev.t - run.t0) / 1000).toFixed(2);
+      return;
+    }
+    clear(accelBox);
+    accelView = { key };
     if (!sp) {
       accelBox.append(el('div.card', el('h2', t('accel.title')), el('p.muted', t('accel.unavailable'))));
       return;
@@ -523,11 +566,13 @@ export function render(view) {
       : el('button.primary', { onclick: () => arm() }, t('accel.start'));
     const best = {};
     for (const r of run.results) if (!best[r.preset] || r.time < best[r.preset].time) best[r.preset] = r;
+    accelView.big = el('div.accel-time' + (run.state === 'run' ? '.running' : ''), document.createTextNode(big), el('span.unit', ' ' + t('chart.sec')));
+    accelView.speed = el('div.small.secondary', t('accel.speed') + ': ' + (sv ? fmt(sv.v, 0) + ' ' + unitName(sv.unit) : '—'));
     accelBox.append(el('div.card.accel',
       el('div.row.trip-head', el('h2', t('accel.title')), el('span.grow'), select, btn),
-      el('div.accel-main', el('div.accel-time' + (run.state === 'run' ? '.running' : ''), big, el('span.unit', ' ' + t('chart.sec'))),
+      el('div.accel-main', accelView.big,
         el('div.accel-side', el('div.accel-status', status),
-          el('div.small.secondary', t('accel.speed') + ': ' + (sv ? fmt(sv.v, 0) + ' ' + unitName(sv.unit) : '—')),
+          accelView.speed,
           run.state === 'done' && run.last ? el('div.small.secondary',
             [run.last.trap ? t('accel.trap') + ' ' + fmt(convert(run.last.trap, 'km/h', units).v, 0) + ' ' + unitName(convert(0, 'km/h', units).unit) : '',
               run.last.hz ? fill(t('accel.rate'), { hz: fmt(run.last.hz, 1) }) : ''].filter(Boolean).join(' · ')) : null)),

@@ -5,14 +5,14 @@
 # Руководство
 
 **Разделы:** [Запуск](#запуск) · [Интерфейс](#интерфейс) · [Подключение](#подключение) ·
-[Обзор](#обзор) · [Ошибки](#ошибки) · [Мониторы](#мониторы) ·
+[Обзор](#обзор) · [Все блоки](#все-блоки) · [Ошибки](#ошибки) · [Мониторы](#мониторы) ·
 [Параметры](#параметры) · [Приборы](#приборы) ·
 [Предупреждения](#предупреждения) ·
 [Блок управления](#блок-управления) · [Сервис](#сервис) ·
 [Проверки](#проверки) · [Терминал](#терминал) · [Монитор CAN](#монитор-can) · [Журнал](#журнал) ·
 [Настройки](#настройки) · [Мост ELM327](#мост-elm327) ·
 [С телефона](#с-телефона-или-планшета) ·
-[Командная строка](#командная-строка) ·
+[Гараж](#гараж) · [Командная строка](#командная-строка) ·
 [Если не связывается](#если-не-связывается) ·
 [Безопасность](#безопасность) · [Поддержать проект](#поддержать-проект)
 
@@ -71,18 +71,23 @@
 
 1. Вставьте адаптер в разъём машины и включите зажигание (двигатель можно
    завести).
-2. **Адаптер.** Карточки неустановленных драйверов (J2534, RP1210, PCAN,
+2. **Что диагностируем?** — легковой или фургон, мотоцикл, грузовик или
+   автобус, трактор или спецтехника. Под выбором — какой разъём и адаптер
+   нужны; программа предложит подходящий профиль и выберет пороги
+   предупреждений (например, 24 В у грузовика).
+3. **Адаптер.** Карточки неустановленных драйверов (J2534, RP1210, PCAN,
    Kvaser) помечены «не обнаружен».
-3. **Порт.** Для COM-адаптеров программа показывает найденные порты и
+4. **Порт.** Для COM-адаптеров программа показывает найденные порты и
    подписывает микросхему: FTDI, CH340, CP210x, PL2303, Bluetooth. Для Wi-Fi
    ELM327 укажите адрес (обычно `192.168.0.10:35000`), для J2534 — драйвер,
    для DoIP — IP машины (или оставьте пустым — программа поищет сама). Для
    **ELM327 Bluetooth LE** нажмите **«Найти адаптеры»** и выберите адаптер
    из списка (OBD-адаптеры помечены и стоят первыми): такие адаптеры не
    появляются как COM-порт.
-4. **Автомобиль / блок управления** — профиль. Не уверены — «Автоматически»;
+5. **Автомобиль / блок управления** — профиль. Не уверены — «Автоматически»;
    для ВАЗ/ГАЗ/УАЗ — «ВАЗ / ГАЗ / УАЗ — автоматически».
-5. **Подключиться.** «Ход подключения» показывает каждую попытку.
+6. **Подключиться.** «Ход подключения» показывает каждую попытку. Машины
+   2027 года и новее с OBD on UDS (SAE J1979-2) программа узнаёт сама.
 
 В следующий раз вверху страницы будет карточка **«Как в прошлый раз»**: тот
 же адаптер, порт и профиль одной кнопкой. При самом первом запуске на её месте
@@ -95,6 +100,29 @@
 скорость данных CAN FD, принудительное описание блока, эхо адаптера, способ
 быстрой инициализации, уровни DTR и RTS, скорость порта адаптера.
 
+**Грузовики через ELM327** (не проверено на реальной машине). Профили
+«Грузовики - SAE J1939» и «Только монитор шины CAN» работают и с ELM327,
+вставленным в 9-контактный разъём Deutsch через переходник. Адаптер слушает
+шину и сам отправляет запросы, поэтому всё идёт медленнее, чем с CAN-адаптером,
+а дешёвый клон на загруженной шине показывает только часть кадров. Скорость
+(250 или 500 кбит/с) программа подбирает сама или берёт из дополнительных
+настроек. Многие ELM327 рассчитаны только на 12 В — на машине с сетью 24 В
+нужен адаптер, который это выдерживает.
+
+**Старые грузовики и автобусы — SAE J1708 / J1587** (примерно 1990–2007, не
+проверено на реальной машине). Только адаптеры RP1210. Программа слушает
+шину, находит блоки, которые на ней говорят (двигатель, коробка, тормоза,
+приборы), и показывает их как один блок «SAE J1708/J1587 network»: коды всех
+узлов с названиями неисправностей, параметры, VIN, пробег и моточасы.
+
+**Мотоциклы Honda с PGM-FI** (примерно 2001–2020, не проверено на мотоцикле).
+Профиль «Мотоциклы - OBD (Евро-4/5), Suzuki, Kawasaki, Honda» и только кабель
+KKL с переходником на диагностический разъём мотоцикла (чаще всего красный,
+4 контакта, под сиденьем). Программа сначала пробует Suzuki и Kawasaki, затем
+будит блок Honda импульсом 70 мс. Если кабель не умеет сигнал break и выбран
+способ инициализации «0x00 @ 360 baud», для Honda программа понижает скорость
+до 129 бод — это умеет не каждый кабель.
+
 ## Обзор
 
 Блок, протокол, статус описания и адаптер; число ошибок с первыми кодами;
@@ -105,11 +133,43 @@
 «Показать основные параметры». Для OBD-II — готовность мониторов и лампа MIL.
 Для симулятора — кнопки управления двигателем и «добавить неисправность».
 
+## Все блоки
+
+Все блоки управления подключения на одной странице: что это за блок,
+протокол, адрес и коды неисправностей.
+
+- **Прочитать все коды** — по очереди читает коды каждого блока; кнопка
+  «Открыть» ведёт к кодам блока в разделе «Ошибки».
+- **Найти блоки** — ищет на шине CAN блоки, которые подключение само не
+  находит: АБС, подушки безопасности, приборы, кузовные блоки. Программа
+  посылает каждому известному адресу запрос TesterPresent (он ничего в блоке
+  не меняет) по схемам ISO 15765-4, Toyota, Hyundai/Kia, Ford/Mazda, VW и
+  Nissan/Renault, а затем опрашивает все 29-битные адреса. Ответившие блоки
+  читаются стандартными функциями UDS или KWP2000 и сразу появляются в
+  списке, на других страницах и в отчёте. Название блока («АБС», «Подушки
+  безопасности») угадано по адресу и у вашей марки может быть другим. Нужен
+  CAN-адаптер (PCAN, Kvaser, SLCAN, SocketCAN) и диагностический профиль;
+  проверено только на симуляторе.
+- **На что указывают коды вместе** — после чтения программа смотрит на коды
+  всех блоков сразу (см. ниже).
+
 ## Ошибки
 
 - **Прочитать** — коды с расшифровкой на языке интерфейса, статусом (активна,
   подтверждена, ожидает, постоянная, лампа MIL) и блоком-источником. Для
   OBD-II ниже показывается стоп-кадр — значения в момент записи ошибки.
+- **Снимок** (блоки UDS) — кнопка у кода: что блок записал вместе с ним
+  (обороты, температура, напряжение и другие значения) и расширенные данные —
+  обычно счётчики того, как часто и как давно была неисправность. Значения
+  стандартных идентификаторов OBD расшифровываются, остальные показаны
+  байтами.
+- **На что указывают коды вместе** — когда несколько кодов складываются в
+  одну картину, над таблицей появляется вывод: бедная смесь в обоих рядах,
+  пропуски вместе с бедной смесью, общий опорный 5 В нескольких датчиков,
+  пропавшие из сети блоки, низкое напряжение, код катализатора вместе с
+  кодами датчиков кислорода или пропусками, фазы газораспределения, утечка
+  наддува, датчики скорости колёс, герметичность бака. К каждому выводу —
+  что проверить первым: один ремонт может убрать все коды.
 - **Как исправить ▾** — под каждым кодом: что делает узел, признаки,
   возможные причины (от простых и дешёвых к дорогим) и как проверить. Метка
   у кода — насколько срочно: «Опасно ехать», «Устранить скоро», «Можно
@@ -139,6 +199,13 @@
   в допуске. Значение у края допуска — повод проверить деталь, пока она не
   отказала. Тесты с номерами 80–FF — тесты производителя: у них нет
   стандартного названия.
+
+- **Предпроверка к техосмотру** — кнопка «Проверить» читает готовность и
+  коды и оценивает, как машина пройдёт проверку токсичности по OBD: лампа
+  Check Engine, коды в памяти, ожидающие и постоянные коды, незавершённые
+  мониторы. Оценка — по правилам США (EPA): лампа не горит, не завершено не
+  больше одного монитора (у машин 1996–2000 годов — двух). В других странах
+  правила похожи, но детали отличаются.
 
 Результаты в стандартных единицах есть у машин с CAN (обычно с 2008 года).
 У старых протоколов (K-Line, J1850) режим 06 выдаёт значения в единицах
@@ -202,7 +269,14 @@
 
 Идентификация (номера блока и программы, VIN, если блок его хранит), кнопка
 копирования, описание блока: статус, машины, возможности, источники. Внизу —
-все блоки сеанса.
+все блоки сеанса. У машин с OBD-II здесь же контрольные суммы прошивки
+(CVN) — по ним видно, не меняли ли программу блока, — и счётчики работы
+мониторов (IUMPR): сколько раз монитор выполнился и сколько раз для этого
+были условия.
+
+VIN расшифровывается в разделе **«Справочник»**, и для этого подключение
+не нужно: изготовитель, страна, модельный год и проверка контрольной цифры
+(она обязательна для машин Северной Америки).
 
 ## Сервис
 
@@ -246,8 +320,18 @@
   «бедно».
 - **Датчик положения дросселя** — на заглушенном двигателе нажмите педаль
   до упора и отпустите: показания должны пройти весь ход от 0 до 100 %.
+- **Топливные коррекции** — полная коррекция (краткосрочная плюс
+  долгосрочная) на холостом ходу и на 2500 об/мин. Бедно только на холостом
+  ходу — подсос воздуха мимо расходомера; бедно и на оборотах — не хватает
+  топлива или расходомер занижает; богато — лишнее топливо; ряды цилиндров
+  различаются — причина на одном ряду. Норма — в пределах ±10 %.
+- **Нейтрализатор** — на прогретом двигателе при 2000–2500 об/мин
+  сравнивает передний и задний датчики кислорода: за исправным
+  нейтрализатором задний держится ровно, за изношенным повторяет передний.
 
 Если блок не сообщает нужных значений, проверка помечена «Недоступно».
+Если отпустить педаль или заглушить двигатель после оценки, результат шага
+сохраняется.
 
 ## Терминал
 
@@ -255,12 +339,40 @@
 названием сервиса и расшифровкой отказа. Кнопки частых запросов зависят от
 протокола. Каждый обмен попадает в журнал.
 
+У протоколов без сервисов запрос свой: для J1939 — номер PGN (`00 FE CA` —
+DM1), для J1587 — номер параметра PID и при желании блок MID (`C2 80` — коды
+двигателя), для Honda — запрос без рамки и контрольной суммы (`71 11` —
+таблица 11, `74 01` — первая страница текущих ошибок). Запросы, которые
+пишут в блок, снимают его защиту или касаются иммобилайзера, программа не
+отправляет.
+
 ## Монитор CAN
 
-Только для CAN-адаптеров. Все кадры с идентификатором, данными, числом и
+Для CAN-адаптеров и ELM327. Все кадры с идентификатором, данными, числом и
 периодом; для J1939 — номер PGN. Отправка своих кадров включается в
 **Настройках → Режим эксперта**: неосторожный кадр на шине может повлиять на
-работу машины.
+работу машины. ELM327 только слушает (команда AT MA) и ничего не отправляет;
+дешёвый клон на загруженной шине пропускает часть кадров.
+
+## Гараж
+
+История диагностики машин, без подключения. Когда программа читает или
+стирает коды, она записывает это в историю машины: каждое подключение —
+отдельная строка, в ней блоки с найденными кодами, время стирания и коды,
+которые вернулись после него. Код, которого не было в прошлый раз, помечен
+«новый», а пропавшие с прошлого раза перечислены ниже.
+
+- Машина узнаётся по **VIN**. Блок, который VIN не сообщает (Микас, Январь),
+  узнаётся по описанию и прошивке, поэтому машины с одинаковым блоком и
+  прошивкой попадают в одну запись. Адаптер на это не влияет: та же машина
+  через ELM327 и через KKL — одна запись. Если блок ответил о себе не
+  полностью, чтение в историю не попадает — программа спросит снова при
+  следующем чтении, чтобы не смешать две машины.
+- Подключения к симулятору в историю не записываются.
+- **Название** — своё имя машины (владелец, госномер); **Удалить** — машину
+  со всей историей.
+- История лежит в файле `garage.json` в папке `udt-data` и никуда не
+  отправляется. Выключается в настройках.
 
 ## Журнал
 
@@ -312,6 +424,7 @@ udt raw     [связь] "21 01" ...
 udt reset   [связь]      перезагрузить блок управления и восстановить связь
 udt bridge  [связь] [-listen 0.0.0.0:35000]
 udt lookup  P0130 ...    расшифровать коды без подключения
+udt vin     XTA21099043519846 ...   расшифровать VIN без подключения
 ```
 
 `udt dtc` печатает под каждым кодом, какой раздел справочника по ремонту к
@@ -350,6 +463,15 @@ udt live -adapter sim -sim gaz-mikas -params twat,freq,uacc
   dbitrate 2000000 fd on`. У CANable 2.0 скорость данных — 2 или 5 Мбит/с.
 - **J2534 / RP1210:** нет в списке — не установлен драйвер производителя;
   ошибка разрядности — запустите `udt-x86.exe`.
+- **ELM327 и J1939:** переходник на 9-контактный разъём и правильная
+  скорость; BUFFER FULL в журнале значит, что адаптер не успевает за шиной, —
+  для дешёвых клонов это обычно, программа сразу слушает снова.
+- **J1708 / J1587:** только RP1210; шина J1708 — на контактах F и G
+  9-контактного разъёма или A и B 6-контактного; если в журнале нет ни одного
+  сообщения, проверьте, что адаптер умеет J1708.
+- **Мотоциклы Honda:** только KKL; зажигание включено, выключатель двигателя
+  на руле в положении RUN; способ инициализации — break. Блок засыпает без
+  запросов — программа будит его снова сама.
 - **CAN:** правильная скорость (легковые — 500 кбит/с, грузовики — 250 или
   500); на стенде без машины нужен резистор 120 Ом на концах шины.
 - **DoIP / ENET:** кабель должен включать линию активации; задайте сетевой
@@ -441,18 +563,23 @@ Folders** shows where the data is.
 
 1. Plug the adapter into the car and switch the ignition on (the engine may
    run).
-2. **Adapter.** Cards whose driver is not installed (J2534, RP1210, PCAN,
+2. **What are you diagnosing?** — a car or van, a motorcycle, a truck or
+   bus, a tractor or machinery. Below the choice: which socket and adapter
+   it needs; the program offers a fitting profile and picks the alert limits
+   (24 V on a truck, for example).
+3. **Adapter.** Cards whose driver is not installed (J2534, RP1210, PCAN,
    Kvaser) say "not detected".
-3. **Port.** For serial adapters the program lists the ports it found and
+4. **Port.** For serial adapters the program lists the ports it found and
    names the chip: FTDI, CH340, CP210x, PL2303, Bluetooth. For a Wi-Fi ELM327
    enter the address (usually `192.168.0.10:35000`), for J2534 the driver,
    for DoIP the car's IP (or leave it empty — the program searches). For an
    **ELM327 Bluetooth LE** press **"Find adapters"** and pick the adapter
    from the list (OBD adapters are marked and listed first): such adapters
    never show up as a serial port.
-4. **Vehicle / control unit** — the profile. Not sure — "Automatic"; for
+5. **Vehicle / control unit** — the profile. Not sure — "Automatic"; for
    VAZ/GAZ/UAZ — "VAZ / GAZ / UAZ — automatic".
-5. **Connect.** The progress list shows every attempt.
+6. **Connect.** The progress list shows every attempt. Cars of model year
+   2027 and later with OBD on UDS (SAE J1979-2) are recognised by themselves.
 
 Next time a **"Connect like last time"** card at the top of the page offers
 the same adapter, port and profile with one button. On the very first start a
@@ -465,6 +592,31 @@ about 2020; PCAN-USB FD, CANable 2.0 or a SocketCAN FD interface) and the CAN
 FD data rate, a forced control unit description, adapter echo, fast-init
 method, DTR and RTS levels, adapter port speed.
 
+**Trucks through an ELM327** (not yet tried on a real vehicle). The "Trucks -
+SAE J1939" and "CAN bus monitor only" profiles work with an ELM327 plugged
+into the 9-pin Deutsch connector through an adapter cable too. The adapter
+listens to the bus and sends the requests itself, so everything is slower
+than with a CAN adapter, and a cheap clone on a busy bus shows only part of
+the frames. The program finds the bit rate (250 or 500 kbit/s) itself or
+takes it from Advanced. Many ELM327s are made for 12 V only — a vehicle with
+a 24 V system needs an adapter rated for it.
+
+**Older trucks and buses — SAE J1708 / J1587** (about 1990–2007, not yet
+tried on a real vehicle). RP1210 adapters only. The program listens to the
+bus, finds the units talking on it (engine, transmission, brakes,
+instruments) and shows them as one unit, "SAE J1708/J1587 network": the
+codes of all units with the names of the failures, live values, VIN,
+distance and engine hours.
+
+**Honda motorcycles with PGM-FI** (about 2001–2020, not yet tried on a
+motorcycle). The "Motorcycles - OBD (Euro 4/5), Suzuki, Kawasaki, Honda"
+profile and a KKL cable only, with an adapter to the bike's diagnostic
+connector (most often red, 4-pin, under the seat). The program tries Suzuki
+and Kawasaki first, then wakes the Honda unit with a 70 ms pulse. If the
+cable cannot make a break signal and the "0x00 @ 360 baud" fast-init method
+is chosen, the program lowers the speed to 129 baud for Honda — not every
+cable can do that.
+
 ## Overview
 
 Control unit, protocol, description status and adapter; the number of codes
@@ -475,12 +627,44 @@ the codes again. After you stopped polling by hand, the tiles wait for "Show
 key values". For OBD-II: monitor readiness and the MIL. For the simulator:
 engine controls and "inject a fault".
 
+## All units
+
+All control units of the connection on one page: what the unit is, its
+protocol, address and trouble codes.
+
+- **Read all codes** — reads the codes of every unit in turn; "Open" leads to
+  the unit's codes on the trouble codes page.
+- **Find units** — searches the CAN bus for the units a connection does not
+  find by itself: ABS, airbag, instruments, body units. The program sends a
+  TesterPresent request (it changes nothing in a unit) to every known address
+  of the ISO 15765-4, Toyota, Hyundai/Kia, Ford/Mazda, VW and Nissan/Renault
+  schemes, then tries every 29-bit address. Units that answer are read with
+  the standard UDS or KWP2000 services and show up at once in the list, on
+  the other pages and in the report. The name of a unit ("ABS", "Airbag") is
+  guessed from its address and may differ on your make. It needs a CAN
+  adapter (PCAN, Kvaser, SLCAN, SocketCAN) and a diagnostic profile; tried
+  only on the simulator.
+- **What the codes point to together** — after reading, the program looks
+  at the codes of all units at once (see below).
+
 ## Trouble codes
 
 - **Read** — codes with descriptions in the interface language, status
   (active, confirmed, pending, permanent, MIL) and the source unit. For
   OBD-II the freeze frame is shown below — values at the moment the code was
   stored.
+- **Snapshot** (UDS units) — a button next to a code: what the unit recorded
+  with it (engine speed, temperature, voltage and other values) and the
+  extended data — usually counters of how often and how long ago the fault
+  was seen. Values of the standard OBD identifiers are decoded, the others are
+  shown as bytes.
+- **What the codes point to together** — when several codes add up to one
+  picture, a conclusion appears above the table: lean on both banks, misfires
+  with a lean mixture, a shared 5 V reference of several sensors, units
+  missing from the network, low voltage, a catalyst code with oxygen sensor
+  or misfire codes, valve timing, a boost leak, wheel speed sensors, a leak
+  in the fuel tank system. Each one says what to check first: one repair may
+  clear all the codes.
 - **How to fix ▾** — under each code: what the part does, symptoms, possible
   causes (cheap and simple first) and how to check them. The badge says how
   urgent it is: "Driving on is risky", "Repair soon", "Can wait"; a summary
@@ -510,6 +694,13 @@ For OBD-II (EOBD) vehicles.
   it lies between them. A value near a limit is a reason to check the part
   before it fails. Tests 80–FF belong to the manufacturer and have no
   standard name.
+
+- **Emissions inspection pre-check** — "Check" reads the readiness and the
+  codes and tells how the car would do in an OBD emissions inspection: the
+  check-engine lamp, stored, pending and permanent codes, monitors not
+  finished. The estimate follows the US (EPA) rules: the lamp off, at most
+  one monitor not finished (two for model years 1996 to 2000). Other
+  countries have similar rules, but details differ.
 
 Results in standard units exist on CAN vehicles (usually from 2008). Older
 protocols (K-Line, J1850) report service 06 in manufacturer units, so the
@@ -571,7 +762,14 @@ alert ends when the value is back to normal. **Settings** switch alerts off.
 
 Identification (unit and software numbers, the VIN if the unit stores it), a
 copy button, the description: status, vehicles, capabilities, sources. All
-units of the session are listed at the bottom.
+units of the session are listed at the bottom. OBD-II vehicles also show the
+calibration verification numbers (CVN) — they tell whether the unit's
+software was changed — and the monitor performance counters (IUMPR): how
+often a monitor ran and how often its conditions were met.
+
+A VIN is decoded in the **Reference** section, without a connection: maker,
+country, model year and the check digit (required on North American
+vehicles).
 
 ## Service
 
@@ -613,9 +811,18 @@ measures and explains the result.
   lean.
 - **Throttle sensor** — engine stopped, press the pedal to the floor and
   release it: the reading must cover the whole range from 0 to 100 %.
+- **Fuel trims** — the total trim (short plus long term) at idle and at
+  2500 rpm. Lean at idle only — air gets in past the air flow meter; lean at
+  speed too — too little fuel or an air flow meter reading low; rich — too
+  much fuel; the cylinder banks differ — the cause is on one bank. Within
+  ±10 % is normal.
+- **Catalytic converter** — warm engine at 2000 to 2500 rpm: compares the
+  front and rear oxygen sensors. Behind a working converter the rear one
+  stays steady, behind a worn one it follows the front one.
 
 A check is marked "Not available" when the unit does not report the values
-it needs.
+it needs. A step keeps its result when the pedal is released or the engine
+stopped after it was judged.
 
 ## Terminal
 
@@ -623,11 +830,40 @@ Any request in hex (`21 01`, `1A 80`, `22 F1 90`) and the unit's answer with
 the service name and the reason of a refusal. Quick-request buttons depend on
 the protocol. Every exchange goes to the journal.
 
+Protocols without services take their own requests: for J1939 a PGN number
+(`00 FE CA` — DM1), for J1587 a parameter number (PID), optionally followed
+by a unit (MID) (`C2 80` — the engine's codes), for Honda the request without
+its frame and checksum (`71 11` — table 11, `74 01` — the first page of the
+present faults). Requests that write to a unit, unlock it or concern the
+immobiliser are never sent.
+
 ## CAN monitor
 
-CAN adapters only. Every frame with identifier, data, count and period; the
-PGN for J1939. Sending frames is enabled in **Settings → Expert mode**: a
-careless frame on the bus can affect the vehicle.
+CAN adapters and ELM327. Every frame with identifier, data, count and
+period; the PGN for J1939. Sending frames is enabled in **Settings → Expert
+mode**: a careless frame on the bus can affect the vehicle. An ELM327 only
+listens (the AT MA command) and sends nothing; a cheap clone on a busy bus
+misses part of the frames.
+
+## Garage
+
+The diagnostic history of the vehicles, without a connection. When the
+program reads or clears codes, it writes this into the vehicle's history:
+each connection is one entry with the units, the codes found, the time of the
+clearing and the codes that came back after it. A code that was not there
+the time before is marked "new"; those gone since then are listed below.
+
+- A vehicle is known by its **VIN**. A control unit that does not tell the
+  VIN (Микас, Январь) is known by its description and software, so cars with
+  the same unit and software share one entry. The adapter does not matter:
+  the same car through an ELM327 and through a KKL cable is one entry. When
+  the unit tells only part of its identification, the reading is not kept —
+  the program asks again on the next reading, so two cars are never mixed.
+- Connections to the simulator are not kept in the history.
+- **Name** — a name of your own (the owner, the number plate); **Delete** —
+  the vehicle with its whole history.
+- The history is the file `garage.json` in the `udt-data` folder and is never
+  sent anywhere. It can be switched off in the settings.
 
 ## Journal
 
@@ -679,6 +915,7 @@ udt raw     [conn] "21 01" ...
 udt reset   [conn]       restart the control unit and restore communication
 udt bridge  [conn] [-listen 0.0.0.0:35000]
 udt lookup  P0130 ...    describe codes offline
+udt vin     XTA21099043519846 ...   decode VINs offline
 ```
 
 `udt dtc` prints under each code the repair advice section it belongs to.
@@ -716,6 +953,15 @@ shows whether requests go out (`tx`) and answers come back (`rx`).
   Mbit/s.
 - **J2534 / RP1210:** not listed — the maker's driver is not installed; a
   bitness error — run `udt-x86.exe`.
+- **ELM327 and J1939:** an adapter cable to the 9-pin connector and the right
+  bit rate; BUFFER FULL in the journal means the adapter cannot keep up with
+  the bus — usual for cheap clones, the program listens again at once.
+- **J1708 / J1587:** RP1210 only; the J1708 bus is on pins F and G of the
+  9-pin connector or A and B of the 6-pin one; if the journal shows no
+  message at all, check that the adapter supports J1708.
+- **Honda motorcycles:** KKL only; ignition on, the engine stop switch on the
+  handlebar at RUN; the break fast-init method. The unit falls asleep without
+  requests — the program wakes it up again by itself.
 - **CAN:** the right bit rate (cars 500 kbit/s, trucks 250 or 500); on a
   bench without a car the bus needs 120 Ω terminators at both ends.
 - **DoIP / ENET:** the cable must drive the activation line; give the network

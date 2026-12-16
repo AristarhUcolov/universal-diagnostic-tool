@@ -87,7 +87,7 @@ export function render(view) {
           const tile = tiles[v.id];
           if (!tile || !v.ok) continue;
           tile.v = v.v;
-          tile.val.textContent = v.t ? v.t : fmt(v.v, tile.p.digits);
+          tile.val.textContent = v.l ? tr(v.l) : v.t ? v.t : fmt(v.v, tile.p.digits);
         }
       } catch (e) { /* the next action reports problems */ }
     }
@@ -296,7 +296,7 @@ export function render(view) {
       off.onclick = () => act(a, 'off', 0, off);
       body = el('div.row.svc-controls', on, off);
     } else if (a.kind === 'pulse') {
-      const p = el('button.primary', '⚡ ' + t('tests.pulse'));
+      const p = el('button.primary', icon('zap'), t('tests.pulse'));
       p.onclick = () => act(a, 'pulse', 0, p);
       body = el('div.row.svc-controls', p);
     } else {

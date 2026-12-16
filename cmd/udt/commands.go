@@ -22,6 +22,7 @@ import (
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/sim"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/vehicle"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/version"
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/vin"
 )
 
 const helpText = `Universal Diagnostic Tool %s
@@ -36,8 +37,9 @@ const helpText = `Universal Diagnostic Tool %s
   udt live    [conn] [-params a,b] [-interval 500ms] [-count N]   print live values
   udt raw     [conn] "21 01" ...    send raw requests (hex)
   udt reset   [conn]       restart the control unit (ecuReset) and reconnect
-  udt bridge  [conn] [-listen 0.0.0.0:35000]   share the connection as an ELM327 for apps
+  udt bridge  [conn] [-listen 0.0.0.0:35000] [-allow-writes]   share the connection as an ELM327 for apps
   udt lookup  P0130 ...    describe trouble codes offline
+  udt vin     XTA21099043519846 ...   decode VINs offline (maker, country, year, check digit)
   udt version
 
 Connection flags [conn]:
@@ -46,7 +48,9 @@ Connection flags [conn]:
   -profile auto|obd|ru-auto|ru-kwp|ru-legacy|vag-kw1281|vag-tp20|uds|kwp|j1939|monitor
   -sim gaz-mikas|vaz-j72|vaz-m154|vaz-r83|obd-kline|vag-kline|can|vag-can|truck|doip
   -address 10   -init fast|slow   -bitrate 500000   -txid 7E0 -rxid 7E8   -ecu <definition id>
-  -baud 38400   -lang ru|en   -v (print the journal)
+  -canfd -dbitrate 2000000          (UDS over CAN FD)
+  -echo auto|on|off  -dtr on|off  -rts on|off  -initmode break|baud360   (KKL cable)
+  -baud 38400   -lang ru|en   -v (print the journal)   -data <folder>
 
 Examples:
   udt scan -adapter kkl -port COM3 -profile ru-auto        (GAZ/VAZ/UAZ with a KKL cable)
@@ -74,9 +78,15 @@ func runCommand(cmd string, args []string) int {
 	case "profiles":
 		return cmdProfiles(langFlag("profiles", args))
 	case "definitions":
+		fs := flag.NewFlagSet("definitions", flag.ExitOnError)
+		data := fs.String("data", "", "data folder with user control unit descriptions")
+		_ = fs.Parse(args)
+		loadUserData(*data)
 		return cmdDefinitions()
 	case "lookup":
 		return cmdLookup(args)
+	case "vin":
+		return cmdVIN(args)
 	case "scan", "dtc", "live", "raw", "bridge", "reset":
 		return cmdSession(cmd, args)
 	}
@@ -206,10 +216,104 @@ func cmdLookup(args []string) int {
 	return 0
 }
 
+func cmdVIN(args []string) int {
+	fs := flag.NewFlagSet("vin", flag.ExitOnError)
+	langFlag := fs.String("lang", "", "ru or en")
+	_ = fs.Parse(args)
+	l := lang(*langFlag)
+	if fs.NArg() == 0 {
+		fmt.Fprintln(os.Stderr, "usage: udt vin XTA21099043519846 ...")
+		return 2
+	}
+	tt := func(en, ru string) string { return i18n.T(en, ru).Get(l) }
+	code := 0
+	for n, arg := range fs.Args() {
+		if n > 0 {
+			fmt.Println()
+		}
+		in := vin.Decode(arg)
+		w := table()
+		row := func(name, value string) {
+			if value != "" {
+				fmt.Fprintf(w, "%s\t%s\n", name, value)
+			}
+		}
+		row("VIN", in.VIN)
+		if in.Valid {
+			row(tt("Format", "Формат"), tt("valid (17 characters)", "верный (17 символов)"))
+		} else {
+			row(tt("Format", "Формат"), tt("not a valid VIN", "это не правильный VIN"))
+			code = 1
+		}
+		maker := in.Manufacturer
+		if maker == "" {
+			maker = tt("not in the table", "нет в таблице")
+		}
+		if in.Kind != "" {
+			maker += ", " + vinKind(in.Kind, l)
+		}
+		row(tt("Manufacturer", "Изготовитель"), in.WMI+"  "+maker)
+		row(tt("Region", "Регион"), in.Region.Get(l))
+		row(tt("Country", "Страна"), in.Country.Get(l))
+		if in.ModelYear > 0 {
+			y := fmt.Sprint(in.ModelYear)
+			if !in.YearSure {
+				var other []string
+				for _, x := range in.Years {
+					if x != in.ModelYear {
+						other = append(other, fmt.Sprint(x))
+					}
+				}
+				if len(other) > 0 {
+					y += "  " + tt("(probably; the character can also mean ", "(вероятно; символ может означать и ") + strings.Join(other, ", ") + ")"
+				} else {
+					y += "  " + tt("(probably: outside North America and China the year character is not mandatory)", "(вероятно: вне Северной Америки и Китая символ года не обязателен)")
+				}
+			}
+			row(tt("Model year", "Модельный год"), y)
+		}
+		switch in.Check {
+		case vin.CheckValid:
+			row(tt("Check digit", "Контрольная цифра"), tt("correct", "верна"))
+		case vin.CheckInvalid:
+			row(tt("Check digit", "Контрольная цифра"), fmt.Sprintf(tt("does not match (the number gives %s)", "не совпадает (по номеру выходит %s)"), in.CheckExpected))
+		default:
+			if in.Valid {
+				row(tt("Check digit", "Контрольная цифра"), tt("not used by this maker", "этот изготовитель её не использует"))
+			}
+		}
+		row(tt("Plant", "Завод"), in.Plant)
+		row(tt("Serial number", "Серийный номер"), in.Serial)
+		w.Flush()
+		for _, p := range in.Problems {
+			fmt.Println("  ! " + p.Get(l))
+		}
+	}
+	return code
+}
+
+func vinKind(k, l string) string {
+	names := map[string]i18n.Text{
+		"car":         i18n.T("passenger car", "легковой"),
+		"light-truck": i18n.T("pickup / van", "пикап / фургон"),
+		"truck":       i18n.T("truck", "грузовик"),
+		"bus":         i18n.T("bus", "автобус"),
+		"moto":        i18n.T("motorcycle", "мотоцикл"),
+		"agri":        i18n.T("agricultural machine", "сельхозтехника"),
+		"trailer":     i18n.T("trailer", "прицеп"),
+	}
+	if t, ok := names[k]; ok {
+		return t.Get(l)
+	}
+	return k
+}
+
 type connFlags struct {
-	cfg     vehicle.Config
-	lang    string
-	verbose bool
+	cfg      vehicle.Config
+	lang     string
+	verbose  bool
+	data     string
+	dtr, rts string
 }
 
 func bindConn(fs *flag.FlagSet) *connFlags {
@@ -225,9 +329,40 @@ func bindConn(fs *flag.FlagSet) *connFlags {
 	fs.StringVar(&c.cfg.RxID, "rxid", "", "UDS response id (hex)")
 	fs.StringVar(&c.cfg.ECU, "ecu", "", "force a control unit description")
 	fs.IntVar(&c.cfg.Baud, "baud", 0, "serial speed of the adapter")
+	fs.BoolVar(&c.cfg.CANFD, "canfd", false, "UDS over CAN FD")
+	fs.IntVar(&c.cfg.DataBitrate, "dbitrate", 0, "CAN FD data phase bit rate (default 2000000)")
+	fs.StringVar(&c.cfg.Echo, "echo", "", "KKL cable echo: auto, on, off")
+	fs.StringVar(&c.dtr, "dtr", "", "KKL cable DTR line: on or off (default on)")
+	fs.StringVar(&c.rts, "rts", "", "KKL cable RTS line: on or off (default off)")
+	fs.StringVar(&c.cfg.InitMode, "initmode", "", "K-Line wake-up: break or baud360")
 	fs.StringVar(&c.lang, "lang", "", "output language: ru or en")
 	fs.BoolVar(&c.verbose, "v", false, "print the communication journal")
+	fs.StringVar(&c.data, "data", "", "data folder with user control unit descriptions (default: as the interface)")
 	return c
+}
+
+// finish applies the flags that need checking after parsing.
+func (c *connFlags) finish() error {
+	for _, f := range []struct {
+		name, v string
+		dst     **bool
+	}{{"dtr", c.dtr, &c.cfg.DTR}, {"rts", c.rts, &c.cfg.RTS}} {
+		switch strings.ToLower(f.v) {
+		case "":
+		case "on", "1", "true":
+			b := true
+			*f.dst = &b
+		case "off", "0", "false":
+			b := false
+			*f.dst = &b
+		default:
+			return fmt.Errorf("-%s must be on or off", f.name)
+		}
+	}
+	for _, err := range loadUserData(c.data) {
+		fmt.Fprintln(os.Stderr, "definition error:", err)
+	}
+	return nil
 }
 
 // printLogger prints journal entries to stderr.
@@ -249,8 +384,13 @@ func cmdSession(cmd string, args []string) int {
 	interval := fs.Duration("interval", 500*time.Millisecond, "live update interval")
 	count := fs.Int("count", 0, "number of live updates (0 = until Ctrl+C)")
 	listen := fs.String("listen", "0.0.0.0:35000", "bridge address")
+	allowWrites := fs.Bool("allow-writes", false, "bridge: let apps write, run routines and outputs (default: reading only)")
 	_ = fs.Parse(args)
 	l := lang(c.lang)
+	if err := c.finish(); err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		return 2
+	}
 
 	ctx, cancel := signalContext()
 	defer cancel()
@@ -400,7 +540,7 @@ func cmdSession(cmd string, args []string) int {
 			}
 		}
 	case "bridge":
-		b, err := bridge.Start(*listen, func() *vehicle.Session { return sess }, log)
+		b, err := bridge.Start(*listen, func() *vehicle.Session { return sess }, log, *allowWrites)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			return 1

@@ -5,6 +5,7 @@ package server
 
 import (
 	"crypto/rand"
+	"crypto/subtle"
 	"embed"
 	"encoding/hex"
 	"encoding/json"
@@ -21,6 +22,7 @@ import (
 
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/bridge"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/ecu"
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/garage"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/journal"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/settings"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/update"
@@ -35,12 +37,15 @@ var webFS embed.FS
 type Server struct {
 	Token    string
 	settings *settings.Settings
-	journal  *journal.Journal
-	mgr      *manager
-	srv      *http.Server
-	ln       net.Listener
-	index    *template.Template
-	lan      bool
+	// stMu guards settings: requests run concurrently, and the interface,
+	// connecting and live polling all change them.
+	stMu    sync.Mutex
+	journal *journal.Journal
+	mgr     *manager
+	srv     *http.Server
+	ln      net.Listener
+	index   *template.Template
+	lan     bool
 
 	statusMu   sync.Mutex
 	statusSubs map[chan struct{}]bool
@@ -48,8 +53,17 @@ type Server struct {
 	bridgeMu sync.Mutex
 	bridge   *bridge.Server
 
+	// scanDone/scanTotal show the progress of a running system scan.
+	scanMu              sync.Mutex
+	scanDone, scanTotal int
+
 	updates  *update.Checker
 	firstRun bool // the program starts for the first time
+
+	// garage is the history of the vehicles diagnosed; gst remembers
+	// which one the current connection is.
+	garage *garage.Store
+	gst    garageState
 }
 
 // New creates the server.
@@ -59,7 +73,8 @@ func New(st *settings.Settings, j *journal.Journal) (*Server, error) {
 		return nil, err
 	}
 	s := &Server{Token: hex.EncodeToString(tok), settings: st, journal: j, statusSubs: map[chan struct{}]bool{},
-		updates: &update.Checker{Current: version.Version}, firstRun: st.Fresh()}
+		updates: &update.Checker{Current: version.Version}, firstRun: st.Fresh(),
+		garage: garage.Open(filepath.Join(settings.Dir(), "garage.json"))}
 	s.mgr = newManager(j, s.notifyStatus)
 	idx, err := fs.ReadFile(webFS, "web/index.html")
 	if err != nil {
@@ -71,7 +86,24 @@ func New(st *settings.Settings, j *journal.Journal) (*Server, error) {
 	}
 	// User definitions extend the built-in ones.
 	ecu.Builtin().LoadDir(settings.Sub("definitions"))
+	s.startGarage()
 	return s, nil
+}
+
+// prefs returns a copy of the settings that is safe to read.
+func (s *Server) prefs() settings.Settings {
+	s.stMu.Lock()
+	defer s.stMu.Unlock()
+	return s.settings.Clone()
+}
+
+// changePrefs changes the settings under the lock and saves them.
+func (s *Server) changePrefs(fn func(st *settings.Settings)) (settings.Settings, error) {
+	s.stMu.Lock()
+	defer s.stMu.Unlock()
+	fn(s.settings)
+	err := s.settings.Save()
+	return s.settings.Clone(), err
 }
 
 // Listen starts serving on addr ("127.0.0.1:0" picks a free port) and
@@ -120,8 +152,11 @@ func localIP() string {
 
 // Close stops everything.
 func (s *Server) Close() error {
+	s.stopGarage()
 	s.mgr.disconnect()
 	s.stopBridge()
+	// Let the control units hear goodbye and the adapter close.
+	s.mgr.waitReleased(5 * time.Second)
 	if s.srv != nil {
 		return s.srv.Close()
 	}
@@ -137,17 +172,29 @@ func isLoopback(r *http.Request) bool {
 	return ip != nil && ip.IsLoopback()
 }
 
-// middleware protects the API: the Host header must be a local name
+// allowedHost tells whether a Host header names this computer in a way
+// a web site cannot imitate. DNS rebinding points a site's own domain
+// name at this computer, so only "localhost" and IP addresses are
+// accepted: loopback ones always, any address when the interface is
+// shared on the network (phones open it by the computer's address).
+func allowedHost(host string, lan bool) bool {
+	if h, _, err := net.SplitHostPort(host); err == nil {
+		host = h
+	}
+	host = strings.TrimSuffix(strings.Trim(host, "[]"), ".")
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && (ip.IsLoopback() || lan)
+}
+
+// middleware protects the API: the Host header must name this computer
 // (DNS rebinding) and API calls must carry the session token, which
 // only pages served by this program know.
 func (s *Server) middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		host := r.Host
-		if h, _, err := net.SplitHostPort(host); err == nil {
-			host = h
-		}
-		local := host == "127.0.0.1" || host == "localhost" || host == "::1" || host == "[::1]"
-		if !local && !s.lan {
+		if !allowedHost(r.Host, s.lan) {
 			http.Error(w, "forbidden host", http.StatusForbidden)
 			return
 		}
@@ -158,7 +205,7 @@ func (s *Server) middleware(next http.Handler) http.Handler {
 			if tok == "" {
 				tok = r.URL.Query().Get("t")
 			}
-			if tok != s.Token {
+			if subtle.ConstantTimeCompare([]byte(tok), []byte(s.Token)) != 1 {
 				http.Error(w, "missing or wrong access token", http.StatusUnauthorized)
 				return
 			}
@@ -186,7 +233,15 @@ func (s *Server) routes(mux *http.ServeMux) {
 	mux.Handle("GET /assets/", http.StripPrefix("/", noCache(files)))
 
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, map[string]any{"ok": true, "version": version.Version, "definitionErrors": ecu.Builtin().Errors()})
+		// CI checks that every built-in description loads from
+		// "definitionErrors": null. This address needs no token, so it
+		// tells only how many were rejected; the messages, which name
+		// files on this computer, are in /api/info.
+		var rejected any
+		if n := len(ecu.Builtin().Errors()); n > 0 {
+			rejected = n
+		}
+		writeJSON(w, map[string]any{"ok": true, "version": version.Version, "definitionErrors": rejected})
 	})
 	mux.HandleFunc("GET /api/info", s.apiInfo)
 	mux.HandleFunc("GET /api/ports", s.apiPorts)
@@ -202,6 +257,7 @@ func (s *Server) routes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/ecu/{id}/dtc", s.apiDTC)
 	mux.HandleFunc("POST /api/ecu/{id}/dtc/clear", s.apiClearDTC)
 	mux.HandleFunc("GET /api/ecu/{id}/freeze", s.apiFreeze)
+	mux.HandleFunc("GET /api/ecu/{id}/dtc/detail", s.apiDTCDetail)
 	mux.HandleFunc("GET /api/ecu/{id}/readiness", s.apiReadiness)
 	mux.HandleFunc("GET /api/ecu/{id}/tests", s.apiTests)
 	mux.HandleFunc("GET /api/ble/scan", s.apiBLEScan)
@@ -222,11 +278,18 @@ func (s *Server) routes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/monitor/send", s.apiMonitorSend)
 	mux.HandleFunc("GET /api/dtc/search", s.apiDTCSearch)
 	mux.HandleFunc("GET /api/repair", s.apiRepair)
+	mux.HandleFunc("GET /api/analyze", s.apiAnalyze)
+	mux.HandleFunc("GET /api/garage", s.apiGarage)
+	mux.HandleFunc("GET /api/garage/{id}", s.apiGarageVehicle)
+	mux.HandleFunc("PATCH /api/garage/{id}", s.apiGarageRename)
+	mux.HandleFunc("DELETE /api/garage/{id}", s.apiGarageDelete)
+	mux.HandleFunc("GET /api/vin", s.apiVIN)
 	mux.HandleFunc("GET /api/journal", s.apiJournal)
 	mux.HandleFunc("GET /api/journal/export.csv", s.apiJournalCSV)
 	mux.HandleFunc("POST /api/journal/clear", s.apiJournalClear)
 	mux.HandleFunc("GET /api/events", s.apiEvents)
 	mux.HandleFunc("GET /api/report", s.apiReport)
+	mux.HandleFunc("POST /api/scan", s.apiScan)
 	mux.HandleFunc("POST /api/bridge/start", s.apiBridgeStart)
 	mux.HandleFunc("POST /api/bridge/stop", s.apiBridgeStop)
 	mux.HandleFunc("POST /api/sim/control", s.apiSimControl)

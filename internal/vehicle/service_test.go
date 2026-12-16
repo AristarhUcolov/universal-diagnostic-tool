@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/can"
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/diag"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/ecu"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/kline"
 )
@@ -17,6 +19,8 @@ func TestErrorCode(t *testing.T) {
 		fmt.Errorf("legacy: %w: sent 62 0E 08 88 0D", kline.ErrNoEcho):     "no_echo",
 		fmt.Errorf("actuate: %w", &ecu.ConditionError{Need: "engine_off"}): "engine_off",
 		kline.ErrEcho: "",
+		fmt.Errorf("500 kbit/s: no answer (11-bit: pcan: CAN_Write: 0x8: %w)", can.ErrBusErrors): "bus_errors",
+		fmt.Errorf("live: %w", diag.ErrTimeout):                                                  "no_answer",
 	} {
 		if got := ErrorCode(err); got != want {
 			t.Errorf("ErrorCode(%v) = %q, want %q", err, got, want)

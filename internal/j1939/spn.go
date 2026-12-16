@@ -32,8 +32,10 @@ func (s *SPN) Decode(data []byte) (float64, bool) {
 			return 0, false
 		}
 		raw := (data[i] >> s.Bit) & (1<<s.Bits - 1)
-		if raw == 1<<s.Bits-1 {
-			return 0, false // not available
+		// The two highest values of a discrete field mean "error" and
+		// "not available" (2-bit states: 10 and 11).
+		if raw == 1<<s.Bits-1 || (s.Bits >= 2 && raw == 1<<s.Bits-2) {
+			return 0, false
 		}
 		return float64(raw)*s.Scale + s.Offset, true
 	}
@@ -113,10 +115,7 @@ func SPNByNumber(n uint32) *SPN {
 
 // SPNName returns the name of an SPN (generic text when unknown).
 func SPNName(n uint32) i18n.Text {
-	if s := SPNByNumber(n); s != nil {
-		return s.Name
-	}
-	if t, ok := extraSPNNames[n]; ok {
+	if t, ok := SPNNameKnown(n); ok {
 		return t
 	}
 	return i18n.T(fmt.Sprintf("SPN %d", n), fmt.Sprintf("SPN %d", n))

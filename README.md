@@ -10,8 +10,8 @@
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/aristarh.ucolov)
 [![DonationAlerts](https://img.shields.io/badge/DonationAlerts-support-f57d07)](https://www.donationalerts.com/c/aristarh_ucolov)
 
-Бесплатная программа для диагностики легковых автомобилей, грузовиков,
-автобусов и техники через компьютер — с тем адаптером, который у вас уже есть:
+Бесплатная программа для диагностики легковых автомобилей, мотоциклов,
+грузовиков, автобусов и техники через компьютер — с тем адаптером, который у вас уже есть:
 K-Line кабель (VAG KKL 409.1), ELM327, OBDLink, J2534 PassThru, USB-CAN,
 грузовые адаптеры RP1210, Ethernet-кабель (DoIP, BMW ENET). Читает и стирает
 ошибки с расшифровкой на **русском и английском**, показывает работу двигателя
@@ -93,14 +93,27 @@ VW Passat B6 (TP 2.0), грузовик J1939 и автомобиль с диа�
 
 ## Что умеет
 
-- **Ошибки** — чтение и стирание; расшифровка из встроенной базы (656
-  описаний: SAE J2012, ВАЗ/ГАЗ/УАЗ KWP2000, Микас, VAG) на русском и
-  английском; статусы (активна, подтверждена, ожидает, лампа MIL); стоп-кадр
-  OBD-II; отчёт для печати.
+- **Ошибки** — чтение и стирание; расшифровка из встроенной базы (3014
+  описаний: SAE J2012 — коды P, B, C и U, ВАЗ/ГАЗ/УАЗ KWP2000, Микас, VAG,
+  Kawasaki, Honda) на русском и английском; статусы (активна, подтверждена, ожидает,
+  постоянная, лампа MIL); стоп-кадр OBD-II; снимок кода у блоков UDS
+  (условия в момент ошибки и счётчики); отчёт для печати с машиной по VIN,
+  итогом, лампой неисправности и стоп-кадром.
 - **Как исправить** — у каждого кода: что делает узел, признаки, причины от
   простых к дорогим, как проверить и насколько это срочно («опасно ехать»,
   «устранить скоро», «можно отложить»). 33 раздела справочника по ремонту на
   русском и английском — в разделе «Ошибки», в отчёте и без подключения.
+- **Анализ кодов вместе** — когда несколько кодов указывают на одну причину
+  (бедная смесь в обоих рядах, общий опорный 5 В датчиков, обрыв шины CAN,
+  низкое напряжение, код катализатора вместе с кодами датчиков кислорода или
+  пропусками), программа говорит об этом прямо и подсказывает, что проверить
+  первым: один ремонт может убрать все коды.
+- **Все блоки** — блоки управления подключения с их кодами на одной странице и
+  поиск на шине CAN блоков, которые подключение само не находит (АБС,
+  подушки безопасности, приборы, кузовные блоки): запрос TesterPresent по
+  известным схемам адресов (ISO 15765-4, Toyota, Hyundai/Kia, Ford/Mazda,
+  VW, Nissan/Renault) и по всем 29-битным адресам. Найденные блоки читаются
+  стандартными функциями UDS или KWP2000; коды всех блоков — одной кнопкой.
 - **Параметры в реальном времени** — таблица с минимумом и максимумом,
   графики (у каждого параметра своя ось), готовые наборы («Основные»,
   «Холостой ход», «Смесь и топливо»), запись в CSV и «сырые записи» с
@@ -117,7 +130,8 @@ VW Passat B6 (TP 2.0), грузовик J1939 и автомобиль с диа�
 - **Мониторы** — готовность мониторов OBD-II и результаты самопроверок блока
   (режим 06) с допусками: датчики кислорода, катализатор, пропуски
   зажигания по каждому цилиндру. Деталь на грани допуска видна раньше, чем
-  появится код ошибки.
+  появится код ошибки. Предпроверка к техосмотру: лампа, коды в памяти,
+  постоянные коды и незавершённые мониторы — по правилам проверки OBD.
 - **Предупреждения** — перегрев, низкое или слишком высокое напряжение,
   перекрут: сообщение, отметка в верхней строке и звук на любой странице.
 - **Сервис** — перезагрузка блока управления (связь восстанавливается
@@ -128,11 +142,20 @@ VW Passat B6 (TP 2.0), грузовик J1939 и автомобиль с диа�
   состоянии, и сама вернёт блоку всё включённое по таймеру.
 - **Проверки** — пошаговые проверки с оценкой «норма / не норма»:
   аккумулятор и генератор, прогрев и термостат, холостой ход, датчик
-  кислорода, датчик положения дросселя.
+  кислорода, датчик положения дросселя, топливные коррекции на холостом ходу
+  и на 2500 об/мин (подсос воздуха, подача топлива, разница рядов),
+  нейтрализатор по двум датчикам кислорода.
+- **VIN** — изготовитель, страна, модельный год и проверка контрольной
+  цифры: в «Справочнике», в отчёте и командой `udt vin`.
+- **Гараж** — история каждой машины: при каждом подключении коды всех
+  прочитанных блоков, стирали ли их и какие вернулись, что появилось и что
+  пропало с прошлого раза. Машина узнаётся по VIN, а без него — по блоку
+  управления. История хранится только на этом компьютере; её можно
+  выключить в настройках.
 - **Терминал** — любой запрос в hex и сырой ответ: KWP2000, UDS, OBD-II,
-  Микас, KW1281.
+  Микас, KW1281, J1939, J1587, Honda.
 - **Монитор шины CAN** — все кадры, период, расшифровка J1939; отправка
-  кадров в режиме эксперта.
+  кадров в режиме эксперта. Работает и на ELM327 — только прослушивание.
 - **Журнал** — каждый байт в обе стороны, события протокола и ошибки; поиск,
   экспорт в CSV, файл на диске для разбора или отправки специалисту.
 - **Мост ELM327** — программа представляется Wi-Fi ELM327, и приложения,
@@ -141,7 +164,8 @@ VW Passat B6 (TP 2.0), грузовик J1939 и автомобиль с диа�
 - **С телефона или планшета** — интерфейс открывается в браузере любого
   устройства в той же сети.
 - **Командная строка** — `udt scan`, `udt dtc`, `udt live`, `udt raw`,
-  `udt reset`, `udt bridge`, `udt lookup` для скриптов и слабых ноутбуков.
+  `udt reset`, `udt bridge`, `udt lookup`, `udt vin` для скриптов и слабых
+  ноутбуков.
 - **Удобство** — палитра команд **Ctrl+K**: раздел, действие, параметр или
   код неисправности по нескольким буквам; в верхней строке видно, сколько
   значений опрашивается и как часто, идёт ли запись и какое напряжение
@@ -159,12 +183,12 @@ VW Passat B6 (TP 2.0), грузовик J1939 и автомобиль с диа�
 
 | Адаптер | Подключение | Что умеет в программе |
 |---|---|---|
-| K-Line кабель: VAG KKL 409.1 (FTDI, CH340), K+DCAN в режиме K-Line, RS232 KKL, переходники ГАЗ/ВАЗ 12-pin | COM-порт | все протоколы K-Line: KWP2000, ISO 9141-2, Микас-5.4/7.1, Январь-4, VW KW1281 |
-| ELM327 USB / Bluetooth / Wi-Fi, OBDLink SX/LX/MX+/EX, STN1110/2120, vLinker | COM-порт, Wi-Fi | OBD-II (все пять протоколов), KWP2000 ВАЗ/ГАЗ/УАЗ, UDS |
+| K-Line кабель: VAG KKL 409.1 (FTDI, CH340), K+DCAN в режиме K-Line, RS232 KKL, переходники ГАЗ/ВАЗ 12-pin | COM-порт | все протоколы K-Line: KWP2000, ISO 9141-2, Микас-5.4/7.1, Январь-4, VW KW1281, мотоциклы Honda |
+| ELM327 USB / Bluetooth / Wi-Fi, OBDLink SX/LX/MX+/EX, STN1110/2120, vLinker | COM-порт, Wi-Fi | OBD-II (все пять протоколов), KWP2000 ВАЗ/ГАЗ/УАЗ, UDS, J1939 и монитор CAN (только прослушивание) |
 | ELM327 Bluetooth LE (BLE 4.0): Vgate iCar Pro BLE, Veepeak OBDCheck BLE, vLinker BLE, OBDLink CX | Bluetooth LE, кнопка «Найти» | то же, что ELM327 |
 | J2534 PassThru: Tactrix OpenPort 2.0, Scanmatik 2, Mini-VCI, VCM II, MDI, MVCI, VXDIAG, Godiag GD101, Autel MaxiFlash… | драйвер производителя | OBD-II, KWP2000, UDS, VW TP 2.0, J1939, монитор CAN |
 | USB-CAN: CANable / CANable 2.0, CANtact, Lawicel CANUSB (slcan); PEAK PCAN-USB (FD); Kvaser; SocketCAN на Linux | COM-порт или драйвер | OBD-II, UDS (также по CAN FD), VW TP 2.0, J1939, монитор CAN |
-| Грузовые RP1210: Nexiq USB-Link, Noregon DLA+, Dearborn DPA5, Cummins INLINE, CAT CA3, Jaltest Link… | драйвер производителя | SAE J1939 |
+| Грузовые RP1210: Nexiq USB-Link, Noregon DLA+, Dearborn DPA5, Cummins INLINE, CAT CA3, Jaltest Link… | драйвер производителя | SAE J1939, SAE J1708 / J1587 |
 | Ethernet: кабель OBD–RJ45 (DoIP), BMW ENET (HSFZ) | сеть | UDS, OBD-II по DoIP |
 
 Что работает напрямую, что — через драйвер J2534/RP1210, а что закрыто
@@ -174,15 +198,29 @@ VW Passat B6 (TP 2.0), грузовик J1939 и автомобиль с диа�
 ## Автомобили и блоки управления
 
 - **Любой автомобиль с OBD-II / EOBD** (США с 1996 года, Европа — бензиновые
-  с 2001, дизельные с 2004): ошибки, параметры, готовность, стоп-кадр, VIN.
+  с 2001, дизельные с 2004): ошибки, параметры, готовность, стоп-кадр, VIN,
+  контрольные суммы прошивки (CVN) и счётчики работы мониторов (IUMPR).
+  Машины 2027 года и новее с OBD on UDS (SAE J1979-2) — тоже.
 - **ВАЗ, ГАЗ, УАЗ по K-Line:** Bosch M1.5.4N, Январь-5.1, VS-5.1, Январь-7.2,
   Bosch M7.9.7, Микас-10.3/11 по KWP2000; Микас-5.4/7.1 и Январь-4 — по
   раннему протоколу (9600 бод, без инициализации).
 - **VW, Audi, Seat, Skoda:** KW1281 по K-Line (примерно до 2005 года), KWP2000
   на TP 2.0 по CAN (экспериментально), UDS.
 - **Грузовики, автобусы, тракторы (SAE J1939):** обороты, температуры,
-  давление масла, расход, пробег, моточасы; активные (DM1) и сохранённые
-  (DM2) ошибки с SPN/FMI; стирание (DM3, DM11).
+  давление масла, расход, пробег, моточасы; активные (DM1), сохранённые
+  (DM2), ожидающие (DM6) и постоянные (DM28) ошибки с SPN/FMI и названиями
+  636 параметров; стоп-кадр (DM4), готовность (DM5, DM21), калибровки (DM19),
+  счётчики мониторов (DM20); стирание (DM3, DM11). Через ELM327 — тоже, но
+  медленнее: адаптер слушает шину и сам отправляет запросы.
+- **Старые грузовики и автобусы (SAE J1708 / J1587, примерно 1990–2007):**
+  через адаптеры RP1210 — коды всех блоков с названиями узлов и неисправностей,
+  параметры, VIN, пробег и моточасы, стирание кодов.
+- **Мотоциклы:** Suzuki (SDS) и Kawasaki (KDS) по K-Line — ошибки,
+  идентификация, параметры; Honda с PGM-FI (примерно 2001–2020) по своему
+  протоколу — параметры двигателя, текущие и сохранённые ошибки, их стирание
+  (только кабель KKL: ELM327 не умеет нужный импульс пробуждения). Описания
+  составлены по открытым источникам и работам энтузиастов и помечены «не
+  проверено».
 - **Любой блок с KWP2000 или UDS:** по адресу на K-Line или CAN-
   идентификаторам — идентификация, ошибки, терминал.
 
@@ -195,8 +233,8 @@ VW Passat B6 (TP 2.0), грузовик J1939 и автомобиль с диа�
 ## Конвертер протоколов
 
 Программа устроена слоями: адаптер → канал «запрос — ответ» → протокол
-(KWP2000, UDS, OBD-II, Микас, KW1281, J1939) → единый интерфейс блока
-управления. Всё, что выше канала, работает с любым адаптером, который этот
+(KWP2000, UDS, OBD-II, Микас, KW1281, J1939, J1587, Honda) → единый
+интерфейс блока управления. Всё, что выше канала, работает с любым адаптером, который этот
 канал умеет. Один и тот же код читает ошибки Январь-7.2 через KKL-кабель,
 ELM327 или J2534, а OBD-II — по K-Line, J1850, CAN или Ethernet.
 
@@ -222,7 +260,9 @@ OBD-II из его параметров и кодов.
   исправлены, а кадры настоящего блока вошли в автотесты вместе с ответом
   Январь-7.2. Стирание ошибок Микас, сервисные функции на настоящем блоке и
   другие адаптеры — особенно J2534, RP1210, PCAN, Kvaser, DoIP — ещё не
-  испытывались. Если у вас есть адаптер и машина, проверьте и напишите в
+  испытывались. Поиск блоков, OBD on UDS, мотоциклы (включая Honda), новые
+  сообщения J1939, J1708/J1587, J1939 и монитор CAN на ELM327, проверки
+  топливных коррекций и нейтрализатора пока испытаны только на симуляторе. Если у вас есть адаптер и машина, проверьте и напишите в
   [issues](https://github.com/AristarhUcolov/universal-diagnostic-tool/issues),
   приложив файл журнала. Это самая ценная помощь проекту.
 - **Описания блоков честно помечены:** «проверено» — по официальной
@@ -240,8 +280,8 @@ OBD-II из его параметров и кодов.
   Launch DBScar, многие дилерские VCI без драйвера J2534 — работают только со
   своими программами: их протокол зашифрован или привязан к серверу
   производителя.
-- **Пока не поддерживаются:** J1708/J1587 (грузовики до 2007 года), GM ALDL,
-  Chrysler SCI/CCD, D-PDU API (ISO 22900-2). FlexRay, LIN и MOST к
+- **Пока не поддерживаются:** мотоциклы Yamaha, GM ALDL, Chrysler SCI/CCD,
+  D-PDU API (ISO 22900-2). FlexRay, LIN и MOST к
   диагностическому разъёму не выведены: блоки на этих шинах диагностируются
   через шлюз по CAN или Ethernet (DoIP), а это программа умеет. Bluetooth LE
   работает в Windows и Linux, но на настоящих адаптерах ещё не проверялся; в
@@ -266,18 +306,22 @@ internal/legacy       ранний протокол Микас-5.4/7.1 и Янв
 internal/kw1281       VW KW1281
 internal/can, isotp   CAN и ISO 15765-2 (ISO-TP)
 internal/uds          ISO 14229 (UDS), в том числе загрузка 34/36/37
-internal/obd          SAE J1979 (OBD-II): PID, ошибки, готовность, VIN
+internal/obd          SAE J1979 (OBD-II) и J1979-2 (OBD on UDS): PID, ошибки, готовность, режим 09
 internal/tp20         VW TP 2.0
-internal/j1939        SAE J1939: адреса, BAM, DM1/DM2/DM3/DM11, SPN
+internal/j1939        SAE J1939: адреса, BAM, сообщения DM, SPN
+internal/j1587        SAE J1708 / J1587: MID, PID, коды неисправностей, VIN
+internal/honda        мотоциклы Honda PGM-FI по K-Line
 internal/doip         ISO 13400 (DoIP) и BMW HSFZ
 internal/elm327       драйвер ELM327/STN и эмулятор для моста
 internal/ble          адаптеры ELM327 по Bluetooth LE
 internal/slcan, pcan, kvaser, socketcan, j2534, rp1210   CAN-адаптеры и драйверы
 internal/ecu          описания блоков (JSON), формулы, обработчики
 internal/dtc          база кодов неисправностей
-internal/repair       справочник по ремонту: советы к кодам (JSON)
+internal/repair       справочник по ремонту (JSON) и анализ сочетаний кодов
+internal/vin          расшифровка VIN: изготовитель, страна, модельный год
+internal/garage       гараж: история машин и найденных кодов
 internal/sim          симулятор: модель двигателя, виртуальные шины K-Line и CAN
-internal/vehicle      подключение и автоопределение, опрос, запись, монитор
+internal/vehicle      подключение и автоопределение, поиск блоков, опрос, запись, монитор
 internal/bridge       мост ELM327 для приложений
 internal/server       веб-интерфейс (встроен в программу), API, отчёт
 ```
@@ -344,8 +388,8 @@ internal/server       веб-интерфейс (встроен в програ�
 
 # Universal Diagnostic Tool
 
-A free program for diagnosing cars, trucks, buses and machinery from a
-computer — with the adapter you already own: a K-Line cable (VAG KKL 409.1),
+A free program for diagnosing cars, motorcycles, trucks, buses and machinery
+from a computer — with the adapter you already own: a K-Line cable (VAG KKL 409.1),
 ELM327, OBDLink, J2534 PassThru, USB-CAN, RP1210 truck adapters, an Ethernet
 cable (DoIP, BMW ENET). It reads and clears trouble codes with descriptions in
 **English and Russian**, shows the engine at work in real time, tests
@@ -429,13 +473,27 @@ as it is.
 ## What it does
 
 - **Trouble codes** — read and clear; descriptions from the built-in database
-  (656 entries: SAE J2012, VAZ/GAZ/UAZ KWP2000, Микас, VAG) in English and
-  Russian; status (active, confirmed, pending, MIL); OBD-II freeze frame;
-  printable report.
+  (3014 entries: SAE J2012 — P, B, C and U codes, VAZ/GAZ/UAZ KWP2000, Микас,
+  VAG, Kawasaki, Honda) in English and Russian; status (active, confirmed, pending,
+  permanent, MIL); OBD-II freeze frame; code snapshots of UDS units (the
+  conditions when the fault was set, and its counters); a printable report
+  with the vehicle from its VIN, a summary, the warning lamp and the freeze
+  frame.
 - **How to fix** — for every code: what the part does, symptoms, causes from
   cheap to expensive, how to check them and how urgent it is ("driving on is
   risky", "repair soon", "can wait"). 33 sections of repair advice in English
   and Russian — on the codes page, in the report and offline.
+- **Codes analysed together** — when several codes point to one cause (lean
+  on both banks, a shared 5 V sensor reference, a broken CAN bus, low supply
+  voltage, a catalyst code next to oxygen sensor or misfire codes), the
+  program says so plainly and tells what to check first: one repair may clear
+  all of them.
+- **All units** — the control units of the connection with their codes on one
+  page, and a search of the CAN bus for the units a connection does not find
+  by itself (ABS, airbag, instruments, body units): a TesterPresent request on
+  the known address schemes (ISO 15765-4, Toyota, Hyundai/Kia, Ford/Mazda, VW,
+  Nissan/Renault) and on every 29-bit address. Units found are read with the
+  standard UDS or KWP2000 services; the codes of all units with one button.
 - **Live data** — a table with minimum and maximum, charts (one axis per
   parameter), ready-made sets ("Key values", "Idle", "Mixture and fuel"), CSV
   recording and "raw records" that highlight changing bytes — for exploring
@@ -451,7 +509,8 @@ as it is.
 - **Monitors** — OBD-II monitor readiness and the controller's own test
   results (service 06) against their limits: oxygen sensors, catalyst,
   misfires per cylinder. A part close to its limit shows up before any
-  trouble code.
+  trouble code. An emissions inspection pre-check: the lamp, the stored and
+  permanent codes and the monitors not finished — by the OBD inspection rules.
 - **Alerts** — overheating, low or too high voltage, over-revving: a
   message, a mark in the top bar and a sound, on any page.
 - **Service** — restart the control unit (communication comes back by
@@ -461,11 +520,20 @@ as it is.
   actual value. A test does not start unless the engine is in the state it
   needs, and anything left on is handed back to the unit by a timer.
 - **Checks** — step-by-step checks with a pass or fail verdict: battery and
-  charging, warm-up and thermostat, idle, oxygen sensor, throttle sensor.
+  charging, warm-up and thermostat, idle, oxygen sensor, throttle sensor,
+  fuel trims at idle and at 2500 rpm (air leak, fuel supply, bank
+  difference), the catalytic converter by its two oxygen sensors.
+- **VIN** — maker, country, model year and the check digit: in the
+  Reference, in the report and with `udt vin`.
+- **Garage** — the history of every vehicle: for each connection the codes
+  of all units read, whether they were cleared and which came back, what
+  appeared and what went away since the time before. A vehicle is known by
+  its VIN, without one by its control unit. The history stays on this
+  computer; it can be switched off in the settings.
 - **Terminal** — any request in hex and the raw answer: KWP2000, UDS, OBD-II,
-  Микас, KW1281.
+  Микас, KW1281, J1939, J1587, Honda.
 - **CAN bus monitor** — every frame, its period, J1939 decoding; sending
-  frames in expert mode.
+  frames in expert mode. It works on an ELM327 too, listening only.
 - **Journal** — every byte in both directions, protocol events and errors;
   search, CSV export, a file on disk to study or send to a specialist.
 - **ELM327 bridge** — the program poses as a Wi-Fi ELM327, so apps that
@@ -474,7 +542,8 @@ as it is.
 - **From a phone or tablet** — the interface opens in the browser of any
   device on the same network.
 - **Command line** — `udt scan`, `udt dtc`, `udt live`, `udt raw`,
-  `udt reset`, `udt bridge`, `udt lookup` for scripts and slow laptops.
+  `udt reset`, `udt bridge`, `udt lookup`, `udt vin` for scripts and slow
+  laptops.
 - **Convenience** — a command palette, **Ctrl+K**: any page, action, value
   or trouble code from a few letters; the top bar shows how many values are
   polled and how often, whether a recording runs and the supply voltage; the
@@ -490,12 +559,12 @@ as it is.
 
 | Adapter | Connection | What it does in the program |
 |---|---|---|
-| K-Line cable: VAG KKL 409.1 (FTDI, CH340), K+DCAN in K-Line mode, RS232 KKL, GAZ/VAZ 12-pin adapters | serial port | every K-Line protocol: KWP2000, ISO 9141-2, Микас-5.4/7.1, Январь-4, VW KW1281 |
-| ELM327 USB / Bluetooth / Wi-Fi, OBDLink SX/LX/MX+/EX, STN1110/2120, vLinker | serial port, Wi-Fi | OBD-II (all five protocols), VAZ/GAZ/UAZ KWP2000, UDS |
+| K-Line cable: VAG KKL 409.1 (FTDI, CH340), K+DCAN in K-Line mode, RS232 KKL, GAZ/VAZ 12-pin adapters | serial port | every K-Line protocol: KWP2000, ISO 9141-2, Микас-5.4/7.1, Январь-4, VW KW1281, Honda motorcycles |
+| ELM327 USB / Bluetooth / Wi-Fi, OBDLink SX/LX/MX+/EX, STN1110/2120, vLinker | serial port, Wi-Fi | OBD-II (all five protocols), VAZ/GAZ/UAZ KWP2000, UDS, J1939 and the CAN monitor (listening only) |
 | ELM327 Bluetooth LE (BLE 4.0): Vgate iCar Pro BLE, Veepeak OBDCheck BLE, vLinker BLE, OBDLink CX | Bluetooth LE, "Find" button | the same as ELM327 |
 | J2534 PassThru: Tactrix OpenPort 2.0, Scanmatik 2, Mini-VCI, VCM II, MDI, MVCI, VXDIAG, Godiag GD101, Autel MaxiFlash… | manufacturer's driver | OBD-II, KWP2000, UDS, VW TP 2.0, J1939, CAN monitor |
 | USB-CAN: CANable / CANable 2.0, CANtact, Lawicel CANUSB (slcan); PEAK PCAN-USB (FD); Kvaser; SocketCAN on Linux | serial port or driver | OBD-II, UDS (also on CAN FD), VW TP 2.0, J1939, CAN monitor |
-| RP1210 truck adapters: Nexiq USB-Link, Noregon DLA+, Dearborn DPA5, Cummins INLINE, CAT CA3, Jaltest Link… | manufacturer's driver | SAE J1939 |
+| RP1210 truck adapters: Nexiq USB-Link, Noregon DLA+, Dearborn DPA5, Cummins INLINE, CAT CA3, Jaltest Link… | manufacturer's driver | SAE J1939, SAE J1708 / J1587 |
 | Ethernet: OBD–RJ45 cable (DoIP), BMW ENET (HSFZ) | network | UDS, OBD-II on DoIP |
 
 What works directly, what works through a J2534/RP1210 driver and what the
@@ -505,15 +574,30 @@ manufacturer has locked, for hundreds of specific adapters:
 ## Vehicles and control units
 
 - **Any car with OBD-II / EOBD** (USA since 1996, Europe — petrol since 2001,
-  diesel since 2004): codes, live data, readiness, freeze frame, VIN.
+  diesel since 2004): codes, live data, readiness, freeze frame, VIN,
+  calibration verification numbers (CVN) and monitor performance counters
+  (IUMPR). Cars of model year 2027 and later with OBD on UDS (SAE J1979-2)
+  too.
 - **VAZ, GAZ, UAZ on K-Line:** Bosch M1.5.4N, Январь-5.1, VS-5.1, Январь-7.2,
   Bosch M7.9.7, Микас-10.3/11 on KWP2000; Микас-5.4/7.1 and Январь-4 on the
   early protocol (9600 baud, no initialisation).
 - **VW, Audi, Seat, Skoda:** KW1281 on K-Line (until about 2005), KWP2000 on
   TP 2.0 over CAN (experimental), UDS.
 - **Trucks, buses, tractors (SAE J1939):** engine speed, temperatures, oil
-  pressure, fuel rate, distance, engine hours; active (DM1) and stored (DM2)
-  codes with SPN/FMI; clearing (DM3, DM11).
+  pressure, fuel rate, distance, engine hours; active (DM1), stored (DM2),
+  pending (DM6) and permanent (DM28) codes with SPN/FMI and the names of 636
+  parameters; freeze frame (DM4), readiness (DM5, DM21), calibrations (DM19),
+  monitor counters (DM20); clearing (DM3, DM11). Through an ELM327 too, but
+  slower: the adapter listens to the bus and sends the requests itself.
+- **Older trucks and buses (SAE J1708 / J1587, about 1990–2007):** through
+  RP1210 adapters — the codes of all units with the names of the parts and
+  failures, live values, VIN, distance and engine hours, clearing the codes.
+- **Motorcycles:** Suzuki (SDS) and Kawasaki (KDS) on K-Line — codes,
+  identification, live values; Honda with PGM-FI (about 2001–2020) in its own
+  protocol — engine values, present and stored codes, clearing them (KKL
+  cable only: an ELM327 cannot make the wake-up pulse it needs). The
+  descriptions come from open sources and enthusiasts' work and are labelled
+  "not verified".
 - **Any KWP2000 or UDS control unit:** by K-Line address or CAN identifiers —
   identification, codes, terminal.
 
@@ -527,7 +611,8 @@ a KKL 409.1 cable and a 12-pin adapter: **[docs/GAZ-VOLGA.md](docs/GAZ-VOLGA.md)
 ## Protocol converter
 
 The program is built in layers: adapter → request/response channel → protocol
-(KWP2000, UDS, OBD-II, Микас, KW1281, J1939) → one control unit interface.
+(KWP2000, UDS, OBD-II, Микас, KW1281, J1939, J1587, Honda) → one control
+unit interface.
 Everything above the channel works with every adapter that provides the
 channel. The same code reads Январь-7.2 codes through a KKL cable, an ELM327
 or a J2534 interface, and OBD-II over K-Line, J1850, CAN or Ethernet.
@@ -554,7 +639,11 @@ appear on a CAN bus without a hardware gateway. Details:
   protocol description; they are fixed, and the real unit's frames are now
   in the automated tests next to a recorded Январь-7.2 answer. Clearing
   Микас codes, the service functions on a real unit and other adapters —
-  especially J2534, RP1210, PCAN, Kvaser, DoIP — have not been tried yet. If
+  especially J2534, RP1210, PCAN, Kvaser, DoIP — have not been tried yet.
+  The unit search, OBD on UDS, motorcycles (Honda included), the new J1939
+  messages, J1708/J1587, J1939 and the CAN monitor on an ELM327, and the
+  fuel trim and catalyst checks have so far been tried only on the
+  simulator. If
   you have an adapter and a car, please try it and report in
   [issues](https://github.com/AristarhUcolov/universal-diagnostic-tool/issues)
   with the journal file attached. That is the most valuable help there is.
@@ -573,8 +662,8 @@ appear on a CAN bus without a hardware gateway. Details:
   Launch DBScar, many dealer VCIs without a J2534 driver — work only with their
   own software: their protocol is encrypted or tied to the manufacturer's
   server.
-- **Not supported yet:** J1708/J1587 (trucks before 2007), GM ALDL, Chrysler
-  SCI/CCD, D-PDU API (ISO 22900-2). FlexRay, LIN and MOST do not reach the
+- **Not supported yet:** Yamaha motorcycles, GM ALDL, Chrysler SCI/CCD,
+  D-PDU API (ISO 22900-2). FlexRay, LIN and MOST do not reach the
   diagnostic socket: their control units are diagnosed through a gateway on
   CAN or Ethernet (DoIP), which the program does. Bluetooth LE works on
   Windows and Linux but has not been tried on real adapters yet; the macOS
@@ -600,18 +689,22 @@ internal/legacy       early protocol of Микас-5.4/7.1 and Январь-4
 internal/kw1281       VW KW1281
 internal/can, isotp   CAN and ISO 15765-2 (ISO-TP)
 internal/uds          ISO 14229 (UDS), including download 34/36/37
-internal/obd          SAE J1979 (OBD-II): PIDs, codes, readiness, VIN
+internal/obd          SAE J1979 (OBD-II) and J1979-2 (OBD on UDS): PIDs, codes, readiness, service 09
 internal/tp20         VW TP 2.0
-internal/j1939        SAE J1939: addresses, BAM, DM1/DM2/DM3/DM11, SPNs
+internal/j1939        SAE J1939: addresses, BAM, DM messages, SPNs
+internal/j1587        SAE J1708 / J1587: MIDs, PIDs, trouble codes, VIN
+internal/honda        Honda PGM-FI motorcycles on K-Line
 internal/doip         ISO 13400 (DoIP) and BMW HSFZ
 internal/elm327       ELM327/STN driver and the emulator used by the bridge
 internal/ble          ELM327 adapters on Bluetooth LE
 internal/slcan, pcan, kvaser, socketcan, j2534, rp1210   CAN adapters and drivers
 internal/ecu          control unit descriptions (JSON), formulas, handlers
 internal/dtc          trouble code database
-internal/repair       repair advice linked to trouble codes (JSON)
+internal/repair       repair advice (JSON) and the analysis of code combinations
+internal/vin          VIN decoding: maker, country, model year
+internal/garage       garage: the history of vehicles and the codes found
 internal/sim          simulator: engine model, virtual K-Line and CAN buses
-internal/vehicle      connecting and auto-detection, polling, recording, monitor
+internal/vehicle      connecting and auto-detection, unit search, polling, recording, monitor
 internal/bridge       ELM327 bridge for apps
 internal/server       web interface (embedded in the program), API, report
 ```

@@ -51,7 +51,7 @@ func DiscoverHSFZ(ctx context.Context, timeout time.Duration) ([]string, error) 
 	}
 	defer conn.Close()
 	msg := []byte{0, 0, 0, 0, 0, hsfzIdent}
-	if _, err := conn.WriteToUDP(msg, &net.UDPAddr{IP: net.IPv4bcast, Port: HSFZDiscovery}); err != nil {
+	if err := broadcast(conn, msg, HSFZDiscovery); err != nil {
 		return nil, err
 	}
 	_ = conn.SetReadDeadline(time.Now().Add(timeout))

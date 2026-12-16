@@ -24,6 +24,7 @@ type Spec struct {
 	FastInit   bool   // run ATFI after configuring (KWP fast init)
 	Functional bool
 	Name       string
+	Target     uint32 // control unit address or CAN id, for Info (0 = unknown)
 }
 
 // Channel is a diagnostic channel through the adapter.
@@ -33,6 +34,10 @@ type Channel struct {
 	proto  byte
 	queue  []diag.Message
 	closed bool
+	// waiting: the last answer was "response pending" (7F xx 78) with
+	// no final answer after it; Recv then listens for it.
+	waiting bool
+	sid     byte // service of the last request
 	// Timeout waits for the adapter's answer to a data request.
 	Timeout time.Duration
 }
@@ -45,6 +50,11 @@ func (d *Device) Open(ctx context.Context, spec Spec) (*Channel, error) {
 	}
 	c := &Channel{d: d, spec: spec, Timeout: 6 * time.Second}
 	cmds := []string{"ATD", "ATE0", "ATL0", "ATS1", "ATH1", "ATAT1", "ATCAF1", "ATSP" + string(spec.Proto)}
+	if spec.Proto >= '3' && spec.Proto <= '5' && spec.Header != "" {
+		// Manufacturer K-Line services send and answer more than seven
+		// bytes (21 01 records of 40 bytes and more).
+		cmds = append(cmds, "ATAL")
+	}
 	if spec.Header != "" {
 		cmds = append(cmds, "ATSH"+strings.ReplaceAll(spec.Header, " ", ""))
 	}
@@ -62,7 +72,16 @@ func (d *Device) Open(ctx context.Context, spec Spec) (*Channel, error) {
 	}
 	for _, cmd := range cmds {
 		if _, err := d.Cmd(ctx, cmd, 2*time.Second); err != nil {
-			if errors.Is(err, ErrUnknownCommand) && (strings.HasPrefix(cmd, "ATFCS") || strings.HasPrefix(cmd, "ATWM") || strings.HasPrefix(cmd, "ATCRA")) {
+			if errors.Is(err, ErrUnknownCommand) && strings.HasPrefix(cmd, "ATSH") && len(cmd) == 12 {
+				// Many adapters take only three header bytes: the
+				// priority byte of a 29-bit id is set with AT CP.
+				if _, err2 := d.Cmd(ctx, "ATCP"+cmd[4:6], 2*time.Second); err2 == nil {
+					if _, err2 = d.Cmd(ctx, "ATSH"+cmd[6:], 2*time.Second); err2 == nil {
+						continue
+					}
+				}
+			}
+			if errors.Is(err, ErrUnknownCommand) && (strings.HasPrefix(cmd, "ATFCS") || strings.HasPrefix(cmd, "ATWM") || strings.HasPrefix(cmd, "ATCRA") || cmd == "ATAL") {
 				journal.Warnf(d.log, "elm", "adapter does not support %s (old firmware or clone)", cmd)
 				continue
 			}
@@ -119,6 +138,10 @@ func (c *Channel) Send(ctx context.Context, data []byte) error {
 		return diag.ErrClosed
 	}
 	c.queue = c.queue[:0]
+	c.waiting = false
+	if len(data) > 0 {
+		c.sid = data[0]
+	}
 	if IsCAN(c.proto) && len(data) > 7 && c.d.STN == "" {
 		return fmt.Errorf("elm327: requests longer than 7 bytes need an STN-based adapter (OBDLink)")
 	}
@@ -134,13 +157,35 @@ func (c *Channel) Send(ctx context.Context, data []byte) error {
 		journal.Warnf(c.d.log, "elm", "%v", perr)
 	}
 	c.queue = msgs
+	c.waiting = len(msgs) > 0 && responsePending(msgs[len(msgs)-1].Data)
 	return nil
 }
+
+func responsePending(d []byte) bool { return len(d) >= 3 && d[0] == 0x7F && d[2] == 0x78 }
 
 // Recv implements diag.Channel.
 func (c *Channel) Recv(ctx context.Context, timeout time.Duration) (diag.Message, error) {
 	if c.closed {
 		return diag.Message{}, diag.ErrClosed
+	}
+	if len(c.queue) == 0 && c.waiting {
+		// The unit asked for more time and the adapter stopped waiting:
+		// listen for the answer.
+		c.waiting = false
+		lines, _ := c.d.Listen(ctx, timeout, func(l string) bool {
+			msgs, _ := ParseLines([]string{l}, c.proto)
+			for _, m := range msgs {
+				d := m.Data
+				answer := len(d) > 0 && d[0] == c.sid+0x40 || len(d) >= 2 && d[0] == 0x7F && d[1] == c.sid
+				if answer && !responsePending(d) {
+					return true
+				}
+			}
+			return false
+		})
+		msgs, _ := ParseLines(lines, c.proto)
+		c.queue = msgs
+		c.waiting = len(msgs) > 0 && responsePending(msgs[len(msgs)-1].Data)
 	}
 	if len(c.queue) == 0 {
 		return diag.Message{}, diag.ErrTimeout
@@ -157,7 +202,8 @@ func (c *Channel) Info() diag.ChannelInfo {
 		name = ProtocolName(c.proto)
 	}
 	return diag.ChannelInfo{Protocol: name + " via ELM327", ProtoID: "elm-" + string(c.proto),
-		Adapter: c.d.Name(), Functional: c.spec.Functional || c.spec.Header == "", CAN: IsCAN(c.proto)}
+		Adapter: c.d.Name(), Functional: c.spec.Functional || c.spec.Header == "", CAN: IsCAN(c.proto),
+		Target: c.spec.Target}
 }
 
 // Close implements diag.Channel (the adapter stays open).
@@ -179,6 +225,10 @@ func ParseLines(lines []string, proto byte) ([]diag.Message, error) {
 	var lastErr error
 	now := time.Now()
 	for _, l := range lines {
+		if corrupt(l) {
+			lastErr = fmt.Errorf("damaged frame skipped: %q", l)
+			continue
+		}
 		fields := strings.Fields(l)
 		if len(fields) == 0 {
 			continue

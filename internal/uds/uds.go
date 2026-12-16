@@ -138,6 +138,9 @@ func (c *Client) SecurityAccess(ctx context.Context, level byte, key KeyFunc) er
 	if err != nil {
 		return err
 	}
+	if len(resp) < 2 {
+		return fmt.Errorf("uds: short security access answer % X", resp)
+	}
 	seed := resp[2:]
 	allZero := true
 	for _, b := range seed {
@@ -179,6 +182,9 @@ func (c *Client) IOControl(ctx context.Context, did uint16, param byte, state []
 	resp, err := diag.Request(ctx, c.Ch, req, c.Timing)
 	if err != nil {
 		return nil, err
+	}
+	if len(resp) < 3 {
+		return nil, fmt.Errorf("uds: short input/output control answer % X", resp)
 	}
 	return resp[3:], nil
 }

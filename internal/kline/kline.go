@@ -65,7 +65,7 @@ type InitMethod int
 
 const (
 	InitBreak   InitMethod = iota // UART break condition (works on FTDI, CH340, CP210x, PL2303)
-	InitBaud360                   // send 0x00 at 360 baud: 9 bit times = 25 ms low
+	InitBaud360                   // send 0x00 at 360 baud: 9 bit times = 25 ms low (a longer pulse at a lower speed)
 )
 
 // Options configure a serial K-Line adapter.
@@ -263,15 +263,21 @@ func (l *SerialLine) WakeUp(low, high time.Duration) error {
 	switch l.opt.Init {
 	case InitBaud360:
 		old := l.baud
-		if err := l.port.SetBaud(360); err != nil {
-			return fmt.Errorf("k-line: adapter cannot do 360 baud, use the break method: %w", err)
+		// Start bit plus eight zero bits keep the line low for nine bit
+		// times: 25 ms at 360 baud; the 70 ms of Honda motorcycles need
+		// 129 baud, which not every adapter can do.
+		slow := 360
+		if low > 0 {
+			slow = int((9*time.Second + low/2) / low)
+		}
+		if err := l.port.SetBaud(slow); err != nil {
+			return fmt.Errorf("k-line: adapter cannot do %d baud, use the break method: %w", slow, err)
 		}
 		start := time.Now()
 		if _, err := l.port.Write([]byte{0x00}); err != nil {
 			return err
 		}
-		// Start bit plus eight zero bits keep the line low for 25 ms; the
-		// stop bit releases it.
+		// The stop bit releases the line.
 		timing.Until(start.Add(low + 3*time.Millisecond))
 		if err := l.port.SetBaud(old); err != nil {
 			return err

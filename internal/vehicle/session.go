@@ -12,6 +12,7 @@ import (
 
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/ble"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/can"
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/diag"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/ecu"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/journal"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/kline"
@@ -55,6 +56,14 @@ func ErrorCode(err error) string {
 		return "tests_none"
 	case errors.Is(err, ErrNoCANFD):
 		return "no_canfd"
+	case errors.Is(err, ErrScanNoCAN):
+		return "scan_nocan"
+	case errors.Is(err, ErrScanMonitor):
+		return "scan_monitor"
+	case errors.Is(err, ErrScanJ1939):
+		return "scan_j1939"
+	case errors.Is(err, ErrScanBusy):
+		return "scan_busy"
 	case errors.Is(err, ble.ErrOff):
 		return "ble_off"
 	case errors.Is(err, ble.ErrNotFound):
@@ -63,6 +72,10 @@ func ErrorCode(err error) string {
 		return "ble_noserial"
 	case errors.Is(err, ble.ErrUnsupported):
 		return "ble_unsupported"
+	case errors.Is(err, can.ErrBusErrors):
+		return "bus_errors"
+	case diag.IsTimeout(err):
+		return "no_answer"
 	}
 	return ""
 }
@@ -81,8 +94,10 @@ type Session struct {
 	ecus    []*ECUEntry
 	closers []closer
 	mux     *can.Mux
-	world   *sim.World
-	voltage func(context.Context) (float64, error)
+	// canBitrate is the bit rate the CAN connection works at.
+	canBitrate int
+	world      *sim.World
+	voltage    func(context.Context) (float64, error)
 
 	subMu  sync.Mutex
 	subs   map[int]chan Event
@@ -99,6 +114,7 @@ type Session struct {
 	lastUse  time.Time
 	useMu    sync.Mutex
 
+	monMu     sync.Mutex
 	monCancel context.CancelFunc
 }
 
@@ -243,15 +259,21 @@ func (s *Session) StartLive(cfg LiveConfig) error {
 	if err != nil {
 		return err
 	}
-	s.StopLive()
+	// The old loop is replaced under the lock, so that two windows
+	// starting live data at once cannot leave a loop nobody stops.
 	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
 	s.liveMu.Lock()
-	s.liveCancel, s.liveDone, s.liveCfg = cancel, make(chan struct{}), cfg
-	done := s.liveDone
+	oldCancel, oldDone := s.liveCancel, s.liveDone
+	s.liveCancel, s.liveDone, s.liveCfg = cancel, done, cfg
 	s.liveMu.Unlock()
 	interval := time.Duration(cfg.Interval) * time.Millisecond
 	go func() {
 		defer close(done)
+		if oldCancel != nil {
+			oldCancel()
+			<-oldDone
+		}
 		fails := 0
 		for ctx.Err() == nil {
 			start := time.Now()

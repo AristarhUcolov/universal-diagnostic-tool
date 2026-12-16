@@ -1,6 +1,7 @@
 package ecu
 
 import (
+	"encoding/json"
 	"math"
 	"testing"
 
@@ -127,5 +128,51 @@ func TestFill(t *testing.T) {
 	b, err = Fill("2E 01 00 {v:u16be}", 0x1234)
 	if err != nil || hexutil.Format(b) != "2E 01 00 12 34" {
 		t.Fatalf("% X %v", b, err)
+	}
+}
+
+// Mistakes in a definition are reported when it loads, not on the car.
+func TestDefinitionChecks(t *testing.T) {
+	bad := map[string]string{
+		"negative bit":  `{"id":"t","protocol":"kwp2000","blocks":[{"id":"b","request":"21 01","params":[{"id":"p","type":"bit","bit":-1}]}]}`,
+		"bit too high":  `{"id":"t","protocol":"kwp2000","blocks":[{"id":"b","request":"21 01","params":[{"id":"p","type":"bit","bit":8}]}]}`,
+		"unknown type":  `{"id":"t","protocol":"kwp2000","blocks":[{"id":"b","request":"21 01","params":[{"id":"p","type":"u16"}]}]}`,
+		"unknown name":  `{"id":"t","protocol":"kwp2000","blocks":[{"id":"b","request":"21 01","params":[{"id":"p","expr":"y*2"}]}]}`,
+		"unknown func":  `{"id":"t","protocol":"kwp2000","blocks":[{"id":"b","request":"21 01","params":[{"id":"p","expr":"log(x)"}]}]}`,
+		"pow arguments": `{"id":"t","protocol":"kwp2000","blocks":[{"id":"b","request":"21 01","params":[{"id":"p","expr":"pow(x)"}]}]}`,
+		"bad template":  `{"id":"t","protocol":"kwp2000","actuators":[{"id":"a","kind":"value","set":"30 01 {w*2}"}]}`,
+		"bad format":    `{"id":"t","protocol":"kwp2000","actuators":[{"id":"a","kind":"value","set":"30 01 {v:u12}"}]}`,
+	}
+	for name, src := range bad {
+		var d Definition
+		if err := json.Unmarshal([]byte(src), &d); err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		if err := d.prepare(); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	good := `{"id":"t","protocol":"kwp2000","blocks":[{"id":"b","request":"21 01","params":[{"id":"p","expr":"pow(x,2)/4"}]}],
+		"actuators":[{"id":"a","kind":"value","set":"30 01 {v*2:u16be}"}]}`
+	var d Definition
+	if err := json.Unmarshal([]byte(good), &d); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.prepare(); err != nil {
+		t.Fatal(err)
+	}
+	if v := d.Blocks[0].Params[0].Decode([]byte{4}); !v.OK || v.V != 4 {
+		t.Errorf("pow(4,2)/4 = %v", v)
+	}
+}
+
+// A value too large for its field is sent as the largest it holds.
+func TestFillClamps(t *testing.T) {
+	b, err := Fill("30 01 {v:u16be} {v}", 70000)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if hexutil.Format(b) != "30 01 FF FF FF" {
+		t.Errorf("got %s", hexutil.Format(b))
 	}
 }

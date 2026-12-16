@@ -12,11 +12,15 @@ import (
 
 // TruckEngine is a simulated J1939 engine controller (source address 0).
 type TruckEngine struct {
-	Engine   *Engine
-	mu       sync.Mutex
-	active   []j1939.DTC
-	previous []j1939.DTC
-	link     *j1939.CANLink
+	Engine    *Engine
+	mu        sync.Mutex
+	active    []j1939.DTC
+	previous  []j1939.DTC
+	pending   []j1939.DTC
+	permanent []j1939.DTC
+	frozen    bool      // a DM4 freeze frame is stored
+	clearedAt time.Time // when the codes were last cleared (DM21)
+	link      *j1939.CANLink
 }
 
 // AttachJ1939Engine starts a truck engine on the bus.
@@ -24,8 +28,11 @@ func (b *CANBus) AttachJ1939Engine(e *Engine) *TruckEngine {
 	ep := b.Endpoint("j1939-engine")
 	mux := can.NewMux(ep, nil)
 	t := &TruckEngine{Engine: e, link: j1939.NewCANLink(mux, 0x00, nil),
-		active:   []j1939.DTC{{SPN: 3251, FMI: 0, OC: 1}, {SPN: 110, FMI: 16, OC: 2}},
-		previous: []j1939.DTC{{SPN: 100, FMI: 1, OC: 3}}}
+		active:    []j1939.DTC{{SPN: 3251, FMI: 0, OC: 1}, {SPN: 110, FMI: 16, OC: 2}},
+		previous:  []j1939.DTC{{SPN: 100, FMI: 1, OC: 3}},
+		pending:   []j1939.DTC{{SPN: 4364, FMI: 18, OC: 1}},
+		permanent: []j1939.DTC{{SPN: 3251, FMI: 0, OC: 1}},
+		frozen:    true, clearedAt: time.Now().Add(-350 * time.Hour)}
 	go t.broadcast(b.done)
 	go t.answer(b.done)
 	return t
@@ -133,6 +140,80 @@ func (t *TruckEngine) dm(active bool) []byte {
 	return j1939.EncodeDM(j1939.Lamps{}, t.previous)
 }
 
+// dm5 is the readiness of the simulated diesel (DM5): misfire, fuel
+// system and components monitored continuously; exhaust gas sensor, EGR,
+// boost, particulate filter, NOx and NMHC catalysts otherwise. Until the
+// codes are cleared only the particulate filter monitor is not complete;
+// after clearing, every non-continuous monitor starts again.
+func (t *TruckEngine) dm5() []byte {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	status8 := byte(0x04)
+	status7 := byte(0x00)
+	if time.Since(t.clearedAt) < time.Hour {
+		status7, status8 = 0xA0, 0x1E
+	}
+	return []byte{byte(len(t.active)), byte(len(t.previous)), 20, 0x07, 0xA0, 0x1E, status7, status8}
+}
+
+// dm21 reports the distance and engine time with the lamp on and since
+// the codes were cleared.
+func (t *TruckEngine) dm21() []byte {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	mins := int(time.Since(t.clearedAt).Minutes())
+	km := mins / 2
+	milKm, milMin := 120, 95
+	if len(t.active) == 0 {
+		milKm, milMin = 0, 0
+	}
+	le := func(v int) (byte, byte) { return byte(v), byte(v >> 8) }
+	a, b := le(milKm)
+	c, d := le(km)
+	e, f := le(milMin)
+	g, h := le(mins)
+	return []byte{a, b, c, d, e, f, g, h}
+}
+
+// dm4 is one freeze frame, stored with the coolant temperature code.
+func (t *TruckEngine) dm4() []byte {
+	t.mu.Lock()
+	frozen := t.frozen
+	t.mu.Unlock()
+	if !frozen {
+		return []byte{0, 0, 0, 0, 0, 0, 0, 0}
+	}
+	rpm := uint16(1450 / 0.125)
+	speed := uint16(72 * 256)
+	f := []byte{110, 0, 16, 2, 0, 60, byte(rpm), byte(rpm >> 8), 62, 144, byte(speed), byte(speed >> 8)}
+	return append([]byte{byte(len(f))}, f...)
+}
+
+// dm20 is the in-use monitor performance (IUMPR) of three monitors.
+func dm20() []byte {
+	d := []byte{0x2C, 0x03, 0x80, 0x02} // 812 ignition cycles, 640 drives with OBD conditions
+	for _, r := range []struct {
+		spn      uint32
+		num, den uint16
+	}{{3058, 210, 640}, {3064, 98, 640}, {4364, 15, 620}} {
+		d = append(d, byte(r.spn), byte(r.spn>>8), byte(r.spn>>16)<<5|0x1F, byte(r.num), byte(r.num>>8), byte(r.den), byte(r.den>>8))
+	}
+	return d
+}
+
+// dm19 is the calibration record of the engine controller.
+func dm19() []byte {
+	d := []byte{0x4D, 0x3C, 0x2B, 0x1A}
+	id := []byte("SIMCAL-ECM-0042")
+	return append(d, append(id, make([]byte, 16-len(id))...)...)
+}
+
+func (t *TruckEngine) codes(list *[]j1939.DTC, lamp bool) []byte {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return j1939.EncodeDM(j1939.Lamps{AmberWarning: lamp && len(*list) > 0}, *list)
+}
+
 func (t *TruckEngine) broadcast(done <-chan struct{}) {
 	tick := time.NewTicker(100 * time.Millisecond)
 	defer tick.Stop()
@@ -192,9 +273,26 @@ func (t *TruckEngine) answer(done <-chan struct{}) {
 			go t.send(pgn, t.dm(true), reply)
 		case j1939.PGNDM2:
 			go t.send(pgn, t.dm(false), reply)
+		case j1939.PGNDM6:
+			go t.send(pgn, t.codes(&t.pending, false), reply)
+		case j1939.PGNDM28:
+			go t.send(pgn, t.codes(&t.permanent, false), reply)
+		case j1939.PGNDM5:
+			go t.send(pgn, t.dm5(), reply)
+		case j1939.PGNDM4:
+			go t.send(pgn, t.dm4(), reply)
+		case j1939.PGNDM19:
+			go t.send(pgn, dm19(), reply)
+		case j1939.PGNDM20:
+			go t.send(pgn, dm20(), reply)
+		case j1939.PGNDM21:
+			go t.send(pgn, t.dm21(), reply)
 		case j1939.PGNDM11:
+			// Clearing resets the active and pending codes, the freeze
+			// frame and the readiness; permanent codes stay until the
+			// controller has seen the fault gone (here: never).
 			t.mu.Lock()
-			t.active = nil
+			t.active, t.pending, t.frozen, t.clearedAt = nil, nil, false, time.Now()
 			t.mu.Unlock()
 		case j1939.PGNDM3:
 			t.mu.Lock()

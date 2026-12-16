@@ -21,6 +21,22 @@ type Client struct {
 	// First is how long to wait for the first answer, Quiet how long to
 	// keep listening for more control units.
 	First, Quiet time.Duration
+	// UDS selects OBD on UDS (SAE J1979-2): the same data asked with
+	// ReadDataByIdentifier and ReadDTCInformation (see onuds.go).
+	UDS bool
+	// single: the car takes one identifier per request.
+	single bool
+}
+
+// udsPrefix is the DID high byte of a classic service.
+func udsPrefix(mode byte) byte {
+	switch mode {
+	case 0x06:
+		return didMID
+	case 0x09:
+		return didInfo
+	}
+	return didPID
 }
 
 // NewClient creates a client for the channel.
@@ -47,12 +63,22 @@ func (c *Client) Query(ctx context.Context, req []byte) ([]diag.Message, error) 
 		return nil, err
 	}
 	var out []diag.Message
+	var refusal *diag.NegativeResponse
 	for _, m := range msgs {
 		if len(m.Data) > 0 && m.Data[0] != 0x7F {
 			out = append(out, m)
+			continue
+		}
+		// Keep the most telling refusal: "conditions not correct" (the
+		// engine runs) says more than "service not supported".
+		if len(m.Data) >= 3 && (refusal == nil || refusal.Code == diag.NRCServiceNotSupported) {
+			refusal = &diag.NegativeResponse{Service: req[0], Code: m.Data[2]}
 		}
 	}
 	if len(out) == 0 {
+		if refusal != nil {
+			return nil, refusal
+		}
 		return nil, diag.ErrTimeout
 	}
 	return out, nil
@@ -76,7 +102,11 @@ func (c *Client) supported(ctx context.Context, mode byte) (map[uint32][]byte, e
 	base := byte(0x00)
 	active := map[uint32]bool{}
 	for {
-		msgs, err := c.Query(ctx, []byte{mode, base})
+		req := []byte{mode, base}
+		if c.UDS {
+			req = didRequest(udsPrefix(mode), base)
+		}
+		msgs, err := c.Query(ctx, req)
 		if err != nil {
 			if base == 0 {
 				return nil, err
@@ -88,11 +118,19 @@ func (c *Client) supported(ctx context.Context, mode byte) (map[uint32][]byte, e
 			if base != 0 && !active[m.Src] {
 				continue
 			}
-			if len(m.Data) < 6 || m.Data[0] != mode+0x40 || m.Data[1] != base {
+			data := m.Data
+			if c.UDS {
+				// 62 F4 base mask -> 41 base mask
+				if len(data) < 3 || data[0] != 0x62 || data[1] != udsPrefix(mode) {
+					continue
+				}
+				data = append([]byte{mode + 0x40}, data[2:]...)
+			}
+			if len(data) < 6 || data[0] != mode+0x40 || data[1] != base {
 				continue
 			}
 			active[m.Src] = false
-			mask := m.Data[2:6]
+			mask := data[2:6]
 			for i := 0; i < 32; i++ {
 				if mask[i/8]&(0x80>>(i%8)) != 0 {
 					pid := base + byte(i) + 1
@@ -119,7 +157,11 @@ func (c *Client) supported(ctx context.Context, mode byte) (map[uint32][]byte, e
 func (c *Client) ReadPIDs(ctx context.Context, pids []byte) (map[uint32]map[byte][]byte, error) {
 	out := map[uint32]map[byte][]byte{}
 	batch := 1
-	if c.CAN {
+	switch {
+	case c.UDS && !c.single:
+		batch = maxDIDs
+	case c.UDS:
+	case c.CAN:
 		batch = 6
 	}
 	var lastErr error
@@ -129,7 +171,27 @@ func (c *Client) ReadPIDs(ctx context.Context, pids []byte) (map[uint32]map[byte
 			end = len(pids)
 		}
 		req := append([]byte{0x01}, pids[i:end]...)
+		if c.UDS {
+			req = didRequest(didPID, pids[i:end]...)
+		}
 		msgs, err := c.Query(ctx, req)
+		if err != nil && c.UDS && end-i > 1 && (diag.IsNRC(err, diag.NRCIncorrectLength) || diag.IsNRC(err, diag.NRCRequestOutOfRange)) {
+			// The car takes one identifier per request: ask again so.
+			c.single = true
+			part, perr := c.ReadPIDs(ctx, pids[i:end])
+			if perr != nil {
+				lastErr = perr
+			}
+			for src, vals := range part {
+				if out[src] == nil {
+					out[src] = map[byte][]byte{}
+				}
+				for pid, d := range vals {
+					out[src][pid] = d
+				}
+			}
+			continue
+		}
 		if err != nil {
 			lastErr = err
 			continue
@@ -138,7 +200,11 @@ func (c *Client) ReadPIDs(ctx context.Context, pids []byte) (map[uint32]map[byte
 			if out[m.Src] == nil {
 				out[m.Src] = map[byte][]byte{}
 			}
-			ParseMode01(m.Data, out[m.Src])
+			if c.UDS {
+				ParseDIDs(m.Data, didPID, out[m.Src])
+			} else {
+				ParseMode01(m.Data, out[m.Src])
+			}
 		}
 	}
 	if len(out) == 0 && lastErr != nil {
@@ -172,6 +238,9 @@ func ParseMode01(data []byte, into map[byte][]byte) {
 // ReadDTCs reads trouble codes with mode 03 (stored), 07 (pending) or 0A
 // (permanent).
 func (c *Client) ReadDTCs(ctx context.Context, mode byte) ([]dtc.DTC, error) {
+	if c.UDS {
+		return c.readDTCsUDS(ctx, mode)
+	}
 	msgs, err := c.Query(ctx, []byte{mode})
 	if err != nil {
 		return nil, err
@@ -220,7 +289,11 @@ func ParseDTCs(data []byte, can bool) []string {
 
 // Clear erases trouble codes and freeze frames (mode 04).
 func (c *Client) Clear(ctx context.Context) error {
-	_, err := c.Query(ctx, []byte{0x04})
+	req := []byte{0x04}
+	if c.UDS {
+		req = []byte{0x14, 0xFF, 0xFF, udsGroup}
+	}
+	_, err := c.Query(ctx, req)
 	return err
 }
 
@@ -228,7 +301,11 @@ func (c *Client) Clear(ctx context.Context) error {
 // control unit with the headers removed (multi-message K-Line answers are
 // joined in message order).
 func (c *Client) InfoRecords(ctx context.Context, info byte) (map[uint32][]byte, error) {
-	msgs, err := c.Query(ctx, []byte{0x09, info})
+	req := []byte{0x09, info}
+	if c.UDS {
+		req = didRequest(didInfo, info)
+	}
+	msgs, err := c.Query(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -238,6 +315,13 @@ func (c *Client) InfoRecords(ctx context.Context, info byte) (map[uint32][]byte,
 	}
 	parts := map[uint32][]part{}
 	for _, m := range msgs {
+		if c.UDS {
+			// 62 F8 info data (a record count may lead the data)
+			if len(m.Data) >= 4 && m.Data[0] == 0x62 && m.Data[1] == didInfo && m.Data[2] == info {
+				parts[m.Src] = append(parts[m.Src], part{0, m.Data[3:]})
+			}
+			continue
+		}
 		if len(m.Data) < 3 || m.Data[0] != 0x49 || m.Data[1] != info {
 			continue
 		}
@@ -285,6 +369,9 @@ func (c *Client) Strings(ctx context.Context, info byte, recLen int) (map[uint32
 	}
 	out := map[uint32][]string{}
 	for src, data := range recs {
+		if c.UDS {
+			data = stripCount(data, recLen)
+		}
 		for i := 0; i < len(data); i += recLen {
 			end := i + recLen
 			if end > len(data) {

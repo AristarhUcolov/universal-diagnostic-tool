@@ -44,8 +44,12 @@ func Open(iface string) (can.Bus, error) {
 		return nil, fmt.Errorf("socketcan: socket: %w", err)
 	}
 	b := &Bus{fd: fd, name: iface}
-	if err := unix.SetsockoptInt(fd, unix.SOL_CAN_RAW, unix.CAN_RAW_FD_FRAMES, 1); err == nil {
-		b.fd64 = true
+	// The socket option is accepted on any interface; only an interface
+	// with the CAN FD frame size (MTU 72) can carry FD frames.
+	if ifi.MTU == 72 {
+		if err := unix.SetsockoptInt(fd, unix.SOL_CAN_RAW, unix.CAN_RAW_FD_FRAMES, 1); err == nil {
+			b.fd64 = true
+		}
 	}
 	if err := unix.Bind(fd, &unix.SockaddrCAN{Ifindex: ifi.Index}); err != nil {
 		unix.Close(fd)
@@ -64,6 +68,9 @@ func (b *Bus) Send(ctx context.Context, f can.Frame) error {
 	}
 	size := 16
 	if f.FD {
+		if !b.fd64 {
+			return fmt.Errorf("socketcan: %s is not a CAN FD interface (set it up with \"fd on\" and mtu 72)", b.name)
+		}
 		size = 72
 	}
 	buf := make([]byte, size)
@@ -73,8 +80,23 @@ func (b *Bus) Send(ctx context.Context, f can.Frame) error {
 		buf[5] = fdBRS
 	}
 	copy(buf[8:], f.Payload())
-	_, err := unix.Write(b.fd, buf)
-	return err
+	// A full transmit queue (ENOBUFS, the default queue holds only ten
+	// frames) empties within milliseconds: wait for it.
+	deadline := time.Now().Add(200 * time.Millisecond)
+	for {
+		_, err := unix.Write(b.fd, buf)
+		if err != unix.ENOBUFS && err != unix.EAGAIN && err != unix.EINTR {
+			return err
+		}
+		if !time.Now().Before(deadline) {
+			return fmt.Errorf("socketcan: %s transmit queue full (bus off or no other node acknowledging?): %w", b.name, err)
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(time.Millisecond):
+		}
+	}
 }
 
 func (b *Bus) Recv(ctx context.Context, timeout time.Duration) (can.Frame, error) {
@@ -100,6 +122,9 @@ func (b *Bus) Recv(ctx context.Context, timeout time.Duration) (can.Frame, error
 			return can.Frame{}, err
 		}
 		r, err := unix.Read(b.fd, buf)
+		if err == unix.EINTR || err == unix.EAGAIN {
+			continue
+		}
 		if err != nil {
 			return can.Frame{}, err
 		}

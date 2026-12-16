@@ -6,12 +6,15 @@
 package journal
 
 import (
+	"bufio"
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -112,10 +115,38 @@ type Journal struct {
 	subs    map[int]chan Entry
 	nextSub int
 	dropped uint64
+	// The file is written by a goroutine of its own, so that a slow disk
+	// (a synchronised OneDrive folder, an antivirus scan) never holds up
+	// the vehicle link: a control unit drops a multi-frame answer when
+	// our flow control comes more than 75 ms late (ISO 15765-4).
+	fileQ chan fileItem // entries waiting for the disk; nil without a file
+	wdone chan struct{} // closed when the writer has finished
+	lost  uint64        // entries the queue had no room for
+
+	fmu     sync.Mutex // the writer's state below
 	file    *os.File
+	buf     *bufio.Writer
 	enc     *json.Encoder
 	path    string
+	base    string // first file of the session; later parts add -2, -3...
+	part    int
+	written int64
 }
+
+// fileItem is an entry for the file, or a request to flush it.
+type fileItem struct {
+	e     Entry
+	flush chan struct{}
+}
+
+// fileQueue is how many entries may wait for a slow disk before new
+// ones are left out of the file (they stay in the in-memory ring).
+var fileQueue = 16384
+
+// MaxFileSize is the size at which the journal continues in a new file,
+// so that a long recording session never fills the disk with one file
+// nobody can open.
+var MaxFileSize int64 = 64 << 20
 
 // New creates a journal that keeps the last capacity entries in memory.
 func New(capacity int) *Journal {
@@ -153,8 +184,12 @@ func (j *Journal) Log(e Entry) {
 			j.dropped++
 		}
 	}
-	if j.enc != nil {
-		_ = j.enc.Encode(e)
+	if j.fileQ != nil {
+		select {
+		case j.fileQ <- fileItem{e: e}:
+		default:
+			j.lost++
+		}
 	}
 	j.mu.Unlock()
 }
@@ -229,32 +264,193 @@ func (j *Journal) OpenFile(path string) error {
 	if err != nil {
 		return err
 	}
-	j.mu.Lock()
-	if j.file != nil {
-		j.file.Close()
+	var size int64
+	if st, err := f.Stat(); err == nil {
+		size = st.Size()
 	}
-	j.file, j.enc, j.path = f, json.NewEncoder(f), path
+	_ = j.CloseFile()
+	j.fmu.Lock()
+	j.base, j.part = path, 1
+	j.useLocked(f, path, size)
+	j.fmu.Unlock()
+	q := make(chan fileItem, fileQueue)
+	done := make(chan struct{})
+	j.mu.Lock()
+	j.fileQ, j.wdone, j.lost = q, done, 0
 	j.mu.Unlock()
+	go j.writer(q, done)
 	return nil
+}
+
+// writer puts queued entries into the file. They go through a buffer
+// that is flushed every second, at once after warnings and errors, and
+// when asked to.
+func (j *Journal) writer(q chan fileItem, done chan struct{}) {
+	defer close(done)
+	t := time.NewTicker(time.Second)
+	defer t.Stop()
+	dirty := false
+	flush := func() {
+		j.noteLostLocked()
+		if j.buf != nil {
+			_ = j.buf.Flush()
+		}
+		dirty = false
+	}
+	for {
+		select {
+		case it, ok := <-q:
+			if !ok {
+				j.fmu.Lock()
+				flush()
+				j.fmu.Unlock()
+				return
+			}
+			j.fmu.Lock()
+			if it.flush != nil {
+				flush()
+				j.fmu.Unlock()
+				close(it.flush)
+				continue
+			}
+			j.writeLocked(it.e)
+			dirty = true
+			if it.e.Kind == Warn || it.e.Kind == Error {
+				flush()
+			}
+			j.fmu.Unlock()
+		case <-t.C:
+			if dirty {
+				j.fmu.Lock()
+				flush()
+				j.fmu.Unlock()
+			}
+		}
+	}
+}
+
+// noteLostLocked records in the file how many entries had to be left
+// out of it.
+func (j *Journal) noteLostLocked() {
+	j.mu.Lock()
+	n := j.lost
+	j.lost = 0
+	j.mu.Unlock()
+	if n > 0 && j.enc != nil {
+		j.writeLocked(Entry{Time: time.Now(), Kind: Warn, Layer: "journal",
+			Text: fmt.Sprintf("%d entries are missing from this file: the disk was too slow (they were shown on screen)", n)})
+	}
+}
+
+func (j *Journal) useLocked(f *os.File, path string, size int64) {
+	j.file, j.path, j.written = f, path, size
+	j.buf = bufio.NewWriterSize(&countWriter{w: f, n: &j.written}, 64<<10)
+	j.enc = json.NewEncoder(j.buf)
+}
+
+// countWriter counts the bytes that reach the file.
+type countWriter struct {
+	w io.Writer
+	n *int64
+}
+
+// diskDelay lets tests imitate a slow disk.
+var diskDelay func()
+
+func (c *countWriter) Write(p []byte) (int, error) {
+	if diskDelay != nil {
+		diskDelay()
+	}
+	n, err := c.w.Write(p)
+	*c.n += int64(n)
+	return n, err
+}
+
+// writeLocked writes one entry to the file, moving to the next part when
+// the file is full.
+func (j *Journal) writeLocked(e Entry) {
+	if j.enc == nil {
+		return
+	}
+	if j.written+int64(j.buf.Buffered()) >= MaxFileSize {
+		_ = j.buf.Flush()
+		_ = j.file.Close()
+		j.part++
+		ext := filepath.Ext(j.base)
+		next := strings.TrimSuffix(j.base, ext) + "-" + strconv.Itoa(j.part) + ext
+		f, err := os.OpenFile(next, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+		if err != nil {
+			j.file, j.buf, j.enc, j.path = nil, nil, nil, ""
+			return
+		}
+		j.useLocked(f, next, 0)
+	}
+	_ = j.enc.Encode(e)
+}
+
+// Flush writes the entries logged so far to the file.
+func (j *Journal) Flush() error {
+	done := make(chan struct{})
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		j.mu.Lock()
+		if j.fileQ == nil {
+			j.mu.Unlock()
+			return nil
+		}
+		select {
+		case j.fileQ <- fileItem{flush: done}:
+			j.mu.Unlock()
+			select {
+			case <-done:
+				return nil
+			case <-time.After(time.Until(deadline)):
+				return fmt.Errorf("journal: the disk does not answer")
+			}
+		default:
+		}
+		j.mu.Unlock()
+		if time.Now().After(deadline) {
+			return fmt.Errorf("journal: the disk does not answer")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
+func (j *Journal) closeFileLocked() error {
+	if j.file == nil {
+		return nil
+	}
+	err := j.buf.Flush()
+	if cerr := j.file.Close(); err == nil {
+		err = cerr
+	}
+	j.file, j.buf, j.enc, j.path = nil, nil, nil, ""
+	return err
 }
 
 // FilePath returns the current log file, if any.
 func (j *Journal) FilePath() string {
-	j.mu.Lock()
-	defer j.mu.Unlock()
+	j.fmu.Lock()
+	defer j.fmu.Unlock()
 	return j.path
 }
 
-// CloseFile stops writing to the log file.
+// CloseFile writes what is still queued and stops writing to the file.
 func (j *Journal) CloseFile() error {
 	j.mu.Lock()
-	defer j.mu.Unlock()
-	if j.file == nil {
-		return nil
+	q, done := j.fileQ, j.wdone
+	j.fileQ, j.wdone = nil, nil
+	if q != nil {
+		close(q)
 	}
-	err := j.file.Close()
-	j.file, j.enc, j.path = nil, nil, ""
-	return err
+	j.mu.Unlock()
+	if done != nil {
+		<-done
+	}
+	j.fmu.Lock()
+	defer j.fmu.Unlock()
+	return j.closeFileLocked()
 }
 
 // WriteCSV exports the in-memory entries as CSV.

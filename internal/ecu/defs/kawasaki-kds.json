@@ -1,0 +1,38 @@
+{
+  "id": "kawasaki-kds",
+  "name": "Kawasaki KDS (motorcycles, K-Line)",
+  "vendor": "Kawasaki (Denso, Keihin)",
+  "protocol": "kwp2000",
+  "profile": "moto",
+  "family": "kawasaki",
+  "status": "unverified",
+  "vehicles": ["Kawasaki fuel-injected motorcycles of about 2004-2015: ZX-6R, ZX-10R, ZX-14R, Z750, Z800, Z1000, ER-6, Ninja 650, Versys, Vulcan"],
+  "sources": [
+    "Community reverse engineering: github.com/aster94/Keyword-Protocol-2000 (ISO.h), github.com/HerrRiebmann/KDS2Bluetooth (TKawa.ino, KLine.ino)",
+    "Service codes: Kawasaki service manuals (self-diagnosis)"
+  ],
+  "notes": {
+    "en": "Not yet tried on a motorcycle. The control unit needs the diagnostic session 10 80 first; the program sends it by itself. Trouble codes are read with service 13 and shown as the two-digit service codes of the dashboard's self-diagnosis: compare them with the dashboard before acting on them. Models with the newer KDS3 (CAN) are not covered. Needs a KKL cable and an adapter for the Kawasaki diagnostic connector.",
+    "ru": "На мотоцикле ещё не проверялось. Блоку сначала нужен диагностический сеанс 10 80; программа отправляет его сама. Коды неисправностей читаются сервисом 13 и показываются как двузначные сервисные коды самодиагностики приборной панели: сверьте их с панелью, прежде чем что-то менять. Модели с новым KDS3 (CAN) не поддерживаются. Нужен KKL-кабель и переходник на диагностический разъём Kawasaki."
+  },
+  "link": {"init": "fast", "baud": 10400, "target": "0x11", "tester": "0xF1", "p3min_ms": 60},
+  "match": {"fallback": true},
+  "session": "10 80",
+  "keepalive": "21 09",
+  "dtc": {"read": "13 01", "format": "kawasaki", "clear": ["14 01"]},
+  "blocks": [
+    {"id": "09", "name": {"en": "Engine speed", "ru": "Обороты двигателя"}, "request": "21 09", "skip": 2, "min_len": 2, "params": [
+      {"id": "rpm", "name": {"en": "Engine speed", "ru": "Обороты двигателя"}, "offset": 0, "type": "u16be", "expr": "(x>>8)*100 + (x&255)", "unit": "rpm", "min": 0, "max": 16000, "group": "engine", "obd": "0C"}]},
+    {"id": "06", "name": {"en": "Coolant temperature", "ru": "Температура охлаждающей жидкости"}, "request": "21 06", "skip": 2, "min_len": 1, "params": [
+      {"id": "ect", "name": {"en": "Coolant temperature", "ru": "Температура охлаждающей жидкости"}, "offset": 0, "expr": "(x-48)/1.6", "unit": "°C", "min": -30, "max": 130, "digits": 1, "group": "temperature", "obd": "05"}]},
+    {"id": "07", "name": {"en": "Intake air temperature", "ru": "Температура воздуха на впуске"}, "request": "21 07", "skip": 2, "min_len": 1, "params": [
+      {"id": "iat", "name": {"en": "Intake air temperature", "ru": "Температура воздуха на впуске"}, "offset": 0, "expr": "(x-48)/1.6", "unit": "°C", "min": -30, "max": 80, "digits": 1, "group": "temperature", "obd": "0F"}]},
+    {"id": "0A", "name": {"en": "Battery voltage", "ru": "Напряжение бортсети"}, "request": "21 0A", "skip": 2, "min_len": 1, "params": [
+      {"id": "ubat", "name": {"en": "Battery voltage", "ru": "Напряжение бортсети"}, "offset": 0, "expr": "x/12.75", "unit": "V", "min": 8, "max": 16, "digits": 1, "group": "electrical", "obd": "42"}]},
+    {"id": "0B", "name": {"en": "Gear", "ru": "Передача"}, "request": "21 0B", "skip": 2, "min_len": 1, "params": [
+      {"id": "gear", "name": {"en": "Gear (0 = neutral)", "ru": "Передача (0 — нейтраль)"}, "offset": 0, "min": 0, "max": 6, "group": "vehicle"}]},
+    {"id": "0C", "name": {"en": "Vehicle speed", "ru": "Скорость"}, "request": "21 0C", "skip": 2, "min_len": 2, "params": [
+      {"id": "speed", "name": {"en": "Vehicle speed", "ru": "Скорость"}, "offset": 0, "type": "u16be", "expr": "x/2", "unit": "km/h", "min": 0, "max": 300, "group": "vehicle", "obd": "0D",
+       "note": {"en": "Scaling from a single source: compare with the speedometer.", "ru": "Масштаб из одного источника: сверьте со спидометром."}}]}
+  ]
+}

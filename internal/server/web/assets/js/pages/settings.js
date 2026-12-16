@@ -19,14 +19,18 @@ export function render(view) {
   view.append(
     el('h1', t('set.title')),
     el('div.card', el('div.fields',
-      el('label.field', t('set.language'), select(s.language || '', [['', t('set.langAuto')], ['ru', 'Русский'], ['en', 'English']], v => {
-        save({ language: v });
-        if (v) { setLang(v); location.reload(); }
+      el('label.field', t('set.language'), select(s.language || '', [['', t('set.langAuto')], ['ru', 'Русский'], ['en', 'English']], async v => {
+        // Saved first, then the page reloads in the new language (also
+        // for "system language").
+        await save({ language: v });
+        if (v) setLang(v);
+        location.reload();
       })),
       el('label.field', t('set.theme'), select(s.theme || 'auto', [['auto', t('set.themeAuto')], ['dark', t('set.themeDark')], ['light', t('set.themeLight')]], v => save({ theme: v }))),
       el('label.field', t('set.units'), select(s.units || 'metric', [['metric', t('set.metric')], ['imperial', t('set.imperial')]], v => save({ units: v })))),
       el('div.checks', check('expert', t('set.expert')), check('logToFile', t('set.logToFile')), check('window', t('set.window')),
-        check('alerts', t('set.alerts')), check('alertSound', t('set.alertSound')), check('updates', t('set.updates')))),
+        check('alerts', t('set.alerts')), check('alertSound', t('set.alertSound')), check('updates', t('set.updates')),
+        check('garage', t('set.garage')))),
     el('div.card', el('h2', t('set.bridge')), el('p.secondary', t('set.bridgeLead')), bridgeBox),
     lanCard(),
     dataCard(),
@@ -49,7 +53,9 @@ export function render(view) {
         store.info.lanIp = r.lanIp;
         await save({ bridgeAddr: addr.value.trim() });
       });
-      bridgeBox.append(el('div.row', el('label.field', t('set.bridgeAddr'), addr), start));
+      bridgeBox.append(el('div.row', el('label.field', t('set.bridgeAddr'), addr), start),
+        el('div.checks', check('bridgeWrites', t('set.bridgeWrites'))),
+        el('p.muted.small', t('set.bridgeWritesLead')));
     }
   }
   paintBridge();

@@ -1,0 +1,27 @@
+# Honda motorcycle PGM-FI trouble codes: main-sub, as the HDS tester
+# shows them; the warning lamp on the dashboard blinks the main code
+# (long blinks for tens, short ones for units). Collected from service
+# manual lists and enthusiasts' notes; not every code exists on every
+# model, and the list has not yet been checked against a motorcycle.
+# Format: CODE | English | Russian
+1-1 | Manifold absolute pressure (MAP) sensor circuit low voltage | Датчик абсолютного давления во впуске (MAP): низкое напряжение в цепи
+1-2 | Manifold absolute pressure (MAP) sensor circuit high voltage | Датчик абсолютного давления во впуске (MAP): высокое напряжение в цепи
+7-1 | Engine coolant temperature (ECT) sensor circuit low voltage | Датчик температуры охлаждающей жидкости: низкое напряжение в цепи
+7-2 | Engine coolant temperature (ECT) sensor circuit high voltage | Датчик температуры охлаждающей жидкости: высокое напряжение в цепи
+8-1 | Throttle position (TP) sensor circuit low voltage | Датчик положения дроссельной заслонки: низкое напряжение в цепи
+8-2 | Throttle position (TP) sensor circuit high voltage | Датчик положения дроссельной заслонки: высокое напряжение в цепи
+9-1 | Intake air temperature (IAT) sensor circuit low voltage | Датчик температуры воздуха на впуске: низкое напряжение в цепи
+9-2 | Intake air temperature (IAT) sensor circuit high voltage | Датчик температуры воздуха на впуске: высокое напряжение в цепи
+11-1 | Vehicle speed (VS) sensor: no signal | Датчик скорости: нет сигнала
+12-1 | Injector No. 1 circuit malfunction | Форсунка № 1: неисправность цепи
+13-1 | Injector No. 2 circuit malfunction | Форсунка № 2: неисправность цепи
+14-1 | Injector No. 3 circuit malfunction | Форсунка № 3: неисправность цепи
+15-1 | Injector No. 4 circuit malfunction | Форсунка № 4: неисправность цепи
+18-1 | Camshaft position (CMP) sensor: no signal | Датчик положения распределительного вала: нет сигнала
+19-1 | Crankshaft position (CKP) sensor: no signal | Датчик положения коленчатого вала: нет сигнала
+21-1 | Oxygen (O2) sensor malfunction | Кислородный датчик: неисправность
+23-1 | Oxygen (O2) sensor heater malfunction | Нагреватель кислородного датчика: неисправность
+29-1 | Idle air control valve (IACV) circuit malfunction | Регулятор холостого хода (IACV): неисправность цепи
+33-2 | Control unit EEPROM malfunction | Блок управления: неисправность памяти EEPROM
+54-1 | Bank angle sensor circuit low voltage | Датчик опрокидывания: низкое напряжение в цепи
+54-2 | Bank angle sensor circuit high voltage | Датчик опрокидывания: высокое напряжение в цепи

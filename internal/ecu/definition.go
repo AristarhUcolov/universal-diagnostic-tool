@@ -143,6 +143,10 @@ type ActDef struct {
 	TimeoutS int `json:"timeout_s,omitempty"`
 }
 
+// paramTypes lists the value types a definition may use.
+var paramTypes = map[string]bool{"u8": true, "s8": true, "u16le": true, "u16be": true, "s16le": true,
+	"s16be": true, "u24be": true, "u32le": true, "u32be": true, "bit": true, "flags": true, "ascii": true}
+
 // Size returns how many bytes the parameter type occupies.
 func (p *ParamDef) Size() int {
 	switch p.Type {
@@ -169,6 +173,11 @@ func (d *Definition) prepare() error {
 	if d.ID == "" || d.Protocol == "" {
 		return fmt.Errorf("definition needs id and protocol")
 	}
+	switch d.DTC.Format {
+	case "", "kwp", "uds", "legacy", "kawasaki":
+	default:
+		return fmt.Errorf("%s: unknown trouble code format %q (kwp, uds, legacy, kawasaki)", d.ID, d.DTC.Format)
+	}
 	seen := map[string]bool{}
 	for bi := range d.Blocks {
 		b := &d.Blocks[bi]
@@ -184,8 +193,20 @@ func (d *Definition) prepare() error {
 			if p.Type == "" {
 				p.Type = "u8"
 			}
+			if !paramTypes[p.Type] {
+				return fmt.Errorf("%s/%s: unknown type %q", d.ID, p.ID, p.Type)
+			}
+			if p.Offset < 0 {
+				return fmt.Errorf("%s/%s: negative offset", d.ID, p.ID)
+			}
+			if p.Type == "bit" && (p.Bit < 0 || p.Bit > 7) {
+				return fmt.Errorf("%s/%s: bit must be 0..7", d.ID, p.ID)
+			}
 			if p.Expr != "" {
 				e, err := Compile(p.Expr)
+				if err == nil {
+					err = e.Check("x")
+				}
 				if err != nil {
 					return fmt.Errorf("%s/%s: %w", d.ID, p.ID, err)
 				}
@@ -200,7 +221,56 @@ func (d *Definition) prepare() error {
 			}
 		}
 	}
+	for _, a := range d.Actuators {
+		for _, t := range []string{a.On, a.Off, a.Set} {
+			if err := checkTemplate(t); err != nil {
+				return fmt.Errorf("%s/%s: %w", d.ID, a.ID, err)
+			}
+		}
+	}
 	return nil
+}
+
+// checkTemplate checks a request template the way Fill reads it, so that
+// a broken output test is reported when the definition loads.
+func checkTemplate(t string) error {
+	rest := t
+	var sb strings.Builder
+	for {
+		i := strings.IndexByte(rest, '{')
+		if i < 0 {
+			sb.WriteString(rest)
+			break
+		}
+		j := strings.IndexByte(rest[i:], '}')
+		if j < 0 {
+			return fmt.Errorf("unclosed { in %q", t)
+		}
+		sb.WriteString(rest[:i])
+		inner := rest[i+1 : i+j]
+		rest = rest[i+j+1:]
+		format := "u8"
+		if k := strings.LastIndexByte(inner, ':'); k >= 0 {
+			inner, format = inner[:k], inner[k+1:]
+		}
+		e, err := Compile(inner)
+		if err == nil {
+			err = e.Check("v", "x")
+		}
+		if err != nil {
+			return err
+		}
+		switch format {
+		case "u8", "":
+			sb.WriteString(" 00 ")
+		case "u16be", "u16le":
+			sb.WriteString(" 00 00 ")
+		default:
+			return fmt.Errorf("unknown field format %q in %q", format, t)
+		}
+	}
+	_, err := hexutil.Parse(sb.String())
+	return err
 }
 
 func parseByte(s string) (byte, error) {
@@ -575,17 +645,21 @@ func Fill(template string, v float64) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		n := uint64(math.Round(math.Max(0, x)))
+		// Clamp to the field so that a large value is sent as the
+		// largest the field holds, never wrapped round to a small one.
+		x = math.Round(math.Max(0, x))
 		switch format {
-		case "u16be":
-			fmt.Fprintf(&sb, " %02X %02X ", byte(n>>8), byte(n))
-		case "u16le":
-			fmt.Fprintf(&sb, " %02X %02X ", byte(n), byte(n>>8))
-		default:
-			if n > 255 {
-				n = 255
+		case "u16be", "u16le":
+			n := uint16(math.Min(x, 0xFFFF))
+			if format == "u16be" {
+				fmt.Fprintf(&sb, " %02X %02X ", byte(n>>8), byte(n))
+			} else {
+				fmt.Fprintf(&sb, " %02X %02X ", byte(n), byte(n>>8))
 			}
-			fmt.Fprintf(&sb, " %02X ", byte(n))
+		case "u8", "":
+			fmt.Fprintf(&sb, " %02X ", byte(math.Min(x, 0xFF)))
+		default:
+			return nil, fmt.Errorf("unknown field format %q in %q", format, template)
 		}
 	}
 	return hexutil.Parse(sb.String())

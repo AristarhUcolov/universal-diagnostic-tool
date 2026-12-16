@@ -77,7 +77,12 @@ OBD 3 → RJ45 3, OBD 11 → RJ45 6, резистор 510 Ом между кон
 | H, J | на усмотрение производителя (часто второй CAN) |
 
 Чёрный разъём (тип 1) — J1939 на 250 кбит/с. Зелёный (тип 2) рассчитан и на
-500 кбит/с. Программа пробует обе скорости.
+500 кбит/с. Программа пробует обе скорости. J1708 на контактах F и G
+программа читает через адаптеры RP1210. ELM327 подключается к этому разъёму
+через переходник 9 → 16 контактов: CAN High на контакт 6, CAN Low на 14.
+**Осторожно с 24 В:** многие ELM327 рассчитаны только на 12 В. На грузовике
+или автобусе с бортовой сетью 24 В используйте адаптер, который это
+выдерживает, или переходник с понижающим преобразователем.
 
 ## Грузовики: Deutsch 6 контактов (SAE J1708 / J1587)
 
@@ -89,7 +94,8 @@ OBD 3 → RJ45 3, OBD 11 → RJ45 6, резистор 510 Ом между кон
 | E | масса |
 | D, F | не используются |
 
-J1708/J1587 программа пока не поддерживает.
+J1708/J1587 программа читает через адаптеры RP1210 (профиль «Старые
+грузовики и автобусы - SAE J1708 / J1587»); на грузовике ещё не проверялось.
 
 ## Другие разъёмы
 
@@ -105,7 +111,8 @@ J1708/J1587 программа пока не поддерживает.
 | Nissan 12 и 14 контактов | Nissan Consult | ✕ |
 | Fiat / Alfa Romeo / Lancia 3 контакта | K-Line, L-Line | переходник + KKL; протокол зависит от блока |
 | PSA 30, Renault 12 и 30 контактов | фирменные протоколы | ✕ |
-| Honda 3 и 6 контактов, Suzuki 6, Kawasaki 4, Yamaha 4 | у многих K-Line (KWP2000) | переходник + KKL, профиль «KWP2000 — свой адрес»; не проверено |
+| Honda, мотоциклы с PGM-FI (чаще всего красный, 4 контакта, под сиденьем) | K-Line, свой протокол Honda | переходник + KKL, профиль «Мотоциклы - OBD (Евро-4/5), Suzuki, Kawasaki, Honda»; ELM327 не подходит; не проверено |
+| Suzuki 6, Kawasaki 4, Yamaha 4 | у многих K-Line (KWP2000) | переходник + KKL; для Suzuki и Kawasaki — тот же профиль «Мотоциклы», для других — «KWP2000 по K-Line - свой адрес»; не проверено |
 | Harley-Davidson 4 и 6 контактов | J1850 VPW или CAN | ~ через ELM327 или J2534; не проверено |
 | 12 контактов спецтехники | J1939 или фирменный CAN | переходник + CAN-адаптер или RP1210 |
 
@@ -189,7 +196,12 @@ The pin letters are moulded into the connector housing.
 | H, J | manufacturer's choice (often a second CAN) |
 
 The black connector (type 1) carries J1939 at 250 kbit/s; the green one
-(type 2) also supports 500 kbit/s. The program tries both speeds.
+(type 2) also supports 500 kbit/s. The program tries both speeds. J1708 on
+pins F and G is read through RP1210 adapters. An ELM327 plugs into this
+connector through a 9 → 16-pin adapter cable: CAN High to pin 6, CAN Low to
+pin 14. **Careful with 24 V:** many ELM327s are made for 12 V only. On a
+truck or bus with a 24 V system use an adapter rated for it, or an adapter
+cable with a step-down converter.
 
 ## Trucks: Deutsch 6-pin (SAE J1708 / J1587)
 
@@ -201,7 +213,8 @@ The black connector (type 1) carries J1939 at 250 kbit/s; the green one
 | E | ground |
 | D, F | unused |
 
-J1708/J1587 is not supported yet.
+J1708/J1587 is read through RP1210 adapters (the "Older trucks and buses -
+SAE J1708 / J1587" profile); not yet tried on a truck.
 
 ## Other connectors
 
@@ -217,6 +230,7 @@ on the control unit's protocol, not on the connector's shape:
 | Nissan 12- and 14-pin | Nissan Consult | ✕ |
 | Fiat / Alfa Romeo / Lancia 3-pin | K-Line, L-Line | adapter + KKL; the protocol depends on the unit |
 | PSA 30-pin, Renault 12- and 30-pin | brand protocols | ✕ |
-| Honda 3- and 6-pin, Suzuki 6, Kawasaki 4, Yamaha 4 | many use K-Line (KWP2000) | adapter + KKL, "KWP2000 — custom address" profile; untested |
+| Honda, motorcycles with PGM-FI (most often red, 4-pin, under the seat) | K-Line, Honda's own protocol | adapter + KKL, the "Motorcycles - OBD (Euro 4/5), Suzuki, Kawasaki, Honda" profile; an ELM327 will not do; untested |
+| Suzuki 6, Kawasaki 4, Yamaha 4 | many use K-Line (KWP2000) | adapter + KKL; for Suzuki and Kawasaki the same "Motorcycles" profile, for others "KWP2000 on K-Line - custom address"; untested |
 | Harley-Davidson 4- and 6-pin | J1850 VPW or CAN | ~ through ELM327 or J2534; untested |
 | 12-pin machinery sockets | J1939 or brand CAN | adapter + CAN adapter or RP1210 |

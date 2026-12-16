@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"runtime"
 	"strings"
+	"sync"
 	"time"
 	"unsafe"
 
@@ -112,24 +113,43 @@ func checkArch(path string) (string, bool, string) {
 
 // worker runs every DLL call on one locked OS thread: several J2534
 // drivers keep per-thread state.
-type worker struct{ ch chan func() }
+type worker struct {
+	ch   chan func()
+	quit chan struct{}
+	once sync.Once
+}
 
 func newWorker() *worker {
-	w := &worker{ch: make(chan func())}
+	w := &worker{ch: make(chan func()), quit: make(chan struct{})}
 	go func() {
 		runtime.LockOSThread()
-		for f := range w.ch {
-			f()
+		for {
+			select {
+			case f := <-w.ch:
+				f()
+			case <-w.quit:
+				return
+			}
 		}
 	}()
 	return w
 }
 
-func (w *worker) do(f func()) {
+// do runs f on the worker's thread. It returns false, without running
+// f, once the device is closed: a late request from a closing session
+// gets an error instead of crashing the program.
+func (w *worker) do(f func()) bool {
 	done := make(chan struct{})
-	w.ch <- func() { f(); close(done) }
+	select {
+	case w.ch <- func() { f(); close(done) }:
+	case <-w.quit:
+		return false
+	}
 	<-done
+	return true
 }
+
+func (w *worker) stop() { w.once.Do(func() { close(w.quit) }) }
 
 // API is a loaded J2534 driver with one open device.
 type API struct {
@@ -150,6 +170,12 @@ func Open(d Device, log journal.Logger) (*API, error) {
 		return nil, fmt.Errorf("j2534: %s: %s", d.Name, d.Reason)
 	}
 	a := &API{dll: windows.NewLazyDLL(d.Library), w: newWorker(), name: d.Name, log: journal.Or(log), procs: map[string]*windows.LazyProc{}}
+	ok := false
+	defer func() {
+		if !ok {
+			a.w.stop()
+		}
+	}()
 	if err := a.dll.Load(); err != nil {
 		return nil, fmt.Errorf("j2534: cannot load %s: %w", d.Library, err)
 	}
@@ -164,7 +190,7 @@ func Open(d Device, log journal.Logger) (*API, error) {
 		}
 		a.procs[n] = p
 	}
-	var st uint32
+	st := uint32(errDeviceNotConnected)
 	a.w.do(func() {
 		r, _, _ := a.procs["PassThruOpen"].Call(0, uintptr(unsafe.Pointer(&a.dev)))
 		st = uint32(r)
@@ -180,6 +206,7 @@ func Open(d Device, log journal.Logger) (*API, error) {
 		a.Firmware, a.DLLVer, a.APIVer = cstr(fw[:]), cstr(dll[:]), cstr(api[:])
 	}
 	journal.Infof(a.log, "j2534", "%s opened (firmware %s, DLL %s, API %s)", d.Name, a.Firmware, a.DLLVer, a.APIVer)
+	ok = true
 	return a, nil
 }
 
@@ -205,7 +232,7 @@ func (a *API) call(fn string, args ...uintptr) uint32 {
 	if p == nil {
 		return 0x01 // not supported
 	}
-	var st uint32
+	st := uint32(errDeviceNotConnected)
 	a.w.do(func() {
 		r, _, _ := p.Call(args...)
 		st = uint32(r)
@@ -229,7 +256,7 @@ func (a *API) Voltage() (float64, error) {
 // Close closes the device.
 func (a *API) Close() error {
 	st := a.call("PassThruClose", uintptr(a.dev))
-	close(a.w.ch)
+	a.w.stop()
 	if st != statusNoError {
 		return a.err("PassThruClose", st)
 	}
@@ -312,10 +339,10 @@ func (c *channel) read(timeout time.Duration) (*passThruMsg, error) {
 	for {
 		m := &passThruMsg{}
 		n := uint32(1)
-		wait := time.Until(deadline)
-		if wait < 0 {
-			wait = 0
-		}
+		// Every driver call runs on one thread: wait in short slices so
+		// that a frame to send (a flow control, a keep-alive) does not
+		// queue behind a long read.
+		wait := min(max(time.Until(deadline), 0), 5*time.Millisecond)
 		st := c.a.call("PassThruReadMsgs", uintptr(c.id), uintptr(unsafe.Pointer(m)), uintptr(unsafe.Pointer(&n)), uintptr(wait/time.Millisecond))
 		if st != statusNoError && !(st == errTimeout && n > 0) {
 			return nil, c.a.err("PassThruReadMsgs", st)
@@ -421,6 +448,7 @@ type KLine struct {
 	name   string
 	log    journal.Logger
 	j1850  bool
+	kwp    bool // ISO 14230: the first header byte carries the length
 }
 
 // OpenKLine connects ISO 14230 (fast or 5-baud init) or ISO 9141.
@@ -436,7 +464,7 @@ func (a *API) OpenKLine(proto uint32, baud int, header []byte, fast bool, initAd
 		c.close()
 		return nil, err
 	}
-	k := &KLine{c: c, header: header, log: a.log}
+	k := &KLine{c: c, header: header, log: a.log, kwp: proto == ProtoISO14230}
 	if fast {
 		start := append(append([]byte(nil), header...), 0x81)
 		start[0] = start[0]&0xC0 | 1
@@ -513,9 +541,9 @@ func indexByte(b []byte, v byte) int {
 }
 
 func (k *KLine) Send(ctx context.Context, data []byte) error {
-	h := append([]byte(nil), k.header...)
-	if !k.j1850 && len(h) > 0 && h[0]&0xC0 != 0 && len(data) <= 63 {
-		h[0] = h[0]&0xC0 | byte(len(data))
+	h, err := kwpHeader(k.header, len(data), k.kwp)
+	if err != nil {
+		return err
 	}
 	journal.Tx(k.log, "j2534", "", append(h, data...), diag.ServiceName(data[0]))
 	return k.c.write(append(h, data...), 0, time.Second)
@@ -563,6 +591,13 @@ func (k *KLine) Info() diag.ChannelInfo {
 }
 
 func (k *KLine) Close() error { return k.c.close() }
+
+// SetP3Min sets the pause the interface keeps before each request
+// (ISO 14230 P3min, in steps of 0.5 ms): some controllers need more than
+// the standard 55 ms.
+func (k *KLine) SetP3Min(d time.Duration) {
+	_ = k.c.setConfig(cfgP3Min, uint32(d/(500*time.Microsecond)))
+}
 
 // CANBus is a raw CAN channel (can.Bus) for sniffing, J1939 and VW TP 2.0.
 type CANBus struct {

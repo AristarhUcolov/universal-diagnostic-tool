@@ -2,6 +2,7 @@ package sim
 
 import (
 	"context"
+	"errors"
 	"sync"
 	"time"
 
@@ -9,6 +10,7 @@ import (
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/diag"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/elm327"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/isotp"
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/j1939"
 )
 
 // ELMBackend connects the ELM327 emulator to the simulated CAN car, so
@@ -64,6 +66,69 @@ func (b *ELMBackend) Transact(ctx context.Context, proto byte, header []byte, da
 
 // Protocol implements elm327.Backend.
 func (b *ELMBackend) Protocol() byte { return '6' }
+
+// bitrate is the rate of the simulated bus.
+func (b *ELMBackend) bitrate() int { return b.mux.Bus().Info().Bitrate }
+
+// Monitor implements elm327.Monitor: every frame on the simulated bus,
+// when the emulated adapter listens at the bus's bit rate.
+func (b *ELMBackend) Monitor(ctx context.Context, bitrate int, emit func(elm327.MonitorFrame)) {
+	if bitrate != b.bitrate() {
+		<-ctx.Done() // a wrong bit rate: nothing readable
+		return
+	}
+	sub := b.mux.Subscribe(nil, 4096)
+	defer sub.Close()
+	for {
+		f, err := sub.Recv(ctx, 200*time.Millisecond)
+		if err != nil {
+			if errors.Is(err, can.ErrTimeout) {
+				continue
+			}
+			return
+		}
+		emit(elm327.MonitorFrame{ID: f.ID, Ext: f.Ext, Data: append([]byte(nil), f.Payload()...)})
+	}
+}
+
+// elmJ1939Wait is how long the emulated adapter collects the answers to
+// a J1939 request.
+var elmJ1939Wait = 700 * time.Millisecond
+
+// RequestPGN implements elm327.J1939Backend: the request goes on the bus
+// from address F9, as the adapter sends it, and everything of that
+// group (answers, broadcasts) is collected, the multi-packet ones put
+// together (with the flow control a real adapter sends for them).
+func (b *ELMBackend) RequestPGN(ctx context.Context, bitrate int, pgn uint32, dst byte) []elm327.J1939Message {
+	if bitrate != b.bitrate() {
+		return nil
+	}
+	link := j1939.NewCANLink(b.mux, j1939.AddrTool1, nil)
+	defer link.Close()
+	if err := link.Request(ctx, pgn, dst); err != nil {
+		return nil
+	}
+	var out []elm327.J1939Message
+	deadline := time.Now().Add(elmJ1939Wait)
+	for {
+		left := time.Until(deadline)
+		if left <= 0 {
+			return out
+		}
+		m, err := link.Recv(ctx, left)
+		if err != nil {
+			if errors.Is(err, j1939.ErrTimeout) || ctx.Err() != nil {
+				return out
+			}
+			continue
+		}
+		acked := len(m.Data) >= 8 && m.PGN == j1939.PGNAck &&
+			uint32(m.Data[5])|uint32(m.Data[6])<<8|uint32(m.Data[7])<<16 == pgn
+		if m.PGN == pgn || acked {
+			out = append(out, elm327.J1939Message{PGN: m.PGN, Priority: m.Priority, Src: m.Src, Dst: m.Dst, Data: m.Data})
+		}
+	}
+}
 
 // Voltage implements elm327.Backend.
 func (b *ELMBackend) Voltage() float64 { return b.engine.State().BatteryV }

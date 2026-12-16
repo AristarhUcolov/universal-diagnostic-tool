@@ -145,7 +145,7 @@ kbd {
 .ic.xl { width: 40px; height: 40px; stroke-width: 1.5; }
 
 /* ---------- layout ---------- */
-.app { display: grid; grid-template-columns: var(--side-w) 1fr; min-height: 100vh; }
+.app { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100vh; }
 .side {
   background: var(--side);
   border-right: 1px solid var(--border);
@@ -283,10 +283,18 @@ details summary { cursor: pointer; color: var(--text-secondary); margin: 6px 0; 
   border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm);
 }
 .card + .card { margin-top: 14px; }
+/* Pages fill plain boxes (div) with cards; a card in a box keeps the gap
+   to the card above it, whichever box that one is in. */
+#view > div:not([class]):has(> .card) ~ div:not([class]) > .card:first-child,
+#view > .card ~ div:not([class]) > .card:first-child,
+#view > div:not([class]):has(> .card) ~ .card { margin-top: 14px; }
 .card > h2:first-child { margin-top: -2px; }
 .grid { display: grid; gap: 14px; }
 .grid > .card, .charts > .card, .gauges > .card { margin-top: 0; }
-.grid.two { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+/* Grid items may shrink below their content (long codes, tables), so a
+   phone never scrolls sideways; wide content scrolls inside its card. */
+.grid > *, .charts > *, .live-layout > *, .gauges > * { min-width: 0; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .grid.tiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 
 /* Page header: title and lead on the left, the page's actions on the right */
@@ -425,10 +433,10 @@ dialog.palette { top: 11vh; margin-top: 0; padding: 0; width: min(640px, 94vw); 
 .status-line { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .status-line.good { color: var(--good-ink); }
 .status-line.bad { color: var(--critical-ink); }
-.status-line.warn { color: var(--serious); }
+.status-line.warn { color: var(--warning-ink); }
 
 /* ---------- live data ---------- */
-.live-layout { display: grid; grid-template-columns: 330px 1fr; gap: 14px; align-items: start; }
+.live-layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 14px; align-items: start; }
 .live-side { position: sticky; top: calc(var(--top-h) + 14px); }
 .param-list { max-height: calc(100vh - 290px); overflow: auto; margin: 8px -6px 0; padding: 0 6px; }
 .param-group { margin-bottom: 8px; }
@@ -446,7 +454,7 @@ dialog.palette { top: 11vh; margin-top: 0; padding: 0; width: min(640px, 94vw); 
 .tabs button { min-height: 30px; padding: 3px 14px; border: 0; background: transparent; color: var(--text-secondary); }
 .tabs button:hover { background: var(--surface-3); color: var(--text-primary); }
 .tabs button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: var(--shadow-sm); font-weight: 600; }
-.charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
 .chart { position: relative; }
 .chart canvas { width: 100%; height: 120px; display: block; }
 .chart .chead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -512,7 +520,7 @@ details.advice .hint-card { margin-top: 8px; }
 .svc-group { margin-top: 20px; }
 .svc-group > h2 { margin-bottom: 2px; }
 .svc-group > p { margin: 0; }
-.grid.svc-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 10px; }
+.grid.svc-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); margin-top: 10px; }
 .svc-act { display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, box-shadow .15s; }
 .svc-act.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .svc-act p { margin: 0; }
@@ -530,7 +538,7 @@ button.nudge { min-width: 46px; font-variant-numeric: tabular-nums; }
 .svc-legend .k.target::before { border-top: 2px dashed var(--text-muted); }
 
 /* ---------- checks ---------- */
-.grid.chk-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grid.chk-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .chk-card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .chk-card h2, .chk-card p { margin: 0; }
 .chk-card .secondary { flex: 1; }
@@ -539,6 +547,34 @@ button.nudge { min-width: 46px; font-variant-numeric: tabular-nums; }
 .chk-runhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .chk-step { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--text-muted); font-weight: 650; margin-top: 4px; }
 .chk-text { font-size: 16px; margin: 6px 0 4px; }
+/* garage */
+.garage-list { display: grid; gap: 14px; }
+.garage-list > .card { margin-top: 0; }
+.garage-car.current { border-color: var(--accent); }
+.garage-head { display: flex; gap: 14px; align-items: flex-start; }
+.garage-head > .ic { margin-top: 2px; color: var(--accent); }
+.garage-title { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 16px; }
+.garage-meta { text-align: right; display: grid; gap: 3px; justify-items: end; }
+.garage-actions { margin-top: 10px; }
+.garage-history:not(:empty) { margin-top: 12px; border-top: 1px solid var(--border); }
+.garage-visit { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.garage-visit:last-child { border-bottom: 0; }
+.garage-visit-head { margin-bottom: 6px; }
+.garage-unit { display: grid; grid-template-columns: minmax(160px, 260px) minmax(0, 1fr); gap: 4px 14px; padding: 4px 0; }
+.garage-unit > .small { grid-column: 2; }
+.garage-codes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.code-chip { font-family: var(--mono); font-size: 13px; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface-2); }
+.code-chip.new { border-color: var(--critical); }
+.chip-new { font: 600 11px/1 system-ui, sans-serif; margin-left: 5px; color: var(--critical-ink); }
+@media (max-width: 700px) {
+  .garage-head { flex-wrap: wrap; }
+  .garage-meta { text-align: left; justify-items: start; }
+  .garage-unit { grid-template-columns: minmax(0, 1fr); }
+  .garage-unit > .small { grid-column: 1; }
+}
+.insp-list { list-style: none; padding: 0; margin: 4px 0 8px; }
+.insp-list li { margin: 6px 0; display: flex; gap: 8px; align-items: baseline; }
+.insp-list .status-line { width: 14px; justify-content: center; flex: none; }
 .verdict { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); margin: 12px 0; font-weight: 600; }
 .verdict-icon { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none; background: var(--surface-3); }
 .verdict.ok { border-color: var(--good); }
@@ -555,6 +591,13 @@ button.nudge { min-width: 46px; font-variant-numeric: tabular-nums; }
 .dtc-fix .badge { margin-right: 6px; }
 .hint-row > td { background: var(--surface-2); }
 .hint-card { padding: 4px 2px; max-width: 1000px; }
+.findings { border-left: 3px solid var(--accent); }
+.findings.inline { padding: 2px 0 2px 16px; margin: 14px 0; }
+.findings h2 { display: flex; align-items: center; gap: 8px; }
+.finding { padding: 10px 0; border-top: 1px solid var(--border); max-width: 1000px; }
+.finding p { margin: 4px 0; }
+.finding ol { margin: 4px 0 0; padding-left: 22px; }
+.finding li { margin: 3px 0; }
 .hint-card p { margin: 4px 0; }
 .hint-title { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; font-size: 15px; }
 .hint-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -618,7 +661,7 @@ button.nudge { min-width: 46px; font-variant-numeric: tabular-nums; }
 /* ---------- monitors: readiness, misfires per cylinder, service 06 ---------- */
 .mon-head { align-items: center; gap: 8px; flex-wrap: wrap; }
 .mon-head h2 { margin: 0; }
-.mon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 16px; margin: 12px 0 6px; }
+.mon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 6px 16px; margin: 12px 0 6px; }
 .mon-mark { display: inline-block; width: 1.4em; font-weight: 700; }
 .mon-item.done .mon-mark { color: var(--good-ink); }
 .mon-item.open .mon-mark { color: var(--text-muted); }
@@ -642,7 +685,7 @@ button.nudge { min-width: 46px; font-variant-numeric: tabular-nums; }
 
 /* ---------- small screens: the menu slides in ---------- */
 @media (max-width: 900px) {
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: minmax(0, 1fr); }
   .side {
     position: fixed; left: 0; top: 0; bottom: 0; width: min(280px, 84vw); height: auto;
     transform: translateX(-102%); transition: transform .2s ease-out; box-shadow: var(--shadow-lg);
@@ -654,7 +697,7 @@ button.nudge { min-width: 46px; font-variant-numeric: tabular-nums; }
   .cmd-btn { min-width: 0; }
   .cmd-btn span, .cmd-btn kbd { display: none; }
   .pill { max-width: 40vw; }
-  .live-layout { grid-template-columns: 1fr; }
+  .live-layout { grid-template-columns: minmax(0, 1fr); }
   .live-side { position: static; }
   .param-list { max-height: 40vh; }
   #view { padding: 16px 14px 32px; }
@@ -663,7 +706,7 @@ button.nudge { min-width: 46px; font-variant-numeric: tabular-nums; }
 }
 @media (max-width: 560px) {
   #volt, #rec-pill .txt { display: none; }
-  .grid.two { grid-template-columns: 1fr; }
+  .grid.two { grid-template-columns: minmax(0, 1fr); }
   #view { padding: 12px 16px 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -675,3 +718,40 @@ button.nudge { min-width: 46px; font-variant-numeric: tabular-nums; }
   .card { box-shadow: none; }
 }
 .ic.rec-dot { color: var(--critical); }
+
+/* ---------- VIN decoder ---------- */
+.vin-chars { display: flex; flex-wrap: wrap; gap: 3px; margin: 4px 0 6px; font-family: var(--mono); }
+.vin-char {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 32px; border-radius: 6px; font-weight: 700; font-size: 15px;
+  border: 1px solid var(--border); background: var(--surface-2);
+}
+.vin-char.wmi, .vin-key.wmi { border-color: var(--accent); background: var(--accent-wash); }
+.vin-char.vds, .vin-key.vds { border-color: var(--border-strong); }
+.vin-char.chk, .vin-key.chk { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 14%, transparent); }
+.vin-char.year, .vin-key.year { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+.vin-char.plant, .vin-key.plant { border-color: var(--serious); background: color-mix(in srgb, var(--serious) 12%, transparent); }
+.vin-char.serial, .vin-key.serial { border-style: dashed; }
+.vin-char.extra { opacity: .55; }
+.vin-char.bad { border-color: var(--critical); color: var(--critical-ink); background: color-mix(in srgb, var(--critical) 12%, transparent); }
+.vin-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.vin-key { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-secondary); }
+@media (max-width: 520px) { .vin-char { width: 19px; height: 28px; font-size: 13px; } }
+
+/* ---------- vehicle kind ---------- */
+.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.kind {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-1);
+  color: var(--text-primary); font-weight: 600; cursor: pointer;
+}
+.kind .ic { width: 30px; height: 30px; }
+.kind:hover { background: var(--surface-2); }
+.kind.selected { border: 2px solid var(--accent); padding: 11px 7px; background: var(--accent-wash); color: var(--accent); }
+
+/* System scan */
+.scan-table td { vertical-align: middle; }
+.scan-table td:last-child { text-align: right; white-space: nowrap; }
+.scan-table .status-line { font-weight: 500; flex-wrap: wrap; }
+.scan-progress .row { gap: 8px; align-items: center; }
+.scan-progress progress { width: 100%; height: 8px; margin-top: 10px; accent-color: var(--accent); }

@@ -3,6 +3,7 @@ import { t, tr, lang } from '../i18n.js';
 import { el, clear, toast, statusBadge } from '../ui.js';
 import { lookupCard } from './dtc.js';
 import { repairHints, hintCard, sevBadge } from './common.js';
+import { vinCard } from './vin.js';
 
 const obdPins = {
   en: [
@@ -28,6 +29,25 @@ const truckPins = {
   ru: '9-контактный Deutsch (J1939, грузовики/автобусы)\n  A  масса АКБ        B  + АКБ (12/24 В)\n  C  J1939 CAN high   D  J1939 CAN low\n  E  экран CAN        F  J1708 +   G  J1708 −\n  H/J  CAN производителя (часто вторая сеть J1939)\n  Чёрный разъём: 250 кбит/с, зелёный: 500 кбит/с\n\n6-контактный Deutsch (J1708 / J1587, старые грузовики)\n  A  J1708 +   B  J1708 −   C  + АКБ   E  масса',
 };
 
+const motoSockets = {
+  en: 'Typical sockets; check the service manual of your model.\n\n' +
+    'Euro 4 / Euro 5 (new types from 2016, all from 2017)\n  OBD (ISO 19689): generic OBD services on CAN or K-Line,\n  usually through an adapter cable to a 16-pin OBD plug\n' +
+    'Suzuki      6-pin dealer-mode socket: SDS, K-Line KWP2000, address 12\n' +
+    'Kawasaki    4- or 6-pin socket: KDS, K-Line KWP2000, address 11\n' +
+    'Honda       red 4-pin socket (about 2001-2010), 6-pin later\n' +
+    'Yamaha      3- or 4-pin socket (YDS)\n' +
+    'BMW         round 10-pin socket before 2016, 16-pin OBD from Euro 4\n' +
+    'Harley-D.   4-pin Deutsch (J1850 VPW, about 2001-2013), 6-pin Deutsch (CAN) later',
+  ru: 'Типичные разъёмы; сверьтесь с руководством по ремонту своей модели.\n\n' +
+    'Евро-4 / Евро-5 (новые модели с 2016, все с 2017)\n  OBD (ISO 19689): стандартные сервисы OBD по CAN или K-Line,\n  обычно через переходник на 16-контактную вилку OBD\n' +
+    'Suzuki      6-контактный сервисный разъём: SDS, K-Line KWP2000, адрес 12\n' +
+    'Kawasaki    4- или 6-контактный разъём: KDS, K-Line KWP2000, адрес 11\n' +
+    'Honda       красный 4-контактный (примерно 2001-2010), позже 6-контактный\n' +
+    'Yamaha      3- или 4-контактный разъём (YDS)\n' +
+    'BMW         круглый 10-контактный до 2016, 16-контактный OBD с Евро-4\n' +
+    'Harley-D.   4-контактный Deutsch (J1850 VPW, примерно 2001-2013), позже 6-контактный Deutsch (CAN)',
+};
+
 export function render(view, { query } = {}) {
   const l = lang();
   const adapters = el('div', el('p.muted', '…'));
@@ -36,15 +56,19 @@ export function render(view, { query } = {}) {
   view.append(
     el('h1', t('ref.title')),
     lookupCard(query && query.get('q')),
+    vinCard(query && query.get('vin')),
     el('div.card', el('h2', t('ref.repair')), el('p.secondary', t('ref.repairLead')), advice),
     el('div.card', el('h2', t('ref.adapters')), adapters),
     el('div.card', el('h2', t('ref.connectors')),
       el('div.grid.two',
         el('div', el('h3', 'OBD-II / EOBD (SAE J1962), 16 pin'),
           el('table.small', el('tbody', obdPins[l].map(([p, d]) => el('tr', el('td.num', p), el('td', d)))))),
-        el('div', el('h3', l === 'ru' ? 'Грузовики и спецтехника' : 'Trucks and machinery'), el('div.pinout', truckPins[l])))),
+        el('div', el('h3', l === 'ru' ? 'Грузовики и спецтехника' : 'Trucks and machinery'), el('div.pinout', truckPins[l]))),
+      el('h3', t('ref.moto')), el('div.pinout', motoSockets[l]), el('p.muted.small', t('ref.motoNote'))),
     el('div.card', el('h2', t('ref.defs')), defs),
     el('div.card', el('h2', t('ref.notSupported')), el('p', t('ref.notSupportedText'))));
+
+  if (query && query.get('vin')) setTimeout(() => { const c = document.getElementById('vin-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 50);
 
   repairHints().then(h => {
     clear(advice).append(...Object.values(h).map(x => el('details.advice',

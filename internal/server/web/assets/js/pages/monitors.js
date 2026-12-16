@@ -1,6 +1,6 @@
 import { api } from '../api.js';
 import { t, tr, unitName, fill } from '../i18n.js';
-import { el, clear, busy, fmt, pageHeader, errText, icon } from '../ui.js';
+import { el, clear, busy, fmt, pageHeader, errText, icon, button } from '../ui.js';
 import { currentECU } from '../app.js';
 import { ecuSelect, ecuPath, hasCap } from './common.js';
 
@@ -10,8 +10,14 @@ import { ecuSelect, ecuPath, hasCap } from './common.js';
 
 const cache = {}; // control unit id -> {results, at}: the last reading stays
 
+// Continuous monitors run all the time and are not counted by an
+// inspection; the others run once per drive under their own conditions.
+const CONTINUOUS = ['misfire', 'fuel', 'components'];
+const MARK = { ok: '✓', warn: '!', bad: '✕' };
+
 export function render(view) {
   const readyBox = el('div');
+  const inspBox = el('div');
   const misBox = el('div');
   const resBox = el('div');
   const readBtn = el('button.primary', { type: 'button' }, icon('refresh'), t('mon.read'));
@@ -19,7 +25,7 @@ export function render(view) {
   view.append(
     pageHeader(t('mon.title'), t('mon.lead'), readBtn),
     ecuSelect(() => load()),
-    readyBox, misBox, resBox);
+    readyBox, inspBox, misBox, resBox);
 
   async function loadReadiness() {
     clear(readyBox);
@@ -37,8 +43,7 @@ export function render(view) {
         el('div.mon-list', mons.map(m => el('div.mon-item' + (m.complete ? '.done' : '.open'),
           el('span.mon-mark', m.complete ? '✓' : '…'), tr(m.name),
           el('span.muted.small', ' — ' + t(m.complete ? 'mon.complete' : 'mon.incomplete'))))),
-        open.length ? el('p.secondary.small', t('mon.readyHint')) : null,
-        el('p.muted.small', t('mon.inspect'))));
+        open.length ? el('p.secondary.small', t('mon.readyHint')) : null));
     } catch (e) {
       clear(readyBox).append(el('div.card', el('h2', t('mon.readiness')), el('p.secondary', errText(e))));
     }
@@ -81,10 +86,70 @@ export function render(view) {
 
   function load() {
     loadReadiness();
+    clear(inspBox);
+    if (hasCap('readiness')) inspBox.append(inspectCard());
     paintTests();
   }
 
   load();
+}
+
+// inspectCard is a pre-check for an emissions inspection by OBD: what the
+// inspector reads is the warning lamp, the codes and the monitors that
+// have not finished. Rules of the US EPA; other countries are similar.
+function inspectCard() {
+  const out = el('div');
+  const btn = button('checks', t('insp.run'), null, 'primary');
+  btn.onclick = () => busy(btn, run);
+
+  async function run() {
+    clear(out).append(el('p.muted', '…'));
+    let rd, dc;
+    try {
+      [rd, dc] = await Promise.all([
+        api.get(ecuPath('readiness')),
+        api.get(ecuPath('dtc')).catch(e => ({ error: errText(e) })),
+      ]);
+    } catch (e) {
+      clear(out).append(el('p.status-line.bad', errText(e)));
+      return;
+    }
+    const items = [];
+    const add = (state, text) => items.push({ state, text });
+    add(rd.mil ? 'bad' : 'ok', t(rd.mil ? 'insp.milOn' : 'insp.milOff'));
+
+    const open = (rd.monitors || []).filter(m => !m.complete && !CONTINUOUS.includes(m.id));
+    const names = open.map(m => tr(m.name)).join(', ');
+    if (!open.length) add('ok', t('insp.monOk'));
+    else if (open.length === 1) add('ok', fill(t('insp.monOne'), { names }));
+    else if (open.length === 2) add('warn', fill(t('insp.monTwo'), { names }));
+    else add('bad', fill(t('insp.monMany'), { n: open.length, names }));
+
+    if (dc.error) {
+      add('warn', fill(t('insp.codesErr'), { e: dc.error }));
+    } else {
+      const codes = dc.codes || [];
+      const has = f => codes.filter(d => (d.flags || []).includes(f)).map(d => d.code);
+      const stored = has('confirmed'), permanent = has('permanent');
+      const pending = codes.filter(d => (d.flags || []).includes('pending') && !(d.flags || []).includes('confirmed')).map(d => d.code);
+      // Codes without these flags (a unit that does not tell) count as stored.
+      stored.push(...codes.map(d => d.code).filter(c => !stored.includes(c) && !pending.includes(c) && !permanent.includes(c)));
+      if (stored.length) add(rd.mil ? 'bad' : 'warn', fill(t(rd.mil ? 'insp.codes' : 'insp.codesNoMil'), { list: stored.join(', ') }));
+      else if (!codes.length) add('ok', t('insp.codesNone'));
+      if (pending.length) add('warn', fill(t('insp.pending'), { list: pending.join(', ') }));
+      if (permanent.length) add('warn', fill(t('insp.permanent'), { list: permanent.join(', ') }));
+    }
+
+    const worst = items.some(i => i.state === 'bad') ? 'bad' : items.some(i => i.state === 'warn') ? 'warn' : 'ok';
+    clear(out).append(
+      el('div.verdict.' + worst, el('span.verdict-icon', MARK[worst]), el('span', t({ ok: 'insp.pass', warn: 'insp.maybe', bad: 'insp.fail' }[worst]))),
+      el('ul.insp-list', items.map(i => el('li', el('span.status-line.' + ({ ok: 'good', warn: 'warn', bad: 'bad' }[i.state]), MARK[i.state]), ' ', i.text))),
+      el('p.muted.small', t('insp.note')));
+  }
+
+  return el('div.card',
+    el('div.row.mon-head', el('h2', t('insp.title')), el('span.grow'), btn),
+    el('p.secondary', t('insp.lead')), out);
 }
 
 // misfireCard draws the misfire counts of each cylinder: a bar for the

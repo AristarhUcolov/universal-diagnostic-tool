@@ -892,6 +892,54 @@
     ]
   },
   {
+    "id": "tipover",
+    "severity": "soon",
+    "title": {
+      "en": "Tip-over (bank angle) sensor",
+      "ru": "Датчик опрокидывания (угла наклона)"
+    },
+    "what": {
+      "en": "Motorcycles only: when the bike falls over, it stops the fuel pump and the ignition, so that a fallen bike does not keep running or leak fuel.",
+      "ru": "Только у мотоциклов: когда мотоцикл падает, датчик отключает бензонасос и зажигание, чтобы упавший мотоцикл не продолжал работать и не подтекал топливом."
+    },
+    "symptoms": {
+      "en": "The engine does not start or stalls; the fuel pump does not run for a few seconds when the ignition is switched on. Often right after the bike fell or was laid on its side.",
+      "ru": "Двигатель не заводится или глохнет; бензонасос не срабатывает на несколько секунд при включении зажигания. Часто сразу после падения или если мотоцикл клали на бок."
+    },
+    "causes": [
+      {
+        "en": "The sensor tripped when the bike fell and stays tripped until the ignition is switched off.",
+        "ru": "Датчик сработал при падении и остаётся в этом состоянии, пока не выключить зажигание."
+      },
+      {
+        "en": "The sensor is loose or sits at the wrong angle (after a fall or a repair).",
+        "ru": "Датчик ослаб или стоит под неправильным углом (после падения или ремонта)."
+      },
+      {
+        "en": "Damaged wiring or a corroded connector.",
+        "ru": "Повреждена проводка или окислился разъём."
+      },
+      {
+        "en": "The sensor itself has failed.",
+        "ru": "Неисправен сам датчик."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Stand the bike upright, switch the ignition off for a few seconds and on again, then read the codes again.",
+        "ru": "Поставьте мотоцикл ровно, выключите зажигание на несколько секунд, включите снова и прочитайте ошибки ещё раз."
+      },
+      {
+        "en": "Check that the sensor is firmly fixed and the right way up (most have an arrow or the word UP).",
+        "ru": "Проверьте, что датчик закреплён прочно и стоит правильной стороной вверх (на большинстве есть стрелка или надпись UP)."
+      },
+      {
+        "en": "Check the supply, ground and signal wire of the sensor with a multimeter against the values in the service manual for the model.",
+        "ru": "Проверьте мультиметром питание, массу и сигнальный провод датчика по значениям из руководства по ремонту модели."
+      }
+    ]
+  },
+  {
     "id": "vss",
     "severity": "info",
     "title": {
@@ -1380,6 +1428,1846 @@
       {
         "en": "If nobody bridged it, look for a short to ground in the diagnostic wiring and the socket.",
         "ru": "Если перемычки не было — ищите замыкание на массу в проводке и колодке диагностики."
+      }
+    ]
+  },
+  {
+    "id": "vvt",
+    "severity": "soon",
+    "title": {
+      "en": "Variable valve timing (VVT)",
+      "ru": "Изменение фаз газораспределения (VVT)"
+    },
+    "what": {
+      "en": "An oil control valve (solenoid) sends engine oil to a phaser on the camshaft to shift the valve timing; some engines also switch the valve lift this way. The control unit compares the camshaft position with the crankshaft and reports when the timing is wrong or does not follow.",
+      "ru": "Электромагнитный клапан VVT направляет моторное масло в фазовращатель (муфту VVT) на распредвале и сдвигает фазы; на некоторых двигателях так же переключается высота подъёма клапанов. Блок сравнивает положение распредвала с коленвалом и сообщает, если фазы неверные или не отрабатывают."
+    },
+    "symptoms": {
+      "en": "Rough idle or stalling, loss of power, higher consumption, a rattle for a second or two after a cold start.",
+      "ru": "Неровный холостой ход или двигатель глохнет, потеря мощности, повышенный расход, треск в первые секунды после холодного пуска."
+    },
+    "causes": [
+      {
+        "en": "Low oil level, old oil or oil of the wrong viscosity; sludge.",
+        "ru": "Низкий уровень масла, старое масло или масло не той вязкости; шлам."
+      },
+      {
+        "en": "The filter screen of the oil control valve is clogged or the valve sticks.",
+        "ru": "Забита сетка клапана VVT или клапан заклинивает."
+      },
+      {
+        "en": "Damaged wiring or connector of the valve.",
+        "ru": "Повреждена проводка или разъём клапана."
+      },
+      {
+        "en": "A worn phaser (the rattle after a cold start).",
+        "ru": "Изношен фазовращатель (треск после холодного пуска)."
+      },
+      {
+        "en": "A stretched timing chain, a worn tensioner or guides, a belt or chain that jumped a tooth, wrong timing after a repair.",
+        "ru": "Растянута цепь ГРМ, изношены натяжитель или успокоители, ремень или цепь перескочили на зуб, неправильно выставлены метки после ремонта."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check the oil level and condition first; if in doubt, change the oil and filter to the grade the manual asks for.",
+        "ru": "Первым делом проверьте уровень и состояние масла; при сомнениях замените масло и фильтр на рекомендованные руководством."
+      },
+      {
+        "en": "Measure the valve's resistance (often about 6–12 Ω, see the manual) and check its connector; remove the valve and clean its screen.",
+        "ru": "Измерьте сопротивление клапана (часто около 6–12 Ом, см. руководство) и проверьте его разъём; снимите клапан и очистите сетку."
+      },
+      {
+        "en": "Compare the desired and the actual camshaft angle in Live data at idle and at 2000–3000 rpm: the actual angle should follow within a second or two.",
+        "ru": "Сравните заданный и фактический угол распредвала в «Параметрах» на холостом ходу и на 2000–3000 об/мин: фактический должен догонять заданный за секунду-две."
+      },
+      {
+        "en": "For crankshaft/camshaft correlation codes, check the timing marks; chain stretch is a common cause at high mileage.",
+        "ru": "При кодах рассогласования коленвала и распредвала проверьте метки ГРМ; растяжение цепи — частая причина при большом пробеге."
+      },
+      {
+        "en": "If the Service page has a test for the valve, switch it on at idle: the idle should become rough.",
+        "ru": "Если в разделе «Сервис» есть тест клапана, включите его на холостом ходу: обороты должны стать неровными."
+      }
+    ]
+  },
+  {
+    "id": "oilpressure",
+    "severity": "stop",
+    "title": {
+      "en": "Engine oil pressure",
+      "ru": "Давление моторного масла"
+    },
+    "what": {
+      "en": "An oil pressure switch or sensor tells the control unit and the warning lamp whether the oil pump builds enough pressure. Without oil pressure the bearings and the turbocharger are destroyed within minutes.",
+      "ru": "Датчик давления масла сообщает блоку и контрольной лампе, создаёт ли масляный насос достаточное давление. Без давления масла вкладыши и турбина разрушаются за считаные минуты."
+    },
+    "symptoms": {
+      "en": "The red oil can lamp lights or flickers at idle; knocking or ticking from the engine.",
+      "ru": "Красная лампа «маслёнка» горит или мигает на холостом ходу; стук или цокот в двигателе."
+    },
+    "causes": [
+      {
+        "en": "Low oil level (a leak or oil consumption).",
+        "ru": "Низкий уровень масла (утечка или расход на угар)."
+      },
+      {
+        "en": "Oil of the wrong viscosity, old or diluted oil; a clogged oil filter or pickup screen.",
+        "ru": "Масло не той вязкости, старое или разжиженное; забитый масляный фильтр или сетка маслоприёмника."
+      },
+      {
+        "en": "A faulty oil pressure switch or sensor, or its wire shorted to ground.",
+        "ru": "Неисправен датчик давления масла или его провод замкнут на массу."
+      },
+      {
+        "en": "A worn oil pump or worn bearings.",
+        "ru": "Изношен масляный насос или вкладыши."
+      }
+    ],
+    "checks": [
+      {
+        "en": "If the oil pressure lamp lights with the engine running, stop at once in a safe place, switch the engine off and do not drive on.",
+        "ru": "Если лампа давления масла горит при работающем двигателе, сразу остановитесь в безопасном месте, заглушите двигатель и дальше не ездите."
+      },
+      {
+        "en": "Check the oil level with the dipstick (engine stopped, car on level ground, after a few minutes); top up if low and look for leaks.",
+        "ru": "Проверьте уровень масла щупом (двигатель заглушен, машина на ровной площадке, через несколько минут); при необходимости долейте и поищите утечку."
+      },
+      {
+        "en": "Before replacing parts, measure the pressure with a mechanical gauge in place of the sensor and compare it with the manual (at warm idle usually not below about 0.5 bar, several bar at higher rpm).",
+        "ru": "Прежде чем менять детали, измерьте давление механическим манометром вместо датчика и сравните с руководством (на прогретом холостом ходу обычно не ниже примерно 0,5 бар, на повышенных оборотах — несколько бар)."
+      },
+      {
+        "en": "If the gauge shows good pressure, check the sensor's wire for a short to ground and replace the sensor.",
+        "ru": "Если манометр показывает нормальное давление, проверьте провод датчика на замыкание на массу и замените датчик."
+      },
+      {
+        "en": "Change the oil and filter to the grade the manual asks for.",
+        "ru": "Замените масло и фильтр на рекомендованные руководством."
+      }
+    ]
+  },
+  {
+    "id": "oillevel",
+    "severity": "soon",
+    "title": {
+      "en": "Engine oil level, temperature and condition sensor",
+      "ru": "Датчик уровня, температуры и состояния масла"
+    },
+    "what": {
+      "en": "A sensor in the oil pan measures the oil level and often its temperature and condition; the dashboard messages and the service interval are based on it.",
+      "ru": "Датчик в поддоне измеряет уровень масла, а часто и его температуру и состояние; по нему работают сообщения на панели приборов и расчёт межсервисного интервала."
+    },
+    "symptoms": {
+      "en": "A low or high oil level message, a wrong oil temperature reading, a shortened service interval.",
+      "ru": "Сообщение о низком или высоком уровне масла, неверная температура масла, сократившийся межсервисный интервал."
+    },
+    "causes": [
+      {
+        "en": "The oil level really is too low or too high (overfilling, or fuel in the oil on diesels with frequent particulate filter regenerations).",
+        "ru": "Уровень масла действительно слишком низкий или высокий (перелив или, у дизелей с частыми регенерациями сажевого фильтра, топливо в масле)."
+      },
+      {
+        "en": "Old or diluted oil (oil condition codes).",
+        "ru": "Старое или разжиженное масло (коды состояния масла)."
+      },
+      {
+        "en": "A faulty sensor, a leaking sensor seal, or a damaged connector and wiring under the car.",
+        "ru": "Неисправен датчик, течёт его уплотнение или повреждены разъём и проводка под машиной."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check the level with the dipstick (engine stopped, level ground, after a few minutes); cars without a dipstick show it in the instrument menu. Too low: top up and look for leaks; too high: find the reason and drain to the correct level.",
+        "ru": "Проверьте уровень щупом (двигатель заглушен, ровная площадка, через несколько минут); у машин без щупа уровень показывается в меню приборов. Мало — долейте и поищите утечку; много — выясните причину и слейте до нормы."
+      },
+      {
+        "en": "If the oil smells of fuel or is due for a change, change the oil and filter.",
+        "ru": "Если масло пахнет топливом или подошёл срок замены, замените масло и фильтр."
+      },
+      {
+        "en": "On a cold engine that has stood for hours, the oil temperature in Live data should be close to the coolant temperature.",
+        "ru": "На холодном двигателе, простоявшем несколько часов, температура масла в «Параметрах» должна быть близка к температуре ОЖ."
+      },
+      {
+        "en": "Check the sensor connector under the car for dirt and water, then the sensor itself.",
+        "ru": "Проверьте разъём датчика под машиной на грязь и воду, затем сам датчик."
+      }
+    ]
+  },
+  {
+    "id": "cyldeact",
+    "severity": "soon",
+    "title": {
+      "en": "Cylinder deactivation",
+      "ru": "Система отключения цилиндров"
+    },
+    "what": {
+      "en": "At light load the engine switches some cylinders off by keeping their valves closed with oil-operated lifters or rocker arms; solenoid valves control the oil.",
+      "ru": "При малой нагрузке двигатель отключает часть цилиндров, удерживая их клапаны закрытыми специальными толкателями или коромыслами, которые работают от давления масла; масло подают электромагнитные клапаны."
+    },
+    "symptoms": {
+      "en": "Vibration at light load, misfires, ticking from the valve train, cylinders are no longer switched off.",
+      "ru": "Вибрация при малой нагрузке, пропуски воспламенения, стук в клапанном механизме, цилиндры перестают отключаться."
+    },
+    "causes": [
+      {
+        "en": "Low oil level, old or wrong oil: the system needs clean oil at the right pressure.",
+        "ru": "Низкий уровень масла, старое или неподходящее масло: системе нужно чистое масло с правильным давлением."
+      },
+      {
+        "en": "A faulty solenoid valve, its oil screen or wiring.",
+        "ru": "Неисправен электромагнитный клапан, его масляная сетка или проводка."
+      },
+      {
+        "en": "A collapsed or stuck lifter or rocker arm.",
+        "ru": "Просевший или заклинивший толкатель или коромысло."
+      },
+      {
+        "en": "Low oil pressure.",
+        "ru": "Низкое давление масла."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check the oil level and change the oil and filter to the grade the manual asks for.",
+        "ru": "Проверьте уровень масла, замените масло и фильтр на рекомендованные руководством."
+      },
+      {
+        "en": "Check the connector and the resistance of the solenoid named in the code (the code tells the cylinder) and compare it with the others.",
+        "ru": "Проверьте разъём и сопротивление клапана, указанного в коде (код указывает цилиндр), и сравните с остальными."
+      },
+      {
+        "en": "If the same cylinder also misfires, suspect a stuck lifter: listen for ticking and measure the compression of that cylinder.",
+        "ru": "Если в том же цилиндре есть пропуски, подозревайте заклинивший толкатель: послушайте стук и измерьте компрессию в этом цилиндре."
+      },
+      {
+        "en": "If the oil pressure is in doubt, measure it with a mechanical gauge.",
+        "ru": "Если давление масла под сомнением, измерьте его механическим манометром."
+      }
+    ]
+  },
+  {
+    "id": "fuelpressure",
+    "severity": "soon",
+    "title": {
+      "en": "Fuel pressure (supply, rail, high-pressure pump)",
+      "ru": "Давление топлива (подкачка, рампа, ТНВД)"
+    },
+    "what": {
+      "en": "The control unit measures and regulates the fuel pressure: in the supply line and, on direct injection petrol engines and common rail diesels, in the rail, where a high-pressure pump makes hundreds or even over a thousand bar.",
+      "ru": "Блок измеряет и регулирует давление топлива: в линии подачи, а у бензиновых двигателей с непосредственным впрыском и дизелей Common Rail — в рампе, где насос высокого давления (ТНВД) создаёт сотни и даже больше тысячи бар."
+    },
+    "symptoms": {
+      "en": "Hard starting, stalling, loss of power or limp mode, jerks under load; a smell of fuel if there is a leak.",
+      "ru": "Тяжёлый пуск, двигатель глохнет, потеря мощности или аварийный режим, рывки под нагрузкой; запах топлива при утечке."
+    },
+    "causes": [
+      {
+        "en": "A clogged fuel filter, air in a diesel fuel system, very little fuel in the tank.",
+        "ru": "Засорённый топливный фильтр, воздух в топливной системе дизеля, очень мало топлива в баке."
+      },
+      {
+        "en": "A weak in-tank pump or its supply (relay, fuse, connector).",
+        "ru": "Слабый насос в баке или его питание (реле, предохранитель, разъём)."
+      },
+      {
+        "en": "A faulty pressure sensor or its wiring; a pressure regulator or metering valve that sticks.",
+        "ru": "Неисправен датчик давления или его проводка; заклинивает регулятор давления или дозирующий клапан."
+      },
+      {
+        "en": "Leaks at fittings, lines or the rail; on diesels, injectors with too much return flow.",
+        "ru": "Утечки в штуцерах, трубках или рампе; у дизеля — форсунки с повышенным сливом в обратку."
+      },
+      {
+        "en": "A worn high-pressure pump (on diesels often from water or dirt in the fuel).",
+        "ru": "Износ насоса высокого давления (у дизеля часто из-за воды или грязи в топливе)."
+      }
+    ],
+    "checks": [
+      {
+        "en": "If you smell fuel, stop the engine and do not drive: a leak near the hot exhaust or wiring can start a fire. Never loosen high-pressure lines with the engine running — the jet can pierce the skin.",
+        "ru": "Если пахнет топливом, заглушите двигатель и не ездите: утечка рядом с горячим выпуском или проводкой может вызвать пожар. Никогда не ослабляйте трубки высокого давления на работающем двигателе — струя может пробить кожу."
+      },
+      {
+        "en": "Compare the desired and the actual rail pressure in Live data while cranking, at idle and under load: actual far below desired means a supply problem or a leak, far above — a regulator problem.",
+        "ru": "Сравните заданное и фактическое давление в рампе в «Параметрах» при прокрутке стартером, на холостом ходу и под нагрузкой: фактическое намного ниже заданного — проблема подачи или утечка, намного выше — проблема регулятора."
+      },
+      {
+        "en": "On a common rail diesel the rail pressure reading should fall close to zero within a few minutes after stopping; a high reading on a stopped engine points to the sensor.",
+        "ru": "У дизеля Common Rail показание давления в рампе должно упасть почти до нуля в течение нескольких минут после остановки; высокое показание на заглушённом двигателе указывает на датчик."
+      },
+      {
+        "en": "Measure the supply pressure with a gauge (on petrol engines usually about 3–6 bar, see the manual); replace an old fuel filter first.",
+        "ru": "Измерьте давление подкачки манометром (у бензиновых двигателей обычно около 3–6 бар, см. руководство); старый топливный фильтр замените в первую очередь."
+      },
+      {
+        "en": "On diesels, bleed the air out of the system and check the injector return flow as the manual describes.",
+        "ru": "У дизеля удалите воздух из системы и проверьте слив форсунок в обратку по руководству."
+      }
+    ]
+  },
+  {
+    "id": "fueltemp",
+    "severity": "info",
+    "title": {
+      "en": "Fuel temperature and composition sensor",
+      "ru": "Датчик температуры и состава топлива"
+    },
+    "what": {
+      "en": "The control unit corrects the injected fuel for its temperature; flex-fuel cars also measure the ethanol content.",
+      "ru": "Блок корректирует подачу топлива по его температуре; машины flex-fuel ещё и измеряют содержание этанола."
+    },
+    "symptoms": {
+      "en": "Usually small: harder starts, slightly less power; on diesels the power may be limited when the fuel is too hot.",
+      "ru": "Обычно небольшие: хуже пуск, чуть меньше мощность; у дизелей при слишком горячем топливе мощность может ограничиваться."
+    },
+    "causes": [
+      {
+        "en": "Damaged wiring or a corroded connector.",
+        "ru": "Повреждена проводка или окислился разъём."
+      },
+      {
+        "en": "Sensor failure.",
+        "ru": "Неисправность датчика."
+      },
+      {
+        "en": "Really hot fuel: little fuel in the tank in hot weather, a fuel cooler problem (diesel).",
+        "ru": "Топливо действительно горячее: мало топлива в баке в жару, проблема охладителя топлива (дизель)."
+      },
+      {
+        "en": "Water in the fuel or the wrong fuel (composition codes).",
+        "ru": "Вода в топливе или неподходящее топливо (коды состава топлива)."
+      }
+    ],
+    "checks": [
+      {
+        "en": "On a cold car that has stood for hours, the fuel temperature should be close to the outside temperature.",
+        "ru": "На холодной машине, простоявшей несколько часов, температура топлива должна быть близка к температуре на улице."
+      },
+      {
+        "en": "-40 °C means an open circuit, a very high value a short.",
+        "ru": "−40 °C — обрыв цепи, очень высокое значение — замыкание."
+      },
+      {
+        "en": "Check the connector and the wiring, then the sensor against the manual.",
+        "ru": "Проверьте разъём и проводку, затем датчик по руководству."
+      }
+    ]
+  },
+  {
+    "id": "waterinfuel",
+    "severity": "soon",
+    "title": {
+      "en": "Water in diesel fuel, fuel filter heater",
+      "ru": "Вода в дизельном топливе, подогрев фильтра"
+    },
+    "what": {
+      "en": "The diesel fuel filter separates water and collects it at the bottom, where a sensor warns when the water trap is full; many filters also have a heater against waxing in winter.",
+      "ru": "Дизельный топливный фильтр отделяет воду и собирает её внизу, где датчик предупреждает о заполнении отстойника; во многих фильтрах есть и подогреватель против загустевания топлива зимой."
+    },
+    "symptoms": {
+      "en": "The water-in-fuel lamp lights; rough running or loss of power; hard starting in frost.",
+      "ru": "Горит лампа «вода в топливе»; неровная работа или потеря мощности; тяжёлый пуск в мороз."
+    },
+    "causes": [
+      {
+        "en": "Water in the fuel: the water trap of the filter is full.",
+        "ru": "Вода в топливе: отстойник фильтра заполнен."
+      },
+      {
+        "en": "A faulty water sensor or its connector (often at the bottom of the filter).",
+        "ru": "Неисправен датчик воды или его разъём (часто внизу фильтра)."
+      },
+      {
+        "en": "A failed filter heater, its relay or fuse.",
+        "ru": "Неисправен подогреватель фильтра, его реле или предохранитель."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Drain the water from the filter as the manual describes (many filters have a drain screw) or replace the filter.",
+        "ru": "Слейте воду из фильтра по руководству (у многих фильтров есть сливной винт) или замените фильтр."
+      },
+      {
+        "en": "Do not drive long with water in the fuel: it damages the high-pressure pump and the injectors.",
+        "ru": "Не ездите долго с водой в топливе: она разрушает насос высокого давления и форсунки."
+      },
+      {
+        "en": "If the lamp stays on after draining, check the sensor and its connector.",
+        "ru": "Если лампа горит и после слива воды, проверьте датчик и его разъём."
+      },
+      {
+        "en": "For heater codes, check the fuse, the relay and the heater's resistance.",
+        "ru": "При кодах подогревателя проверьте предохранитель, реле и сопротивление нагревателя."
+      }
+    ]
+  },
+  {
+    "id": "fueltrim",
+    "severity": "soon",
+    "title": {
+      "en": "Mixture adaptation at its limit (fuel trim)",
+      "ru": "Адаптация смеси на пределе (топливные коррекции)"
+    },
+    "what": {
+      "en": "The control unit corrects the mixture by the oxygen sensor and learns the correction; the code means the correction has reached its limit in one direction or the other.",
+      "ru": "Блок корректирует смесь по датчику кислорода и запоминает коррекцию; код означает, что коррекция дошла до предела в одну или другую сторону."
+    },
+    "symptoms": {
+      "en": "Uneven idle, hesitation, higher consumption, sometimes a smell of fuel.",
+      "ru": "Неровный холостой ход, провалы, повышенный расход, иногда запах топлива."
+    },
+    "causes": [
+      {
+        "en": "Positive correction (lean): air leaks, low fuel pressure, clogged injectors, a dirty air flow sensor.",
+        "ru": "Коррекция в плюс (бедно): подсос воздуха, низкое давление топлива, загрязнённые форсунки, грязный ДМРВ."
+      },
+      {
+        "en": "Negative correction (rich): leaking injectors, high fuel pressure, a coolant temperature sensor that reads too cold, a faulty air flow sensor.",
+        "ru": "Коррекция в минус (богато): подтекающие форсунки, высокое давление топлива, датчик температуры ОЖ занижает показания, неисправный ДМРВ."
+      },
+      {
+        "en": "An exhaust leak before the oxygen sensor or a faulty oxygen sensor.",
+        "ru": "Подсос воздуха в выпуске до датчика кислорода или неисправный датчик кислорода."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Run the \"Fuel trims\" check on the Checks page: it compares idle with 2500 rpm and tells an air leak from a lack of fuel.",
+        "ru": "Выполните проверку «Топливные коррекции» в разделе «Проверки»: она сравнивает холостой ход с 2500 об/мин и отличает подсос воздуха от нехватки топлива."
+      },
+      {
+        "en": "Long-term correction above about +10 %: look for air leaks first, then check the fuel pressure. Below about -10 %: check the injectors, the fuel pressure and the coolant temperature reading.",
+        "ru": "Долговременная коррекция выше примерно +10 %: сначала ищите подсос воздуха, затем проверьте давление топлива. Ниже примерно −10 %: проверьте форсунки, давление топлива и показания температуры ОЖ."
+      },
+      {
+        "en": "After the repair clear the codes; the adaptation relearns while driving.",
+        "ru": "После ремонта сотрите коды; адаптация переобучится в движении."
+      }
+    ]
+  },
+  {
+    "id": "ethrottle",
+    "severity": "soon",
+    "title": {
+      "en": "Electronic throttle and accelerator pedal",
+      "ru": "Электронная дроссельная заслонка и педаль газа"
+    },
+    "what": {
+      "en": "An electric motor opens the throttle; two sensors in the throttle body and two in the accelerator pedal report the positions and must agree. When they disagree or the throttle does not follow, the control unit limits the power (limp mode).",
+      "ru": "Заслонку открывает электромотор; два датчика в дроссельном узле и два в педали газа сообщают положение, и их показания должны совпадать. При расхождении или если заслонка не отрабатывает, блок ограничивает мощность (аварийный режим)."
+    },
+    "symptoms": {
+      "en": "Limp mode: the engine barely revs and reacts slowly to the pedal; high or unstable idle; stalling.",
+      "ru": "Аварийный режим: двигатель плохо набирает обороты и вяло реагирует на педаль; повышенные или «плавающие» обороты ХХ; двигатель глохнет."
+    },
+    "causes": [
+      {
+        "en": "Carbon in the throttle body: the throttle sticks or its closed position has shifted.",
+        "ru": "Нагар в дроссельном узле: заслонка подклинивает или смещено её закрытое положение."
+      },
+      {
+        "en": "A loose or corroded connector at the throttle body or the pedal; damaged wiring.",
+        "ru": "Отошедший или окислившийся разъём дроссельного узла или педали; повреждённая проводка."
+      },
+      {
+        "en": "Worn sensor tracks in the throttle body or the pedal (the two signals disagree).",
+        "ru": "Износ дорожек датчиков в дроссельном узле или педали (два сигнала расходятся)."
+      },
+      {
+        "en": "A worn throttle motor or gears.",
+        "ru": "Изношен мотор или шестерни привода заслонки."
+      },
+      {
+        "en": "The throttle was not adapted after cleaning, replacement or a battery disconnection.",
+        "ru": "Не выполнена адаптация заслонки после чистки, замены или отключения аккумулятора."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Engine off, ignition on: press the pedal slowly to the floor and release it while watching both pedal and both throttle sensors in Live data — they must change smoothly and in step.",
+        "ru": "Двигатель заглушен, зажигание включено: медленно выжмите педаль до упора и отпустите, глядя в «Параметрах» на оба датчика педали и оба датчика заслонки, — показания должны меняться плавно и согласованно."
+      },
+      {
+        "en": "Clean the throttle body with the ignition off (never put fingers into it with the ignition on), then do the throttle adaptation as the manual describes.",
+        "ru": "Очистите дроссельный узел при выключенном зажигании (не суйте пальцы в заслонку при включённом зажигании), затем выполните адаптацию заслонки по руководству."
+      },
+      {
+        "en": "Check the connectors of the throttle body and the pedal, the 5 V reference and the grounds.",
+        "ru": "Проверьте разъёмы дроссельного узла и педали, опорные 5 В и массы."
+      },
+      {
+        "en": "The \"Throttle sensor\" check on the Checks page records the minimum and maximum.",
+        "ru": "Проверка «Датчик положения дросселя» в разделе «Проверки» запишет минимум и максимум."
+      }
+    ]
+  },
+  {
+    "id": "ref5v",
+    "severity": "soon",
+    "title": {
+      "en": "Sensor 5 V reference",
+      "ru": "Опорное напряжение 5 В датчиков"
+    },
+    "what": {
+      "en": "The control unit feeds several sensors from a common 5 V reference line. A short in one sensor or its wire pulls the line down, and every sensor on it reports a fault.",
+      "ru": "Блок питает несколько датчиков от общей линии опорного напряжения 5 В. Замыкание в одном датчике или его проводе «сажает» линию, и все датчики на ней выдают ошибки."
+    },
+    "symptoms": {
+      "en": "Several sensor codes at once (throttle, pedal, pressure sensors), limp mode, sometimes the engine does not start.",
+      "ru": "Сразу несколько кодов датчиков (дроссель, педаль, датчики давления), аварийный режим, иногда двигатель не заводится."
+    },
+    "causes": [
+      {
+        "en": "A shorted sensor on the 5 V line (often a pressure sensor).",
+        "ru": "Замкнутый датчик на линии 5 В (часто датчик давления)."
+      },
+      {
+        "en": "A chafed wire touching ground or another circuit.",
+        "ru": "Перетёртый провод касается массы или другой цепи."
+      },
+      {
+        "en": "Water in a connector.",
+        "ru": "Вода в разъёме."
+      },
+      {
+        "en": "Rarely, the control unit's output itself.",
+        "ru": "Редко — сам выход блока управления."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Measure the reference at a sensor connector with the ignition on: it should be about 5 V (usually 4.8–5.2 V).",
+        "ru": "Измерьте опорное напряжение на разъёме датчика при включённом зажигании: должно быть около 5 В (обычно 4,8–5,2 В)."
+      },
+      {
+        "en": "If it is low, unplug the sensors on that line one by one: when the voltage comes back, the last one unplugged (or its wire) is the culprit.",
+        "ru": "Если оно занижено, отключайте датчики на этой линии по одному: когда напряжение восстановится, виноват последний отключённый датчик (или его провод)."
+      },
+      {
+        "en": "Inspect the harness for chafing near hot and moving parts, and the connectors for water.",
+        "ru": "Осмотрите жгут на перетирание у горячих и подвижных деталей, а разъёмы — на воду."
+      }
+    ]
+  },
+  {
+    "id": "turbo",
+    "severity": "soon",
+    "title": {
+      "en": "Turbocharger and boost pressure",
+      "ru": "Турбокомпрессор и давление наддува"
+    },
+    "what": {
+      "en": "The control unit sets the boost pressure with a wastegate or variable vanes (VGT) and checks it with the boost pressure sensor. Too little boost costs power; too much can damage the engine, so the unit limits the power (limp mode).",
+      "ru": "Блок задаёт давление наддува перепускным клапаном (вестгейтом) или поворотными лопатками турбины (VGT) и контролирует его датчиком давления наддува. Мало наддува — нет мощности; слишком много — опасно для двигателя, поэтому блок ограничивает мощность (аварийный режим)."
+    },
+    "symptoms": {
+      "en": "Loss of power, especially when overtaking or uphill; limp mode; whistling or hissing under load; black or blue smoke.",
+      "ru": "Потеря мощности, особенно при обгоне и на подъёме; аварийный режим; свист или шипение под нагрузкой; чёрный или сизый дым."
+    },
+    "causes": [
+      {
+        "en": "A leak in the charge air path: a cracked hose, a loose clamp, a leaking intercooler.",
+        "ru": "Утечка во впускном тракте после турбины: треснувший патрубок, ослабленный хомут, негерметичный интеркулер."
+      },
+      {
+        "en": "The actuator's vacuum line or solenoid valve (a cracked hose, a sticking valve) or a fault of an electric actuator.",
+        "ru": "Вакуумная магистраль или электромагнитный клапан управления (треснувший шланг, заклинивающий клапан) или неисправность электропривода."
+      },
+      {
+        "en": "A wastegate or variable vanes stuck with soot and rust (often on cars driven gently in town).",
+        "ru": "Вестгейт или лопатки изменяемой геометрии закоксованы или закисли (часто у машин, которые спокойно ездят по городу)."
+      },
+      {
+        "en": "A boost pressure sensor dirty with oil, or its wiring.",
+        "ru": "Датчик давления наддува загрязнён маслом, или неисправна его проводка."
+      },
+      {
+        "en": "Turbocharger wear: shaft play, oil leaks, damaged wheels.",
+        "ru": "Износ турбокомпрессора: люфт вала, течь масла, повреждённые крыльчатки."
+      },
+      {
+        "en": "A restricted air filter or exhaust (a clogged particulate filter or catalyst).",
+        "ru": "Забит воздушный фильтр или выпуск (сажевый фильтр, катализатор)."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Compare the requested and the actual boost in Live data during a full-load pull in a low gear on a safe road: a growing gap points to a leak or the actuator, overshoot to a sticking wastegate or vanes.",
+        "ru": "Сравните заданное и фактическое давление наддува в «Параметрах» при разгоне в полную нагрузку на низкой передаче на безопасной дороге: растущее отставание указывает на утечку или привод, перескок — на заклинивающий вестгейт или лопатки."
+      },
+      {
+        "en": "With the engine off and the ignition on, the boost sensor should read about the atmospheric pressure (about 100 kPa at sea level), like the manifold pressure sensor.",
+        "ru": "При заглушённом двигателе и включённом зажигании датчик наддува должен показывать примерно атмосферное давление (около 100 кПа на уровне моря), как и датчик давления во впуске."
+      },
+      {
+        "en": "Inspect all charge air hoses and the intercooler for oil traces, cracks and loose clamps; a pressure test of the intake finds small leaks.",
+        "ru": "Осмотрите все патрубки наддува и интеркулер: следы масла, трещины, ослабленные хомуты; опрессовка впуска находит мелкие утечки."
+      },
+      {
+        "en": "Check that the actuator rod moves freely through its full travel (with a hand vacuum pump for a vacuum actuator) and inspect its hoses and solenoid valve.",
+        "ru": "Проверьте, что тяга привода свободно ходит на полный ход (у вакуумного привода — ручным вакуумным насосом), осмотрите шланги и электромагнитный клапан."
+      },
+      {
+        "en": "With the engine off and cold, check the shaft play by hand: the wheels must not touch the housing. A little oil in the intake is normal, a lot of it means wear.",
+        "ru": "На заглушённом холодном двигателе проверьте рукой люфт вала: крыльчатки не должны касаться корпуса. Немного масла во впуске — норма, много — износ."
+      },
+      {
+        "en": "Find the cause before replacing the turbocharger: a new one fails quickly with a poor oil supply or a blocked oil return.",
+        "ru": "Найдите причину до замены турбины: новая быстро выходит из строя при плохой подаче масла или забитом сливе."
+      }
+    ]
+  },
+  {
+    "id": "flaps",
+    "severity": "info",
+    "title": {
+      "en": "Intake and exhaust flaps",
+      "ru": "Заслонки впуска и выпуска"
+    },
+    "what": {
+      "en": "Flaps in the intake manifold (swirl or tumble flaps, runner length or tuning valves) change the air flow for better torque and combustion; some engines also have flaps in the air intake or in the exhaust. An electric or vacuum actuator moves them and a sensor reports their position.",
+      "ru": "Заслонки во впускном коллекторе (вихревые заслонки, заслонки изменения длины или геометрии впуска) меняют поток воздуха для лучшей тяги и сгорания; на некоторых двигателях есть заслонки в воздухозаборнике или выпуске. Их двигает электрический или вакуумный привод, а датчик сообщает положение."
+    },
+    "symptoms": {
+      "en": "Usually small: less torque at low or high rpm, rough idle. On some diesels a broken swirl flap can fall into the engine.",
+      "ru": "Обычно небольшие: меньше тяги на низких или высоких оборотах, неровный холостой ход. На некоторых дизелях сломанная вихревая заслонка может попасть в двигатель."
+    },
+    "causes": [
+      {
+        "en": "Carbon on the flaps and their shaft (especially with EGR and oil vapour), so they stick.",
+        "ru": "Нагар на заслонках и их оси (особенно при EGR и масляных парах), из-за чего они закисают."
+      },
+      {
+        "en": "A cracked vacuum hose or a faulty vacuum solenoid valve (vacuum actuators).",
+        "ru": "Треснувший вакуумный шланг или неисправный электромагнитный клапан (вакуумный привод)."
+      },
+      {
+        "en": "A worn linkage: plastic joints break or come off.",
+        "ru": "Износ тяги: пластиковые шарниры ломаются или соскакивают."
+      },
+      {
+        "en": "A faulty actuator motor, position sensor or wiring.",
+        "ru": "Неисправен мотор привода, датчик положения или проводка."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Inspect the actuator and the linkage: the linkage must be in place and move freely, without play.",
+        "ru": "Осмотрите привод и тягу: тяга должна быть на месте и двигаться свободно, без люфта."
+      },
+      {
+        "en": "For a vacuum actuator, check the hoses and the solenoid valve; a hand vacuum pump shows whether the actuator holds vacuum and moves.",
+        "ru": "У вакуумного привода проверьте шланги и электромагнитный клапан; ручной вакуумный насос покажет, держит ли привод разрежение и двигается ли."
+      },
+      {
+        "en": "If the Service page has a test for the flaps, switch it and watch the actuator move.",
+        "ru": "Если в разделе «Сервис» есть тест заслонок, включите его и посмотрите, двигается ли привод."
+      },
+      {
+        "en": "Clean or replace a manifold with stuck flaps; some cars need the end positions learned after the repair.",
+        "ru": "Коллектор с закисшими заслонками очистите или замените; на некоторых машинах после ремонта нужно обучить крайние положения."
+      }
+    ]
+  },
+  {
+    "id": "secair",
+    "severity": "info",
+    "title": {
+      "en": "Secondary air injection",
+      "ru": "Система подачи вторичного воздуха"
+    },
+    "what": {
+      "en": "After a cold start an electric pump blows air into the exhaust manifold through a valve, so that the catalytic converter warms up faster. The control unit checks the flow with the oxygen sensors or a pressure sensor.",
+      "ru": "После холодного пуска электрический насос через клапан подаёт воздух в выпускной коллектор, чтобы нейтрализатор быстрее прогрелся. Блок проверяет поток по датчикам кислорода или датчику давления."
+    },
+    "symptoms": {
+      "en": "Usually none while driving; sometimes a loud whine for a minute or so after a cold start (a worn pump) or a failed emissions test.",
+      "ru": "На ходу обычно незаметно; иногда громкий вой около минуты после холодного пуска (изношенный насос) или не проходит токсичность."
+    },
+    "causes": [
+      {
+        "en": "Water in the pump (it often sits low and sucks in water) or a seized pump.",
+        "ru": "Вода в насосе (он часто стоит низко и засасывает воду) или заклинивший насос."
+      },
+      {
+        "en": "A sticking combination valve (soot from the exhaust) or a cracked vacuum hose.",
+        "ru": "Закоксованный (залипший) клапан подачи воздуха или треснувший вакуумный шланг."
+      },
+      {
+        "en": "Air passages in the cylinder head blocked with carbon.",
+        "ru": "Каналы подачи воздуха в головке блока забиты нагаром."
+      },
+      {
+        "en": "The pump's relay, fuse or wiring.",
+        "ru": "Реле, предохранитель или проводка насоса."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Listen after a cold start: the pump usually runs for up to a couple of minutes. If the Service page has a test for it, switch it on there.",
+        "ru": "Послушайте после холодного пуска: насос обычно работает до пары минут. Если в разделе «Сервис» есть его тест, включите насос оттуда."
+      },
+      {
+        "en": "Check the pump's fuse and relay, and whether the pump gets 12 V when it should run.",
+        "ru": "Проверьте предохранитель и реле насоса и приходит ли на насос 12 В, когда он должен работать."
+      },
+      {
+        "en": "Remove the hose at the valve: water or soot in it means a leaking valve; check the vacuum hoses.",
+        "ru": "Снимите шланг у клапана: вода или сажа в нём означают негерметичный клапан; проверьте вакуумные шланги."
+      },
+      {
+        "en": "While the pump runs, a working system makes the front oxygen sensor read lean (low voltage).",
+        "ru": "Пока насос работает, у исправной системы передний датчик кислорода показывает бедную смесь (низкое напряжение)."
+      }
+    ]
+  },
+  {
+    "id": "glowplug",
+    "severity": "soon",
+    "title": {
+      "en": "Glow plugs and pre-heating",
+      "ru": "Свечи накаливания и предпусковой подогрев"
+    },
+    "what": {
+      "en": "In a diesel engine the glow plugs heat the combustion chambers for a cold start; some engines have an intake air heater instead or as well. A control module or relay powers them and reports faults to the engine control unit.",
+      "ru": "В дизеле свечи накаливания прогревают камеры сгорания для холодного пуска; на некоторых двигателях вместо них или вместе с ними стоит подогреватель воздуха во впуске. Питание на них подаёт блок управления свечами (или реле) и сообщает о неисправностях блоку управления двигателем."
+    },
+    "symptoms": {
+      "en": "Hard starting in the cold, rough running and white smoke for the first minutes, the pre-heating lamp flashes or stays on.",
+      "ru": "Тяжёлый пуск на холоде, неровная работа и белый дым в первые минуты, лампа предпускового подогрева мигает или не гаснет."
+    },
+    "causes": [
+      {
+        "en": "A burnt-out glow plug (the code often names the cylinder).",
+        "ru": "Перегоревшая свеча накаливания (код часто указывает цилиндр)."
+      },
+      {
+        "en": "A loose nut or wire on the plug terminal, a corroded connector.",
+        "ru": "Ослабленная гайка или провод на контакте свечи, окислившийся разъём."
+      },
+      {
+        "en": "A faulty glow plug control module or relay, a blown fuse (often a high-current one).",
+        "ru": "Неисправен блок управления свечами или реле, сгорел предохранитель (часто силовой)."
+      },
+      {
+        "en": "Low battery voltage.",
+        "ru": "Низкое напряжение аккумулятора."
+      },
+      {
+        "en": "Plugs of the wrong type (some systems use low-voltage plugs fed with pulses).",
+        "ru": "Установлены свечи не того типа (в некоторых системах стоят низковольтные свечи с импульсным питанием)."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Measure the resistance of each plug with its wire removed: a good plug usually shows well under 2 Ω, a burnt one an open circuit. Compare the plugs with each other.",
+        "ru": "Измерьте сопротивление каждой свечи со снятым проводом: у исправной обычно заметно меньше 2 Ом, у сгоревшей — обрыв. Сравните свечи между собой."
+      },
+      {
+        "en": "With the ignition on and the engine cold, check that the supply reaches the plugs for the pre-heating time, or use a clamp meter: each plug usually draws several amperes, more at first.",
+        "ru": "При включении зажигания на холодном двигателе проверьте, что на свечи приходит питание на время подогрева, или используйте токовые клещи: каждая свеча обычно потребляет несколько ампер, в начале больше."
+      },
+      {
+        "en": "Check the fuse, the connector and ground of the module or relay, and the battery with the \"Battery and charging\" check.",
+        "ru": "Проверьте предохранитель, разъём и массу блока или реле, а аккумулятор — проверкой «Аккумулятор и генератор»."
+      },
+      {
+        "en": "Unscrew glow plugs only on a warm engine and with the torque from the manual: seized plugs break off easily and are costly to drill out.",
+        "ru": "Выкручивайте свечи только на прогретом двигателе и с моментом из руководства: прикипевшие свечи легко обламываются, а высверливать их дорого."
+      }
+    ]
+  },
+  {
+    "id": "dpf",
+    "severity": "soon",
+    "title": {
+      "en": "Diesel particulate filter (DPF)",
+      "ru": "Сажевый фильтр (DPF)"
+    },
+    "what": {
+      "en": "The filter in the exhaust traps soot and burns it off from time to time (regeneration); the control unit watches it with a differential pressure sensor and exhaust temperature sensors. These exhaust pressure and temperature sensors belong here too.",
+      "ru": "Фильтр в выпуске задерживает сажу и время от времени выжигает её (регенерация); блок следит за ним по датчику перепада давления и датчикам температуры отработавших газов. К этой группе относятся и сами датчики давления и температуры в выпуске."
+    },
+    "symptoms": {
+      "en": "Loss of power or limp mode, a particulate filter lamp, the cooling fan running and a raised idle after stopping (an interrupted regeneration), higher fuel consumption.",
+      "ru": "Потеря мощности или аварийный режим, горит лампа сажевого фильтра, после остановки работает вентилятор и повышены обороты (прерванная регенерация), повышенный расход топлива."
+    },
+    "causes": [
+      {
+        "en": "Short trips only: the filter never gets hot enough to regenerate.",
+        "ru": "Только короткие поездки: фильтр не прогревается до температуры регенерации."
+      },
+      {
+        "en": "A cracked, disconnected or soot-clogged hose of the differential pressure sensor, or a faulty sensor.",
+        "ru": "Треснувший, слетевший или забитый сажей шланг датчика перепада давления или неисправный датчик."
+      },
+      {
+        "en": "A faulty exhaust temperature sensor or its wiring (it sits in the hot exhaust and ages quickly).",
+        "ru": "Неисправен датчик температуры отработавших газов или его проводка (он стоит в горячем выпуске и быстро стареет)."
+      },
+      {
+        "en": "Too much soot from the engine: leaking injectors, an EGR valve stuck open, a boost leak, a dirty air filter.",
+        "ru": "Слишком много сажи от двигателя: подтекающие форсунки, открытый клапан EGR, утечка наддува, грязный воздушный фильтр."
+      },
+      {
+        "en": "Oil that is not low-ash, or an empty additive tank on systems that use an additive.",
+        "ru": "Неподходящее (не малозольное) моторное масло или пустой бачок присадки на системах с присадкой."
+      },
+      {
+        "en": "Ash at high mileage: ash does not burn off, so the filter has to be cleaned or replaced.",
+        "ru": "Зола при большом пробеге: она не выгорает, и фильтр приходится чистить или менять."
+      }
+    ],
+    "checks": [
+      {
+        "en": "First fix the other engine codes (injectors, EGR, boost, sensors): they stop the regeneration or cause the soot.",
+        "ru": "Сначала устраните другие ошибки двигателя (форсунки, EGR, наддув, датчики): они запрещают регенерацию или вызывают сажу."
+      },
+      {
+        "en": "If the filter is only loaded with soot, 20–30 minutes at a steady motorway speed (engine above about 2000 rpm) often lets it regenerate by itself.",
+        "ru": "Если фильтр просто забит сажей, 20–30 минут езды по трассе на ровной скорости (обороты выше примерно 2000) часто позволяют ему регенерироваться самому."
+      },
+      {
+        "en": "Check the differential pressure sensor hoses for cracks, soot and the right connection (the two must not be swapped). With the engine off the reading should be about 0; with a clean filter it stays low at idle and rises with engine speed.",
+        "ru": "Проверьте шланги датчика перепада давления на трещины, сажу и правильность подключения (их нельзя перепутать). При заглушённом двигателе показание должно быть около 0; с чистым фильтром на холостом ходу оно небольшое и растёт с оборотами."
+      },
+      {
+        "en": "On a cold engine all exhaust temperature sensors in Live data should read close to the outside temperature.",
+        "ru": "На холодном двигателе все датчики температуры отработавших газов в «Параметрах» должны показывать близко к температуре воздуха."
+      },
+      {
+        "en": "A forced (service) regeneration is done with the manufacturer's procedure; do not run it on a filter overloaded with soot — it can overheat and crack.",
+        "ru": "Принудительную (сервисную) регенерацию выполняют по процедуре производителя; не запускайте её на сильно перегруженном сажей фильтре — он может перегреться и треснуть."
+      },
+      {
+        "en": "Do not remove the filter or switch it off in the software: it is illegal in most countries and the engine is designed to work with it. A filter full of ash is cleaned or replaced.",
+        "ru": "Не удаляйте фильтр и не отключайте его программно: в большинстве стран это незаконно, а двигатель рассчитан на работу с ним. Фильтр, забитый золой, чистят или меняют."
+      }
+    ]
+  },
+  {
+    "id": "scr",
+    "severity": "soon",
+    "title": {
+      "en": "SCR system (AdBlue, DEF)",
+      "ru": "Система SCR (мочевина AdBlue)"
+    },
+    "what": {
+      "en": "Diesel engines with SCR inject a urea solution (AdBlue, DEF) into the exhaust before a catalyst to cut nitrogen oxides. The system has a tank with a level and temperature sensor, a pump, heaters, a dosing injector and NOx sensors.",
+      "ru": "Дизели с SCR впрыскивают в выпуск перед катализатором раствор мочевины (AdBlue, DEF), чтобы снизить выбросы оксидов азота. В системе есть бак с датчиком уровня и температуры, насос, подогреватели, дозирующая форсунка и датчики NOx."
+    },
+    "symptoms": {
+      "en": "An AdBlue warning with a countdown in kilometres; when it reaches zero, many vehicles limit the speed or do not restart the engine.",
+      "ru": "Предупреждение AdBlue с обратным отсчётом в километрах; когда отсчёт дойдёт до нуля, многие машины ограничивают скорость или не дают повторно завести двигатель."
+    },
+    "causes": [
+      {
+        "en": "Low level or poor quality of the fluid (diluted, contaminated, too old).",
+        "ru": "Низкий уровень или плохое качество жидкости (разбавлена, загрязнена, слишком старая)."
+      },
+      {
+        "en": "Crystallised urea in the dosing injector or the lines (white deposits).",
+        "ru": "Кристаллы мочевины в дозирующей форсунке или магистралях (белый налёт)."
+      },
+      {
+        "en": "A frozen tank or line with a faulty heater (AdBlue freezes at about -11 °C).",
+        "ru": "Замёрзший бак или магистраль при неисправном подогревателе (AdBlue замерзает примерно при −11 °C)."
+      },
+      {
+        "en": "A faulty pump, tank level or temperature sensor or NOx sensor; damaged wiring.",
+        "ru": "Неисправен насос, датчик уровня или температуры в баке или датчик NOx; повреждена проводка."
+      },
+      {
+        "en": "A worn SCR catalyst or an exhaust leak before the NOx sensors.",
+        "ru": "Изношен катализатор SCR или негерметичен выпуск перед датчиками NOx."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Take the countdown seriously: plan the repair before it reaches zero.",
+        "ru": "Отнеситесь к обратному отсчёту серьёзно: запланируйте ремонт до того, как он дойдёт до нуля."
+      },
+      {
+        "en": "Top up only with certified fluid (ISO 22241) from a clean container, never with water or anything else. If the quality is in doubt, check it with a refractometer (about 32.5 % urea).",
+        "ru": "Доливайте только сертифицированную жидкость (ISO 22241) из чистой тары, никогда не добавляйте воду или что-то другое. Если качество под сомнением, проверьте рефрактометром (около 32,5 % мочевины)."
+      },
+      {
+        "en": "Inspect the dosing injector and the lines for white crystals; they dissolve in warm water — do not scrape the nozzle.",
+        "ru": "Осмотрите дозирующую форсунку и магистрали на белые кристаллы; они растворяются в тёплой воде — не царапайте распылитель."
+      },
+      {
+        "en": "Check the fuses, connectors and heaters of the tank and the lines, especially after frost.",
+        "ru": "Проверьте предохранители, разъёмы и подогреватели бака и магистралей, особенно после мороза."
+      },
+      {
+        "en": "After the repair the warning may go out only after a test drive or a dosing test with the manufacturer's tool.",
+        "ru": "После ремонта предупреждение может погаснуть только после пробной поездки или теста дозирования оборудованием производителя."
+      },
+      {
+        "en": "Do not disable or emulate the system: it is illegal in most countries. Repair the cause.",
+        "ru": "Не отключайте систему и не ставьте эмуляторы: в большинстве стран это незаконно. Устраняйте причину."
+      }
+    ]
+  },
+  {
+    "id": "nox",
+    "severity": "soon",
+    "title": {
+      "en": "NOx sensor",
+      "ru": "Датчик NOx (оксидов азота)"
+    },
+    "what": {
+      "en": "Measures nitrogen oxides in the exhaust before and after the SCR catalyst or NOx trap. It has its own small control module on the cable and a heater, and talks to the engine control unit over CAN.",
+      "ru": "Измеряет оксиды азота в выхлопе до и после катализатора SCR или накопительного нейтрализатора. У датчика есть свой небольшой блок на проводе и нагреватель; с блоком двигателя он связан по CAN."
+    },
+    "symptoms": {
+      "en": "Usually nothing while driving; an emissions warning, and on SCR vehicles the AdBlue countdown can start.",
+      "ru": "На ходу обычно незаметно; горит лампа токсичности, на машинах с SCR может начаться обратный отсчёт AdBlue."
+    },
+    "causes": [
+      {
+        "en": "A worn sensor (they age in the hot exhaust) or a failed heater.",
+        "ru": "Датчик выработал ресурс (в горячем выпуске они стареют) или сгорел нагреватель."
+      },
+      {
+        "en": "A damaged cable or connector of the sensor module, water in the connector.",
+        "ru": "Повреждён провод или разъём блока датчика, вода в разъёме."
+      },
+      {
+        "en": "No supply (fuse) or no CAN connection to the sensor module.",
+        "ru": "Нет питания (предохранитель) или связи по CAN с блоком датчика."
+      },
+      {
+        "en": "An exhaust leak near the sensor; soot or oil from engine faults.",
+        "ru": "Подсос в выпуске рядом с датчиком; сажа или масло из-за неисправностей двигателя."
+      },
+      {
+        "en": "A real NOx problem: an AdBlue fault, a worn SCR catalyst, an EGR fault.",
+        "ru": "Реальная проблема с NOx: неисправность системы AdBlue, износ катализатора SCR, неисправность EGR."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check the fuse and the connectors of the sensor module (on the cable near the exhaust) for water and corrosion.",
+        "ru": "Проверьте предохранитель и разъёмы блока датчика (на проводе рядом с выпуском) на воду и окислы."
+      },
+      {
+        "en": "Watch the NOx values in Live data on a warm engine: a sensor before the catalyst whose value does not change with engine load is suspect.",
+        "ru": "Посмотрите значения NOx в «Параметрах» на прогретом двигателе: датчик до катализатора, показание которого не меняется с нагрузкой, — под подозрением."
+      },
+      {
+        "en": "Fix exhaust leaks, AdBlue and EGR faults first; replace the sensor if its own code remains.",
+        "ru": "Сначала устраните подсосы в выпуске, неисправности AdBlue и EGR; если код самого датчика остаётся, замените датчик."
+      },
+      {
+        "en": "Some vehicles need a new sensor registered or adapted with the manufacturer's tool.",
+        "ru": "На некоторых машинах новый датчик нужно прописать или адаптировать оборудованием производителя."
+      }
+    ]
+  },
+  {
+    "id": "coolant",
+    "severity": "soon",
+    "title": {
+      "en": "Coolant level, pump and valves",
+      "ru": "Уровень ОЖ, помпа и клапаны системы охлаждения"
+    },
+    "what": {
+      "en": "Modern cooling systems have a coolant level sensor, an electric coolant pump or valves, and a heated (map-controlled) thermostat; the control unit switches them and checks their circuits.",
+      "ru": "В современных системах охлаждения есть датчик уровня ОЖ, электрическая помпа или клапаны и термостат с подогревом (электронный термостат); блок управляет ими и проверяет их цепи."
+    },
+    "symptoms": {
+      "en": "A low coolant warning, overheating or slow warm-up, weak cabin heating.",
+      "ru": "Предупреждение о низком уровне ОЖ, перегрев или медленный прогрев, слабая печка."
+    },
+    "causes": [
+      {
+        "en": "A really low coolant level (a leak).",
+        "ru": "Действительно низкий уровень ОЖ (утечка)."
+      },
+      {
+        "en": "A faulty level sensor in the expansion tank or its connector.",
+        "ru": "Неисправен датчик уровня в расширительном бачке или его разъём."
+      },
+      {
+        "en": "A sticking valve, a failed electric pump or thermostat heater.",
+        "ru": "Заклинивающий клапан, неисправная электрическая помпа или подогрев термостата."
+      },
+      {
+        "en": "Damaged wiring, a blown fuse.",
+        "ru": "Повреждена проводка, сгорел предохранитель."
+      }
+    ],
+    "checks": [
+      {
+        "en": "On a cold engine, check the coolant level in the expansion tank and look for leaks. Never open the system while it is hot.",
+        "ru": "На холодном двигателе проверьте уровень ОЖ в расширительном бачке и поищите утечки. Не открывайте систему на горячем двигателе."
+      },
+      {
+        "en": "Watch the coolant temperature in Live data; stop the engine if it keeps rising.",
+        "ru": "Следите за температурой ОЖ в «Параметрах»; если она продолжает расти, заглушите двигатель."
+      },
+      {
+        "en": "Check the connector, supply and fuse of the part named in the code; measure the resistance of the thermostat heater or valve and compare it with the manual.",
+        "ru": "Проверьте разъём, питание и предохранитель узла из описания кода; измерьте сопротивление подогрева термостата или клапана и сравните с руководством."
+      },
+      {
+        "en": "If the Service page has a test for the pump or valve, switch it on and listen.",
+        "ru": "Если в разделе «Сервис» есть тест помпы или клапана, включите его и послушайте."
+      },
+      {
+        "en": "After filling, bleed the air as the manual describes: an air lock stops an electric pump from working.",
+        "ru": "После заливки удалите воздух по руководству: воздушная пробка мешает работе электрической помпы."
+      }
+    ]
+  },
+  {
+    "id": "charging",
+    "severity": "soon",
+    "title": {
+      "en": "Alternator control and charging",
+      "ru": "Управление генератором и зарядка"
+    },
+    "what": {
+      "en": "On many cars the engine control unit controls the alternator's output (through the field circuit or a data line) and watches its feedback and the charge warning lamp.",
+      "ru": "На многих машинах блок управления двигателем управляет отдачей генератора (через цепь возбуждения или по линии связи) и следит за его ответным сигналом и лампой зарядки."
+    },
+    "symptoms": {
+      "en": "The battery lamp lights, the battery runs flat or the voltage is too high; dim lights, hard starts.",
+      "ru": "Горит лампа зарядки, аккумулятор разряжается или напряжение слишком высокое; тусклый свет, плохой пуск."
+    },
+    "causes": [
+      {
+        "en": "A loose or worn drive belt; a weak battery.",
+        "ru": "Ослабленный или изношенный приводной ремень; слабый аккумулятор."
+      },
+      {
+        "en": "A loose or corroded connector on the alternator, a poor ground.",
+        "ru": "Отошедший или окислившийся разъём на генераторе, плохая масса."
+      },
+      {
+        "en": "Worn brushes or a faulty voltage regulator in the alternator.",
+        "ru": "Изношены щётки или неисправен регулятор напряжения генератора."
+      },
+      {
+        "en": "Damaged wiring between the alternator and the control unit.",
+        "ru": "Повреждена проводка между генератором и блоком управления."
+      },
+      {
+        "en": "On cars with battery monitoring, a faulty battery sensor or a new battery that was not registered.",
+        "ru": "На машинах с контролем аккумулятора — неисправный датчик аккумулятора или новый аккумулятор, который не прописали."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Run the \"Battery and charging\" check on the Checks page.",
+        "ru": "Выполните проверку «Аккумулятор и генератор» в разделе «Проверки»."
+      },
+      {
+        "en": "With the engine running the battery should show about 13.5–14.7 V (smart charging may show less at times); below 13 V or above 15 V points to the alternator or its control.",
+        "ru": "На работающем двигателе на аккумуляторе должно быть около 13,5–14,7 В («умная» зарядка временами даёт меньше); ниже 13 В или выше 15 В указывает на генератор или его управление."
+      },
+      {
+        "en": "Check the belt tension and condition, the alternator connector and the ground straps.",
+        "ru": "Проверьте натяжение и состояние ремня, разъём генератора и «массы»."
+      },
+      {
+        "en": "If the control signal reaches the alternator but its output does not change, the regulator or the alternator is at fault.",
+        "ru": "Если управляющий сигнал доходит до генератора, а его отдача не меняется, неисправен регулятор или генератор."
+      }
+    ]
+  },
+  {
+    "id": "aircon",
+    "severity": "info",
+    "title": {
+      "en": "Air conditioning",
+      "ru": "Кондиционер"
+    },
+    "what": {
+      "en": "The control unit switches the compressor clutch (or the control valve of a variable compressor) through a relay and watches the refrigerant pressure; it also adjusts the idle and the cooling fan for the A/C.",
+      "ru": "Блок включает муфту компрессора (или регулирующий клапан компрессора с переменной производительностью) через реле и следит за давлением хладагента; под кондиционер он также подстраивает холостой ход и вентилятор."
+    },
+    "symptoms": {
+      "en": "The A/C does not cool or keeps switching on and off; the compressor clutch does not engage; the cooling fan runs constantly.",
+      "ru": "Кондиционер не холодит или постоянно включается и выключается; не включается муфта компрессора; вентилятор работает постоянно."
+    },
+    "causes": [
+      {
+        "en": "Low refrigerant (a leak): the pressure sensor then blocks the compressor to protect it.",
+        "ru": "Мало хладагента (утечка): тогда датчик давления блокирует компрессор, защищая его."
+      },
+      {
+        "en": "A faulty pressure sensor or its wiring and connector (often at the front, exposed to dirt and water).",
+        "ru": "Неисправен датчик давления или его проводка и разъём (часто стоят спереди, под грязью и водой)."
+      },
+      {
+        "en": "The compressor relay or fuse; a worn clutch with too large an air gap.",
+        "ru": "Реле или предохранитель компрессора; изношенная муфта со слишком большим зазором."
+      },
+      {
+        "en": "A clogged condenser or a cooling fan that does not run (the pressure gets too high).",
+        "ru": "Забитый радиатор кондиционера (конденсор) или неработающий вентилятор (давление становится слишком высоким)."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Look at the A/C pressure in Live data: after the car has stood for a while it corresponds to the outside temperature (several bar); a value near zero means an empty system or an open circuit.",
+        "ru": "Посмотрите давление кондиционера в «Параметрах»: на постоявшей машине оно соответствует температуре воздуха (несколько бар); значение около нуля означает пустую систему или обрыв цепи."
+      },
+      {
+        "en": "Check the fuse, the relay and the connector of the pressure sensor.",
+        "ru": "Проверьте предохранитель, реле и разъём датчика давления."
+      },
+      {
+        "en": "Clean the condenser in front of the radiator and check that the fan runs with the A/C on.",
+        "ru": "Очистите радиатор кондиционера перед основным радиатором и проверьте, что при включённом кондиционере работает вентилятор."
+      },
+      {
+        "en": "Refrigerant work (leak test, charging) needs a service with a charging station; do not top up blindly from a can.",
+        "ru": "Работы с хладагентом (поиск утечки, заправка) — на сервисе с заправочной станцией; не доливайте «вслепую» из баллончика."
+      }
+    ]
+  },
+  {
+    "id": "fuellevel",
+    "severity": "info",
+    "title": {
+      "en": "Fuel level sensor",
+      "ru": "Датчик уровня топлива"
+    },
+    "what": {
+      "en": "A float with a resistor (or a contactless sensor) in the tank tells the gauge and the control units how much fuel is left; the engine control unit uses it, for example, for the evaporative system test and misfire monitoring.",
+      "ru": "Поплавок с реостатом (или бесконтактный датчик) в баке сообщает указателю и блокам, сколько осталось топлива; блок двигателя использует его, например, для проверки системы улавливания паров и контроля пропусков."
+    },
+    "symptoms": {
+      "en": "The fuel gauge reads wrong, jumps or stays at empty or full; the low fuel lamp behaves oddly.",
+      "ru": "Указатель уровня топлива врёт, скачет или стоит на нуле или на полном баке; странно ведёт себя лампа резерва."
+    },
+    "causes": [
+      {
+        "en": "A worn resistor track or a stuck float in the tank sender.",
+        "ru": "Изношена дорожка реостата или застрял поплавок датчика в баке."
+      },
+      {
+        "en": "A corroded connector on the tank module (under the rear seat or under the car).",
+        "ru": "Окислился разъём модуля в баке (под задним сиденьем или под машиной)."
+      },
+      {
+        "en": "Damaged wiring; on tanks with two chambers, one of the two senders.",
+        "ru": "Повреждена проводка; у баков с двумя секциями — один из двух датчиков."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Compare the fuel level in Live data with the gauge and with the amount you filled.",
+        "ru": "Сравните уровень топлива в «Параметрах» с указателем и с количеством заправленного топлива."
+      },
+      {
+        "en": "Check the connector on the tank module and its ground.",
+        "ru": "Проверьте разъём модуля в баке и его массу."
+      },
+      {
+        "en": "With the sender removed (good ventilation, no sparks or flames), move the float slowly: the resistance must change smoothly, without jumps, within the range the manual gives.",
+        "ru": "Со снятым датчиком (хорошая вентиляция, без искр и огня) медленно двигайте поплавок: сопротивление должно меняться плавно, без скачков, в пределах, указанных в руководстве."
+      }
+    ]
+  },
+  {
+    "id": "cruise",
+    "severity": "info",
+    "title": {
+      "en": "Cruise control",
+      "ru": "Круиз-контроль"
+    },
+    "what": {
+      "en": "The control unit holds the set speed with the throttle; it switches cruise control off when the brake or clutch pedal is pressed or when a signal is implausible.",
+      "ru": "Блок поддерживает заданную скорость дроссельной заслонкой; он отключает круиз-контроль при нажатии педали тормоза или сцепления и при недостоверном сигнале."
+    },
+    "symptoms": {
+      "en": "Cruise control does not switch on or switches off by itself; otherwise the engine runs normally.",
+      "ru": "Круиз-контроль не включается или выключается сам; в остальном двигатель работает нормально."
+    },
+    "causes": [
+      {
+        "en": "A misadjusted or faulty brake or clutch pedal switch (the stop lamps depend on the brake switch too).",
+        "ru": "Разрегулирован или неисправен выключатель педали тормоза или сцепления (от выключателя тормоза зависят и стоп-сигналы)."
+      },
+      {
+        "en": "Worn buttons on the steering wheel or the stalk; a worn clock spring (spiral cable) in the steering wheel.",
+        "ru": "Изношены кнопки на руле или подрулевом переключателе; изношен спиральный кабель («улитка») в руле."
+      },
+      {
+        "en": "A faulty vehicle speed signal (ABS sensors, speed sensor).",
+        "ru": "Неисправен сигнал скорости (датчики ABS, датчик скорости)."
+      },
+      {
+        "en": "On older cars, the vacuum servo, its hoses or cable.",
+        "ru": "На старых машинах — вакуумный сервопривод, его шланги или трос."
+      },
+      {
+        "en": "With adaptive cruise control, a dirty or misaligned radar sensor at the front.",
+        "ru": "При адаптивном круизе — грязный или сбитый радарный датчик спереди."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check that the stop lamps light and go out when the pedal is released; watch the brake and clutch switch states in Live data.",
+        "ru": "Проверьте, что стоп-сигналы загораются и гаснут при отпускании педали; посмотрите состояние выключателей тормоза и сцепления в «Параметрах»."
+      },
+      {
+        "en": "Watch the cruise control switch states in Live data while pressing each button.",
+        "ru": "Посмотрите состояние кнопок круиза в «Параметрах», нажимая каждую кнопку."
+      },
+      {
+        "en": "Make sure the vehicle speed in Live data is steady while driving.",
+        "ru": "Убедитесь, что скорость в «Параметрах» во время движения показывается ровно."
+      },
+      {
+        "en": "Clean the radar sensor and its cover; after front-end repairs its alignment may need checking.",
+        "ru": "Очистите радарный датчик и его крышку; после ремонта передней части может понадобиться проверка его юстировки."
+      }
+    ]
+  },
+  {
+    "id": "brakeswitch",
+    "severity": "soon",
+    "title": {
+      "en": "Brake pedal switch and stop lamps",
+      "ru": "Выключатель педали тормоза и стоп-сигналы"
+    },
+    "what": {
+      "en": "The switch on the brake pedal (often with two contacts, or a sensor) lights the stop lamps and tells the engine, ABS/ESC, cruise control and start-stop units that the driver is braking.",
+      "ru": "Выключатель на педали тормоза (часто с двумя контактами или в виде датчика) зажигает стоп-сигналы и сообщает блокам двигателя, ABS/ESP, круиз-контроля и системы старт-стоп, что водитель тормозит."
+    },
+    "symptoms": {
+      "en": "Stop lamps stay on or do not light; cruise control does not work; the automatic gear lever does not leave Park; start-stop or ESC faults.",
+      "ru": "Стоп-сигналы горят постоянно или не загораются; не работает круиз-контроль; селектор АКПП не выходит из положения P; ошибки старт-стопа или ESP."
+    },
+    "causes": [
+      {
+        "en": "A misadjusted switch, a worn or missing pedal stop pad.",
+        "ru": "Разрегулирован выключатель, изношен или потерян отбойник педали."
+      },
+      {
+        "en": "A worn switch (its two contacts disagree).",
+        "ru": "Изношен выключатель (два его контакта показывают разное)."
+      },
+      {
+        "en": "Burnt stop lamp bulbs, a fuse or a fault in their circuit.",
+        "ru": "Перегоревшие лампы стоп-сигналов, предохранитель или неисправность их цепи."
+      },
+      {
+        "en": "Damaged wiring or connector.",
+        "ru": "Повреждена проводка или разъём."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Ask someone to watch the stop lamps while you press and release the pedal: they must go out completely when it is released.",
+        "ru": "Попросите помощника посмотреть на стоп-сигналы, пока вы нажимаете и отпускаете педаль: при отпущенной педали они должны полностью гаснуть."
+      },
+      {
+        "en": "Watch the brake switch in Live data: it must change as soon as the pedal moves and return when it is released; with two contacts, both must change together.",
+        "ru": "Посмотрите состояние выключателя тормоза в «Параметрах»: оно должно меняться в начале хода педали и возвращаться при отпускании; при двух контактах оба должны срабатывать вместе."
+      },
+      {
+        "en": "Adjust the switch as the manual describes or replace it; check the fuse and the bulbs.",
+        "ru": "Отрегулируйте выключатель по руководству или замените его; проверьте предохранитель и лампы."
+      }
+    ]
+  },
+  {
+    "id": "switch",
+    "severity": "info",
+    "title": {
+      "en": "Switch or control input",
+      "ru": "Выключатель или управляющий вход"
+    },
+    "what": {
+      "en": "The control unit reads a switch or an input signal — a pedal switch, the ignition switch, a lever or button, the bonnet switch, a power take-off control — and found it missing, implausible or stuck.",
+      "ru": "Блок читает выключатель или входной сигнал — выключатель педали, замок зажигания, рычаг или кнопку, концевик капота, управление отбором мощности — и обнаружил, что сигнал пропал, недостоверен или «залип»."
+    },
+    "symptoms": {
+      "en": "The function that depends on the switch does not work: starting, cruise control, start-stop, a driving mode or an idle setting.",
+      "ru": "Не работает функция, зависящая от выключателя: пуск, круиз-контроль, старт-стоп, режим движения или регулировка холостого хода."
+    },
+    "causes": [
+      {
+        "en": "A misadjusted (pedal and bonnet switches) or worn switch.",
+        "ru": "Выключатель разрегулирован (выключатели педалей и концевики капота) или изношен."
+      },
+      {
+        "en": "Dirt or water in the switch or its connector.",
+        "ru": "Грязь или вода в выключателе или его разъёме."
+      },
+      {
+        "en": "Damaged wiring, a blown fuse.",
+        "ru": "Повреждена проводка, сгорел предохранитель."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Watch the switch state in Live data while operating it: it must change cleanly every time.",
+        "ru": "Посмотрите состояние выключателя в «Параметрах», работая им: оно должно чётко меняться каждый раз."
+      },
+      {
+        "en": "Adjust the switch as the manual describes; clean or replace it.",
+        "ru": "Отрегулируйте выключатель по руководству; очистите или замените его."
+      },
+      {
+        "en": "Check the connector, the supply and the wire to the control unit.",
+        "ru": "Проверьте разъём, питание и провод до блока управления."
+      }
+    ]
+  },
+  {
+    "id": "vacuum",
+    "severity": "soon",
+    "title": {
+      "en": "Brake booster vacuum",
+      "ru": "Разрежение в вакуумном усилителе тормозов"
+    },
+    "what": {
+      "en": "The brake booster needs vacuum from the intake manifold or from a vacuum pump (diesels and some petrol engines). A sensor reports the vacuum to the control unit, which may run an electric pump or keep the engine running in start-stop.",
+      "ru": "Вакуумному усилителю тормозов нужно разрежение от впускного коллектора или вакуумного насоса (дизели и часть бензиновых двигателей). Датчик сообщает разрежение блоку, который может включать электрический насос или не глушить двигатель в режиме старт-стоп."
+    },
+    "symptoms": {
+      "en": "A hard brake pedal, especially after several presses; hissing when braking; start-stop does not work.",
+      "ru": "Тугая педаль тормоза, особенно после нескольких нажатий; шипение при торможении; не работает старт-стоп."
+    },
+    "causes": [
+      {
+        "en": "A cracked vacuum hose or a faulty check valve.",
+        "ru": "Треснувший вакуумный шланг или неисправный обратный клапан."
+      },
+      {
+        "en": "A worn vacuum pump (mechanical or electric) or its relay and fuse.",
+        "ru": "Изношен вакуумный насос (механический или электрический) или его реле и предохранитель."
+      },
+      {
+        "en": "A leaking brake booster diaphragm.",
+        "ru": "Негерметична диафрагма вакуумного усилителя."
+      },
+      {
+        "en": "A faulty vacuum sensor or its wiring.",
+        "ru": "Неисправен датчик разрежения или его проводка."
+      }
+    ],
+    "checks": [
+      {
+        "en": "A hard pedal means the brakes need much more force: drive carefully and have it repaired before normal use.",
+        "ru": "Тугая педаль означает, что для торможения нужно гораздо большее усилие: двигайтесь осторожно и отремонтируйте до обычной эксплуатации."
+      },
+      {
+        "en": "Engine off: press the pedal several times, hold it down and start the engine — the pedal should sink a little. If it does not, the booster gets no vacuum.",
+        "ru": "Двигатель заглушен: нажмите педаль несколько раз, удерживайте её и заведите двигатель — педаль должна немного «провалиться». Если нет, в усилитель не приходит разрежение."
+      },
+      {
+        "en": "Inspect the vacuum hose and the check valve; listen for hissing.",
+        "ru": "Осмотрите вакуумный шланг и обратный клапан; послушайте, нет ли шипения."
+      },
+      {
+        "en": "Compare the vacuum reading in Live data with the engine running and stopped.",
+        "ru": "Сравните показания датчика разрежения в «Параметрах» на работающем и заглушённом двигателе."
+      }
+    ]
+  },
+  {
+    "id": "roughroad",
+    "severity": "info",
+    "title": {
+      "en": "Rough road sensor",
+      "ru": "Датчик неровной дороги"
+    },
+    "what": {
+      "en": "An acceleration sensor on the body lets the control unit ignore crankshaft jerks on a bumpy road, so that they are not counted as misfires.",
+      "ru": "Датчик ускорения на кузове позволяет блоку не принимать рывки коленвала на неровной дороге за пропуски воспламенения."
+    },
+    "symptoms": {
+      "en": "Usually none; misfire monitoring may be switched off, or false misfire codes appear on bad roads.",
+      "ru": "Обычно никаких; контроль пропусков может отключиться, или на плохой дороге появляются ложные коды пропусков."
+    },
+    "causes": [
+      {
+        "en": "Damaged wiring or a corroded connector.",
+        "ru": "Повреждена проводка или окислился разъём."
+      },
+      {
+        "en": "A loose sensor mounting.",
+        "ru": "Ослабло крепление датчика."
+      },
+      {
+        "en": "Sensor failure.",
+        "ru": "Неисправность датчика."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check the connector, the wiring and the mounting of the sensor.",
+        "ru": "Проверьте разъём, проводку и крепление датчика."
+      },
+      {
+        "en": "With the ignition on, check the supply and ground at the connector.",
+        "ru": "При включённом зажигании проверьте питание и массу на разъёме."
+      },
+      {
+        "en": "If the car has no such sensor at all, the control unit software may be meant for another version of the car.",
+        "ru": "Если датчика на машине нет вообще, возможно, программа блока предназначена для другой комплектации."
+      }
+    ]
+  },
+  {
+    "id": "hybrid",
+    "severity": "soon",
+    "title": {
+      "en": "Hybrid or electric drive",
+      "ru": "Гибридный или электрический привод"
+    },
+    "what": {
+      "en": "Codes of the high-voltage system: the traction battery, the inverter, the electric motors and their cooling. The voltage there is several hundred volts.",
+      "ru": "Коды высоковольтной системы: тяговая батарея, инвертор, электромоторы и их охлаждение. Напряжение там — несколько сотен вольт."
+    },
+    "symptoms": {
+      "en": "A hybrid system warning, reduced power, the engine runs more often, the car may not switch to ready.",
+      "ru": "Предупреждение гибридной системы, снижена мощность, ДВС работает чаще, машина может не переходить в режим готовности."
+    },
+    "causes": [
+      {
+        "en": "A weak 12 V battery (it starts the hybrid system) or a poor ground.",
+        "ru": "Слабый аккумулятор 12 В (он запускает гибридную систему) или плохая масса."
+      },
+      {
+        "en": "A clogged cooling fan or air duct of the traction battery (often under or behind the rear seat).",
+        "ru": "Забитый вентилятор или воздуховод охлаждения тяговой батареи (часто под задним сиденьем или за ним)."
+      },
+      {
+        "en": "Low coolant in the inverter circuit or a failed pump.",
+        "ru": "Мало ОЖ в контуре охлаждения инвертора или неисправна помпа."
+      },
+      {
+        "en": "Aged cells of the traction battery; inverter or motor faults.",
+        "ru": "Состарившиеся ячейки тяговой батареи; неисправности инвертора или мотора."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Danger: orange cables and parts carry a lethal high voltage. Do not open, unplug or measure them; that work is only for trained people with insulated tools and the right protective equipment.",
+        "ru": "Опасно: оранжевые провода и детали находятся под смертельно опасным высоким напряжением. Не вскрывайте, не отсоединяйте и не измеряйте их; эта работа — только для обученных специалистов с изолированным инструментом и средствами защиты."
+      },
+      {
+        "en": "Check the 12 V battery with the \"Battery and charging\" check.",
+        "ru": "Проверьте аккумулятор 12 В проверкой «Аккумулятор и генератор»."
+      },
+      {
+        "en": "Clean the air intake and filter of the traction battery cooling (if fitted) and, on a cold car, check the coolant level of the inverter circuit.",
+        "ru": "Очистите воздухозаборник и фильтр охлаждения тяговой батареи (если есть) и на холодной машине проверьте уровень ОЖ в контуре инвертора."
+      }
+    ]
+  },
+  {
+    "id": "transmission",
+    "severity": "soon",
+    "title": {
+      "en": "Automatic or robotised gearbox",
+      "ru": "Автоматическая или роботизированная коробка передач"
+    },
+    "what": {
+      "en": "The transmission control unit shifts gears with solenoid valves (or electric actuators in a robotised gearbox) and watches the shaft speeds, fluid pressure and temperature. When it finds a fault it often holds one gear (limp mode) to protect the gearbox.",
+      "ru": "Блок управления коробкой переключает передачи электромагнитными клапанами (соленоидами) или, в роботизированной коробке, электроприводами и следит за оборотами валов, давлением и температурой жидкости. При неисправности он часто оставляет одну передачу (аварийный режим), чтобы сберечь коробку."
+    },
+    "symptoms": {
+      "en": "Harsh or late shifts, slipping (the revs rise without acceleration), stuck in one gear, a warning lamp or a flashing gear indicator.",
+      "ru": "Резкие или запоздалые переключения, пробуксовка (обороты растут, а машина не разгоняется), коробка «застряла» на одной передаче, горит лампа или мигает индикатор передачи."
+    },
+    "causes": [
+      {
+        "en": "Low, overheated or old fluid (ATF); fluid of the wrong type.",
+        "ru": "Низкий уровень, перегретая или старая рабочая жидкость (ATF); жидкость не того типа."
+      },
+      {
+        "en": "A loose or corroded connector at the gearbox or the control unit; a damaged harness.",
+        "ru": "Отошедший или окислившийся разъём на коробке или блоке управления; повреждённый жгут."
+      },
+      {
+        "en": "A faulty shaft speed sensor, range (selector) sensor or fluid temperature sensor.",
+        "ru": "Неисправен датчик скорости вала, датчик положения селектора или датчик температуры жидкости."
+      },
+      {
+        "en": "A worn or sticking solenoid valve, often due to dirty fluid; a worn valve body.",
+        "ru": "Изношенный или заклинивающий соленоид, часто из-за грязной жидкости; износ гидроблока."
+      },
+      {
+        "en": "Low supply voltage of the control unit; in robotised gearboxes, clutch or actuator wear and adaptation values at their limit.",
+        "ru": "Низкое напряжение питания блока; в роботизированных коробках — износ сцепления или актуаторов и адаптации на пределе."
+      },
+      {
+        "en": "Internal mechanical wear: clutches, bands, the torque converter.",
+        "ru": "Внутренний механический износ: фрикционы, тормозные ленты, гидротрансформатор."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check the fluid level and condition the way the manual describes (many gearboxes are checked warm, at a set temperature, with the engine running). Dark fluid that smells burnt points to internal wear.",
+        "ru": "Проверьте уровень и состояние жидкости так, как описано в руководстве (многие коробки проверяют прогретыми, при определённой температуре и работающем двигателе). Тёмная жидкость с запахом гари указывает на внутренний износ."
+      },
+      {
+        "en": "Check the battery voltage and the fuses and grounds of the transmission control unit: low voltage causes many transmission codes at once.",
+        "ru": "Проверьте напряжение аккумулятора, предохранители и массы блока коробки: низкое напряжение вызывает сразу много кодов трансмиссии."
+      },
+      {
+        "en": "Inspect the connectors at the gearbox for oil and corrosion inside; oil creeping along the harness is a common fault.",
+        "ru": "Осмотрите разъёмы на коробке: нет ли внутри масла и окислов; масло, проникающее по жгуту, — частая неисправность."
+      },
+      {
+        "en": "For a solenoid code, measure its resistance at the gearbox connector and compare it with the manual; for a speed sensor code, watch the shaft speeds in Live data while driving.",
+        "ru": "При коде соленоида измерьте его сопротивление на разъёме коробки и сравните с руководством; при коде датчика скорости смотрите обороты валов в «Параметрах» во время движения."
+      },
+      {
+        "en": "After a fluid change, battery disconnection or clutch replacement, many gearboxes (robotised ones especially) need an adaptation; see the manual.",
+        "ru": "После замены жидкости, отключения аккумулятора или замены сцепления многим коробкам (особенно роботизированным) нужна адаптация (обучение); см. руководство."
+      },
+      {
+        "en": "If the gearbox slips or stays in one gear, drive gently and only as far as necessary: slipping quickly destroys the clutches.",
+        "ru": "Если коробка пробуксовывает или стоит на одной передаче, ездите бережно и только по необходимости: пробуксовка быстро разрушает фрикционы."
+      }
+    ]
+  },
+  {
+    "id": "abs",
+    "severity": "soon",
+    "title": {
+      "en": "ABS and stability control (ESC)",
+      "ru": "ABS и система курсовой устойчивости (ESP)"
+    },
+    "what": {
+      "en": "The ABS unit reads a speed sensor at each wheel and controls the brake pressure with valves and a pump; stability control also uses steering angle and yaw rate sensors. With a fault the normal brakes keep working, but ABS, traction and stability control may be switched off.",
+      "ru": "Блок ABS получает сигналы датчиков скорости всех колёс и управляет давлением в тормозах клапанами и насосом; ESP также использует датчики угла поворота руля и рыскания. При неисправности обычные тормоза продолжают работать, но ABS, противобуксовочная система и ESP могут отключиться."
+    },
+    "symptoms": {
+      "en": "ABS, ESC or traction lamps on; the wheels can lock under hard braking; with brake force distribution off the red brake lamp may light too.",
+      "ru": "Горят лампы ABS, ESP или противобуксовочной системы; при резком торможении колёса могут блокироваться; при отключённом распределении тормозных усилий может гореть и красная лампа тормозов."
+    },
+    "causes": [
+      {
+        "en": "Dirt, rust or metal chips on a wheel speed sensor or its tone ring; a cracked or rusted tone ring.",
+        "ru": "Грязь, ржавчина или металлическая стружка на датчике скорости колеса или его задающем кольце; треснувшее или проржавевшее кольцо."
+      },
+      {
+        "en": "A damaged wheel speed sensor cable (it moves with the suspension) or a corroded connector.",
+        "ru": "Повреждён провод датчика скорости колеса (он двигается вместе с подвеской) или окислился разъём."
+      },
+      {
+        "en": "Wheel bearing play (many sensors read a magnetic ring in the bearing); tyres of different sizes.",
+        "ru": "Люфт ступичного подшипника (у многих датчиков магнитное кольцо встроено в подшипник); шины разного размера."
+      },
+      {
+        "en": "Low battery voltage, a blown fuse of the pump motor or the valves.",
+        "ru": "Низкое напряжение бортсети, сгоревший предохранитель насоса или клапанов."
+      },
+      {
+        "en": "A steering angle sensor that was not calibrated (after wheel alignment or steering work) or a faulty yaw rate sensor.",
+        "ru": "Не откалиброван датчик угла поворота руля (после развал-схождения или ремонта рулевого управления) или неисправен датчик рыскания."
+      },
+      {
+        "en": "A failure of the hydraulic unit: pump motor, valves or the control unit itself.",
+        "ru": "Неисправность гидроблока: мотора насоса, клапанов или самого блока управления."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check the brake fluid level and that the normal brakes work; drive carefully until the repair — the wheels may lock in an emergency stop.",
+        "ru": "Проверьте уровень тормозной жидкости и работу обычных тормозов; до ремонта двигайтесь осторожно — при экстренном торможении колёса могут заблокироваться."
+      },
+      {
+        "en": "Read the codes of the ABS unit on the System scan page: the code usually names the wheel. If Live data shows the wheel speeds, compare all four while driving slowly: a sensor that reads 0 or jumps is the suspect.",
+        "ru": "Прочитайте ошибки блока ABS в разделе «Все блоки»: код обычно указывает колесо. Если «Параметры» показывают скорости колёс, сравните все четыре при медленном движении: датчик, показывающий 0 или скачущий, — под подозрением."
+      },
+      {
+        "en": "Remove the sensor, clean it and its seat; inspect the tone ring and the cable along its whole length, especially where it bends.",
+        "ru": "Снимите датчик, очистите его и посадочное место; осмотрите задающее кольцо и провод по всей длине, особенно в местах изгиба."
+      },
+      {
+        "en": "If the sensors on one axle are the same part, swap them: if the fault moves with the sensor, replace the sensor.",
+        "ru": "Если датчики одной оси одинаковые, поменяйте их местами: если неисправность переехала вместе с датчиком, замените датчик."
+      },
+      {
+        "en": "After wheel alignment or steering work, calibrate the steering angle sensor as the manual describes.",
+        "ru": "После развал-схождения или ремонта рулевого управления выполните калибровку датчика угла поворота руля по руководству."
+      },
+      {
+        "en": "Check the battery voltage and the ABS fuses (the pump motor and the valves have their own, usually large ones).",
+        "ru": "Проверьте напряжение аккумулятора и предохранители ABS (у насоса и клапанов они свои, обычно большого номинала)."
+      }
+    ]
+  },
+  {
+    "id": "steering",
+    "severity": "soon",
+    "title": {
+      "en": "Power steering",
+      "ru": "Усилитель рулевого управления"
+    },
+    "what": {
+      "en": "Hydraulic power steering has a pressure switch that tells the engine control unit to raise the idle when the wheel is turned; electric power steering (EPS) has its own motor, torque sensor and control unit.",
+      "ru": "У гидроусилителя есть датчик (выключатель) давления, по которому блок двигателя поднимает обороты холостого хода при повороте руля; у электроусилителя (ЭУР) свой мотор, датчик момента и блок управления."
+    },
+    "symptoms": {
+      "en": "The idle drops or the engine stalls when turning the wheel at a standstill; heavy steering; the steering warning lamp.",
+      "ru": "Обороты проседают или двигатель глохнет при повороте руля на месте; тяжёлый руль; горит лампа рулевого управления."
+    },
+    "causes": [
+      {
+        "en": "Low power steering fluid or a slipping belt (hydraulic).",
+        "ru": "Низкий уровень жидкости ГУР или проскальзывает ремень (гидроусилитель)."
+      },
+      {
+        "en": "A faulty pressure switch or its connector (often at the pump or the steering rack, exposed to dirt).",
+        "ru": "Неисправен датчик давления или его разъём (часто стоит у насоса или рейки, под грязью)."
+      },
+      {
+        "en": "Low battery voltage: electric steering draws a high current.",
+        "ru": "Низкое напряжение бортсети: электроусилитель потребляет большой ток."
+      },
+      {
+        "en": "A torque or steering angle sensor that is not calibrated or faulty; a motor or control unit fault.",
+        "ru": "Не откалиброван или неисправен датчик момента или угла поворота руля; неисправен мотор или блок."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check the fluid level and the belt of a hydraulic system.",
+        "ru": "Проверьте уровень жидкости и ремень гидроусилителя."
+      },
+      {
+        "en": "Watch the power steering switch in Live data while turning the wheel at a standstill: it must change state near full lock.",
+        "ru": "Посмотрите состояние датчика ГУР в «Параметрах», поворачивая руль на месте: у крайнего положения оно должно меняться."
+      },
+      {
+        "en": "For electric steering, check the battery voltage, the high-current fuse and the ground of the steering unit; after work on the steering, do the calibration from the manual.",
+        "ru": "У электроусилителя проверьте напряжение аккумулятора, силовой предохранитель и массу блока; после работ с рулевым управлением выполните калибровку по руководству."
+      },
+      {
+        "en": "If the steering suddenly becomes heavy while driving, slow down and drive carefully to a service.",
+        "ru": "Если руль внезапно потяжелел на ходу, снизьте скорость и осторожно доберитесь до сервиса."
+      }
+    ]
+  },
+  {
+    "id": "tpms",
+    "severity": "soon",
+    "title": {
+      "en": "Tyre pressure monitoring (TPMS)",
+      "ru": "Контроль давления в шинах (TPMS)"
+    },
+    "what": {
+      "en": "Sensors in the wheels send the tyre pressures by radio, or the ABS unit compares the wheel speeds; the system warns when a tyre is low.",
+      "ru": "Датчики в колёсах передают давление в шинах по радио, или блок ABS сравнивает скорости колёс; система предупреждает о спущенной шине."
+    },
+    "symptoms": {
+      "en": "The tyre pressure lamp is on (low pressure); a lamp that flashes after starting usually means a fault of the system itself.",
+      "ru": "Горит лампа давления в шинах (низкое давление); мигание лампы после пуска обычно означает неисправность самой системы."
+    },
+    "causes": [
+      {
+        "en": "A tyre really is low, or the tyres were inflated without resetting the system.",
+        "ru": "Давление в шине действительно низкое, или шины подкачали без сброса системы."
+      },
+      {
+        "en": "A sensor battery is flat (they last about 5–10 years) or a sensor was damaged when fitting tyres.",
+        "ru": "Села батарейка датчика (служат примерно 5–10 лет) или датчик повредили при шиномонтаже."
+      },
+      {
+        "en": "Wheels without sensors (a winter set) or sensors that were not learned.",
+        "ru": "Колёса без датчиков (зимний комплект) или датчики не прописаны."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Check all tyre pressures on cold tyres with a gauge (including a spare that has a sensor) and set them to the values on the door pillar label.",
+        "ru": "Проверьте манометром давление во всех шинах на холодных колёсах (включая запаску с датчиком) и установите его по табличке на стойке двери."
+      },
+      {
+        "en": "Reset or relearn the system as the manual describes after changing wheels or pressures.",
+        "ru": "После смены колёс или давления выполните сброс или обучение системы по руководству."
+      },
+      {
+        "en": "If one sensor does not report, it or its battery is faulty; a tyre shop with a TPMS tool can read and program sensors.",
+        "ru": "Если не отвечает один датчик, неисправен он или его батарейка; шиномонтаж с прибором TPMS может прочитать и прописать датчики."
+      }
+    ]
+  },
+  {
+    "id": "chassis",
+    "severity": "soon",
+    "title": {
+      "en": "Chassis electronics",
+      "ru": "Электроника шасси"
+    },
+    "what": {
+      "en": "Chassis codes come from the brake (ABS/ESC), steering, suspension and tyre pressure units. Most often the ABS/ESC unit reports a wheel speed sensor or a supply problem.",
+      "ru": "Коды шасси приходят от блоков тормозов (ABS/ESP), рулевого управления, подвески и контроля давления в шинах. Чаще всего блок ABS/ESP сообщает о датчике скорости колеса или о проблеме питания."
+    },
+    "symptoms": {
+      "en": "Warning lamps for ABS, ESC, steering, suspension or tyre pressure; the system named in the code is switched off.",
+      "ru": "Горят лампы ABS, ESP, рулевого управления, подвески или давления в шинах; система, указанная в коде, отключена."
+    },
+    "causes": [
+      {
+        "en": "Low battery voltage or a blown fuse of the unit.",
+        "ru": "Низкое напряжение аккумулятора или сгоревший предохранитель блока."
+      },
+      {
+        "en": "A dirty or damaged wheel speed sensor, its cable or tone ring.",
+        "ru": "Загрязнён или повреждён датчик скорости колеса, его провод или задающее кольцо."
+      },
+      {
+        "en": "A sensor that needs calibration after repairs (steering angle, ride height).",
+        "ru": "Датчик, которому после ремонта нужна калибровка (угол поворота руля, уровень кузова)."
+      },
+      {
+        "en": "Damaged wiring in the wheel arches, exposed to water, salt and movement.",
+        "ru": "Повреждённая проводка в колёсных арках, где на неё действуют вода, соль и движение."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Note which warning lamps are on: they tell which system the code belongs to.",
+        "ru": "Посмотрите, какие лампы горят: по ним видно, к какой системе относится код."
+      },
+      {
+        "en": "Read the codes of all units on the System scan page and check the battery with the \"Battery and charging\" check.",
+        "ru": "Прочитайте ошибки всех блоков в разделе «Все блоки» и проверьте аккумулятор проверкой «Аккумулятор и генератор»."
+      },
+      {
+        "en": "Inspect the sensors and wiring at the wheels; after wheel alignment or suspension work, do the calibrations the manual asks for.",
+        "ru": "Осмотрите датчики и проводку у колёс; после развал-схождения или ремонта подвески выполните калибровки, требуемые руководством."
+      },
+      {
+        "en": "Brakes and steering are safety systems: if the brake pedal or the steering feels different, have the car checked before driving on.",
+        "ru": "Тормоза и рулевое управление — системы безопасности: если педаль тормоза или руль ведут себя иначе, проверьте машину до дальнейших поездок."
+      }
+    ]
+  },
+  {
+    "id": "airbag",
+    "severity": "soon",
+    "title": {
+      "en": "Airbags and seat belt pretensioners (SRS)",
+      "ru": "Подушки безопасности и преднатяжители ремней (SRS)"
+    },
+    "what": {
+      "en": "Every time the ignition is switched on, the airbag control unit checks the airbags, the seat belt pretensioners, the crash sensors and the seat sensors. While a fault is stored, some or all of them may not deploy in a crash.",
+      "ru": "Блок подушек безопасности при каждом включении зажигания проверяет подушки, преднатяжители ремней, датчики удара и датчики в сиденьях. Пока неисправность сохранена, часть из них или все могут не сработать при аварии."
+    },
+    "symptoms": {
+      "en": "The airbag lamp stays on or flashes; sometimes the passenger airbag status lamp or the seat belt reminder behaves oddly.",
+      "ru": "Лампа подушек безопасности горит постоянно или мигает; иногда странно ведёт себя индикатор отключения подушки пассажира или напоминание о ремне."
+    },
+    "causes": [
+      {
+        "en": "A loose or corroded connector under a front seat (often after the seat was moved or removed).",
+        "ru": "Отошедший или окислившийся разъём под передним сиденьем (часто после регулировки или снятия сиденья)."
+      },
+      {
+        "en": "A worn clock spring (spiral cable) in the steering wheel: the horn or the steering wheel buttons may stop working too.",
+        "ru": "Изношен спиральный кабель («улитка») в рулевом колесе: при этом могут не работать сигнал и кнопки на руле."
+      },
+      {
+        "en": "Low battery voltage while starting, or a code left from earlier work done with the ignition on.",
+        "ru": "Низкое напряжение при пуске или код, оставшийся после работ с включённым зажиганием."
+      },
+      {
+        "en": "A faulty seat occupancy sensor or seat belt buckle switch.",
+        "ru": "Неисправен датчик занятости сиденья или датчик в замке ремня."
+      },
+      {
+        "en": "Damaged wiring, a faulty crash sensor, airbag or pretensioner; a unit that has recorded a crash.",
+        "ru": "Повреждена проводка, неисправен датчик удара, подушка или преднатяжитель; блок, записавший аварию."
+      }
+    ],
+    "checks": [
+      {
+        "en": "Safety first: switch the ignition off, disconnect the battery and wait as long as the manual says (often several minutes) before unplugging or touching any SRS part. Yellow connectors and harnesses belong to the SRS.",
+        "ru": "Сначала безопасность: выключите зажигание, отключите аккумулятор и выждите время, указанное в руководстве (часто несколько минут), прежде чем отсоединять или трогать любой элемент SRS. Жёлтые разъёмы и жгуты относятся к SRS."
+      },
+      {
+        "en": "Never measure an airbag or a pretensioner with an ordinary ohmmeter or a test lamp, and never apply power to it: it can deploy and injure.",
+        "ru": "Никогда не проверяйте подушку или преднатяжитель обычным омметром или контрольной лампой и не подавайте на них питание: они могут сработать и травмировать."
+      },
+      {
+        "en": "Check that the connectors under the front seats are pushed fully home with their locks closed. Then reconnect the battery with nobody in the car and clear the codes.",
+        "ru": "Проверьте, что разъёмы под передними сиденьями вставлены до конца и защёлкнуты. Затем подключите аккумулятор, когда в салоне никого нет, и сотрите коды."
+      },
+      {
+        "en": "If the code comes back at once, note which circuit it names (driver, passenger, side, pretensioner); a driver airbag code together with a dead horn or steering wheel buttons points to the clock spring.",
+        "ru": "Если код сразу возвращается, посмотрите, какую цепь он называет (водитель, пассажир, боковая, преднатяжитель); код подушки водителя вместе с неработающим сигналом или кнопками на руле указывает на спиральный кабель."
+      },
+      {
+        "en": "Leave the airbag and pretensioner (squib) circuits, a unit that has recorded a crash and any repair of SRS parts to a workshop with SRS equipment: a wrongly fitted part may not deploy or may deploy by itself.",
+        "ru": "Цепи пиропатронов подушек и преднатяжителей, блок, записавший аварию, и любой ремонт элементов SRS оставьте сервису с оборудованием для SRS: неправильно установленная деталь может не сработать или сработать сама."
+      }
+    ]
+  },
+  {
+    "id": "body",
+    "severity": "info",
+    "title": {
+      "en": "Body electrics",
+      "ru": "Электрооборудование кузова"
+    },
+    "what": {
+      "en": "Body codes come from the units for lights, locks, windows, wipers, seats, mirrors and climate control. Most of these faults are electrical: a fuse, a connector, a ground or water.",
+      "ru": "Кузовные коды приходят от блоков света, замков, стеклоподъёмников, стеклоочистителей, сидений, зеркал и климата. Большинство таких неисправностей электрические: предохранитель, разъём, масса или вода."
+    },
+    "symptoms": {
+      "en": "The device named in the code does not work or works by itself; the rest depends on the system.",
+      "ru": "Устройство, названное в коде, не работает или срабатывает само; остальное зависит от системы."
+    },
+    "causes": [
+      {
+        "en": "A blown fuse or a faulty relay.",
+        "ru": "Сгоревший предохранитель или неисправное реле."
+      },
+      {
+        "en": "Water: leaking door membranes, blocked drains, a wet floor or connectors under the carpet.",
+        "ru": "Вода: негерметичные плёнки дверей, забитые дренажи, мокрый пол или разъёмы под ковриком."
+      },
+      {
+        "en": "Broken wires in the door or tailgate harness where it bends.",
+        "ru": "Перетёртые провода в гофре двери или крышки багажника, в местах изгиба."
+      },
+      {
+        "en": "A loose or corroded ground point or connector.",
+        "ru": "Ослабленная или окислившаяся точка массы или разъём."
+      },
+      {
+        "en": "The motor, actuator, switch or lamp itself; rarely the control unit.",
+        "ru": "Сам мотор, привод, выключатель или лампа; редко — блок управления."
+      }
+    ],
+    "checks": [
+      {
+        "en": "If the code may belong to the airbag system (seats, steering wheel, dashboard), follow the SRS precautions first: ignition off, battery disconnected, wait as long as the manual says; never measure airbag parts.",
+        "ru": "Если код может относиться к подушкам безопасности (сиденья, руль, панель), сначала соблюдайте меры для SRS: зажигание выключено, аккумулятор отключён, выждите время по руководству; никогда не измеряйте элементы подушек."
+      },
+      {
+        "en": "Check the fuse and the relay of the system named in the code.",
+        "ru": "Проверьте предохранитель и реле системы, указанной в коде."
+      },
+      {
+        "en": "Look for water and corrosion in the connectors and under the carpets; check the door and tailgate harness where it bends.",
+        "ru": "Поищите воду и окислы в разъёмах и под ковриками; проверьте жгут в гофре двери и крышки багажника."
+      },
+      {
+        "en": "Check the supply and ground at the device, then the device itself (motor, lamp, switch).",
+        "ru": "Проверьте питание и массу на устройстве, затем само устройство (мотор, лампу, выключатель)."
+      },
+      {
+        "en": "Read the codes of all units on the System scan page: if several units report voltage or network codes, look at the battery or a common ground.",
+        "ru": "Прочитайте ошибки всех блоков в разделе «Все блоки»: если у нескольких блоков коды напряжения или связи, ищите причину в аккумуляторе или общей массе."
       }
     ]
   },

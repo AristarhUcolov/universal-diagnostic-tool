@@ -1,9 +1,24 @@
 import { api } from '../api.js';
 import { t, tr } from '../i18n.js';
 import { el, clear, toast, busy, statusBadge, errText, icon, button } from '../ui.js';
-import { store, subscribe, connected, trySimulator } from '../app.js';
+import { store, subscribe, connected, trySimulator, saveSettings } from '../app.js';
+import { ecuName } from './common.js';
 
 const portKinds = { kkl: 'serial', elm327: 'serial', slcan: 'serial' };
+
+// What the user diagnoses: it picks the usual profile, marks the usual
+// adapters and sets the warning limits (pages/common.js).
+const vehicleKinds = [
+  { id: 'car', icon: 'car', profile: '' },
+  { id: 'moto', icon: 'moto', profile: 'moto', adapters: ['kkl', 'elm327', 'elm327-wifi', 'elm327-ble'] },
+  { id: 'truck', icon: 'truck', profile: 'j1939', adapters: ['rp1210', 'pcan', 'kvaser', 'slcan', 'socketcan', 'j2534'] },
+  { id: 'machinery', icon: 'tractor', profile: 'j1939', adapters: ['rp1210', 'pcan', 'kvaser', 'slcan', 'socketcan', 'j2534'] },
+];
+
+export function vehicleKind() {
+  const k = store.settings.vehicleKind;
+  return vehicleKinds.some(v => v.id === k) ? k : 'car';
+}
 
 export function render(view) {
   const cfg = Object.assign({ adapter: 'sim', profile: 'ru-auto' }, store.settings.last || {});
@@ -12,6 +27,7 @@ export function render(view) {
   let defs = [];
 
   const statusBox = el('div');
+  const kindBox = el('div.card');
   const welcomeBox = el('div');
   const quickBox = el('div');
   const adaptersBox = el('div.adapters');
@@ -26,6 +42,7 @@ export function render(view) {
     statusBox,
     welcomeBox,
     quickBox,
+    kindBox,
     el('div.card.steps',
       el('div.step-title', t('connect.adapter')), adaptersBox,
       el('div.step-title', t('connect.port')), portBox,
@@ -49,8 +66,9 @@ export function render(view) {
       statusBox.append(el('div.card',
         el('div.row', el('span.status-line.good', icon('check-circle'), t('connect.connected')), el('span.secondary', s.adapter || '')),
         el('h3', t('connect.foundUnits')),
-        el('ul', ecus.map(e => el('li', el('b', e.desc.name), ' — ', e.desc.protocol, ' ', statusBadge(e.desc.status)))),
+        el('ul', ecus.map(e => el('li', el('b', ecuName(e)), ' — ', e.desc.protocol, ' ', statusBadge(e.desc.status)))),
         el('div.row', el('button.primary', { type: 'button', onclick: () => { location.hash = '#/dashboard'; } }, icon('dashboard'), t('nav.dashboard')),
+          s.canBus && !['monitor', 'j1939'].includes((s.config || {}).profile) ? button('scan', t('scan.find'), () => { location.hash = '#/scan'; }) : null,
           button('unplug', t('connect.disconnect'), () => api.post('/api/disconnect').catch(e => toast(e.message, 'bad'))))));
     } else if (s.state === 'connecting' || s.state === 'error') {
       const log = el('div.progress-log', (s.progress || []).map(p => el('div', p)));
@@ -98,13 +116,41 @@ export function render(view) {
       el('div', el('b', t('connect.quickTitle')), el('div.secondary.small', parts.join(' · '))), b));
   }
 
+  function renderKind() {
+    const now = vehicleKind();
+    const k = vehicleKinds.find(v => v.id === now);
+    clear(kindBox).append(
+      el('div.step-title', t('connect.kind')),
+      el('div.kinds', { role: 'radiogroup', 'aria-label': t('connect.kind') }, vehicleKinds.map(v => el('button.kind' + (v.id === now ? '.selected' : ''),
+        { type: 'button', role: 'radio', 'aria-checked': String(v.id === now), onclick: () => chooseKind(v) },
+        icon(v.icon), el('span', t('kind.' + v.id))))),
+      el('p.secondary.small', t('connect.kindHint.' + k.id)));
+  }
+
+  // chooseKind remembers the kind and switches to its usual profile when
+  // the adapter can do it.
+  function chooseKind(v) {
+    store.settings.vehicleKind = v.id;
+    saveSettings({ vehicleKind: v.id }).catch(e => toast(errText(e), 'bad'));
+    if (data) {
+      const a = adapterInfo();
+      if (v.profile && a.profiles.includes(v.profile)) cfg.profile = v.profile;
+      else if (!v.profile && ['moto', 'j1939', 'j1708'].includes(cfg.profile)) cfg.profile = a.profiles[0];
+    }
+    renderKind();
+    renderAll();
+  }
+
   function renderAdapters() {
     clear(adaptersBox);
+    const k = vehicleKinds.find(v => v.id === vehicleKind());
     for (const a of data.adapters) {
+      const usual = k.adapters && k.adapters.includes(a.id);
       const b = el('button.adapter' + (cfg.adapter === a.id ? '.selected' : '') + (a.available ? '' : '.unavailable'),
         { type: 'button', onclick: () => { cfg.adapter = a.id; cfg.port = ''; renderAll(); } },
         el('b', tr(a.name)),
         el('span.ex', a.examples),
+        usual ? el('span.badge.info', t('connect.usual')) : null,
         a.available ? null : el('span.badge.warn', t('connect.unavailable')));
       adaptersBox.append(b);
     }
@@ -208,10 +254,21 @@ export function render(view) {
   function renderAdvanced() {
     clear(advBox);
     const a = cfg.adapter;
-    const kline = ['kkl', 'elm327', 'elm327-wifi', 'j2534', 'sim'].includes(a);
-    const canAd = ['slcan', 'socketcan', 'pcan', 'kvaser', 'j2534', 'sim'].includes(a);
+    const kline = ['kkl', 'elm327', 'elm327-wifi', 'elm327-ble', 'j2534', 'sim'].includes(a);
+    // An ELM327 picks the bus speed by its protocol: 500 or 250 kbit/s,
+    // other rates only for listening (J1939, the monitor; AT PB).
+    const elm = ['elm327', 'elm327-wifi', 'elm327-ble'].includes(a);
+    const elmCAN = elm && ['j1939', 'monitor', 'uds'].includes(cfg.profile);
+    const canAd = ['slcan', 'socketcan', 'pcan', 'kvaser', 'j2534', 'sim'].includes(a) || elmCAN;
+    const bitrates = !elm ? [0, 1000000, 500000, 250000, 125000, 100000, 83333, 50000]
+      : cfg.profile === 'uds' ? [0, 500000, 250000] : [0, 500000, 250000, 125000, 100000, 83333, 50000];
+    // DoIP and BMW ENET address control units by their logical address,
+    // not by CAN identifiers.
+    const ethernet = a === 'doip' || a === 'hsfz';
     const text = (key, ph) => el('input', { value: cfg[key] || '', placeholder: ph, oninput: e => { cfg[key] = e.target.value.trim(); } });
-    if (kline || cfg.profile === 'vag-tp20' || cfg.profile === 'uds') {
+    if (ethernet) {
+      advBox.append(field(t('connect.address'), text('address', a === 'doip' ? '1000' : '10'), t(a === 'doip' ? 'connect.doipAddrHint' : 'connect.hsfzAddrHint')));
+    } else if (kline || cfg.profile === 'vag-tp20' || cfg.profile === 'uds') {
       advBox.append(field(t('connect.address'), text('address', ''), t('connect.addressHint')));
     }
     if (kline) {
@@ -219,10 +276,11 @@ export function render(view) {
         ['', 'fast', 'slow'].map(v => el('option', { value: v, selected: (cfg.init || '') === v }, t(v ? 'connect.init' + v[0].toUpperCase() + v.slice(1) : 'connect.initAuto'))))));
     }
     if (canAd) {
+      if (!bitrates.includes(cfg.bitrate || 0)) cfg.bitrate = 0;
       advBox.append(field(t('connect.bitrate'), el('select', { onchange: e => { cfg.bitrate = +e.target.value || 0; } },
-        [0, 1000000, 500000, 250000, 125000, 100000, 83333, 50000].map(v => el('option', { value: v, selected: (cfg.bitrate || 0) === v }, v ? (v / 1000) + ' kbit/s' : t('connect.bitrateAuto'))))));
+        bitrates.map(v => el('option', { value: v, selected: (cfg.bitrate || 0) === v }, v ? (v / 1000) + ' kbit/s' : t('connect.bitrateAuto'))))));
     }
-    if (cfg.profile === 'uds') {
+    if (cfg.profile === 'uds' && !ethernet) {
       advBox.append(field(t('connect.txid'), text('txId', '7E0')), field(t('connect.rxid'), text('rxId', '7E8')));
       // CAN FD: the data phase rates each adapter can do.
       const rates = { slcan: [2000000, 5000000], pcan: [1000000, 2000000, 4000000, 5000000, 8000000], sim: [2000000] }[a];
@@ -264,6 +322,7 @@ export function render(view) {
     try { ports = await api.get('/api/ports'); } catch (e) { ports = []; }
   }
 
+  renderKind();
   renderStatus();
   const unsub = subscribe('status', renderStatus);
   (async () => {

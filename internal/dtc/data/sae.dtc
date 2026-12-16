@@ -6,6 +6,10 @@ P0002 | Fuel volume regulator control circuit range/performance | Цепь ре�
 P0003 | Fuel volume regulator control circuit low | Цепь регулятора объёма топлива: низкий уровень
 P0004 | Fuel volume regulator control circuit high | Цепь регулятора объёма топлива: высокий уровень
 P0005 | Fuel shutoff valve "A" control circuit / open | Цепь управления клапаном отсечки топлива "A" / обрыв
+P0006 | Fuel shutoff valve "A" control circuit low | Цепь управления клапаном отсечки топлива "A": низкий уровень
+P0007 | Fuel shutoff valve "A" control circuit high | Цепь управления клапаном отсечки топлива "A": высокий уровень
+P0008 | Engine position system performance (bank 1) | Система определения положения двигателя: нарушение работы (банк 1)
+P0009 | Engine position system performance (bank 2) | Система определения положения двигателя: нарушение работы (банк 2)
 P0010 | "A" camshaft position actuator circuit (bank 1) | Цепь привода изменения фаз распредвала "A" (банк 1)
 P0011 | "A" camshaft position: timing over-advanced or system performance (bank 1) | Распредвал "A": фазы слишком ранние или нарушение работы системы (банк 1)
 P0012 | "A" camshaft position: timing over-retarded (bank 1) | Распредвал "A": фазы слишком поздние (банк 1)
@@ -19,33 +23,83 @@ P0019 | Crankshaft position / camshaft position correlation (bank 2 sensor B) | 
 P0020 | "A" camshaft position actuator circuit (bank 2) | Цепь привода изменения фаз распредвала "A" (банк 2)
 P0021 | "A" camshaft position: timing over-advanced or system performance (bank 2) | Распредвал "A": фазы слишком ранние или нарушение работы системы (банк 2)
 P0022 | "A" camshaft position: timing over-retarded (bank 2) | Распредвал "A": фазы слишком поздние (банк 2)
+P0023 | "B" camshaft position actuator circuit (bank 2) | Цепь привода изменения фаз распредвала "B" (банк 2)
+P0024 | "B" camshaft position: timing over-advanced or system performance (bank 2) | Распредвал "B": фазы слишком ранние или нарушение работы системы (банк 2)
+P0025 | "B" camshaft position: timing over-retarded (bank 2) | Распредвал "B": фазы слишком поздние (банк 2)
+P0026 | Intake valve control solenoid circuit range/performance (bank 1) | Цепь соленоида управления впускными клапанами: нарушение диапазона/характеристики (банк 1)
+P0027 | Exhaust valve control solenoid circuit range/performance (bank 1) | Цепь соленоида управления выпускными клапанами: нарушение диапазона/характеристики (банк 1)
+P0028 | Intake valve control solenoid circuit range/performance (bank 2) | Цепь соленоида управления впускными клапанами: нарушение диапазона/характеристики (банк 2)
+P0029 | Exhaust valve control solenoid circuit range/performance (bank 2) | Цепь соленоида управления выпускными клапанами: нарушение диапазона/характеристики (банк 2)
 P0030 | HO2S heater control circuit (bank 1 sensor 1) | Цепь нагревателя датчика кислорода (банк 1, датчик 1)
 P0031 | HO2S heater control circuit low (bank 1 sensor 1) | Цепь нагревателя датчика кислорода: низкий уровень (банк 1, датчик 1)
 P0032 | HO2S heater control circuit high (bank 1 sensor 1) | Цепь нагревателя датчика кислорода: высокий уровень (банк 1, датчик 1)
 P0033 | Turbocharger/supercharger bypass valve control circuit | Цепь управления перепускным клапаном турбокомпрессора
+P0034 | Turbocharger/supercharger bypass valve "A" control circuit low | Цепь управления перепускным клапаном турбокомпрессора "A": низкий уровень
+P0035 | Turbocharger/supercharger bypass valve "A" control circuit high | Цепь управления перепускным клапаном турбокомпрессора "A": высокий уровень
 P0036 | HO2S heater control circuit (bank 1 sensor 2) | Цепь нагревателя датчика кислорода (банк 1, датчик 2)
 P0037 | HO2S heater control circuit low (bank 1 sensor 2) | Цепь нагревателя датчика кислорода: низкий уровень (банк 1, датчик 2)
 P0038 | HO2S heater control circuit high (bank 1 sensor 2) | Цепь нагревателя датчика кислорода: высокий уровень (банк 1, датчик 2)
+P0039 | Turbocharger/supercharger bypass valve "A" control circuit range/performance | Цепь управления перепускным клапаном турбокомпрессора "A": нарушение диапазона/характеристики
 P0040 | O2 sensor signals swapped (bank 1 sensor 1 / bank 2 sensor 1) | Перепутаны сигналы датчиков кислорода (банк 1 и банк 2, датчик 1)
+P0041 | O2 sensor signals swapped (bank 1 sensor 2 / bank 2 sensor 2) | Перепутаны сигналы датчиков кислорода (банк 1 и банк 2, датчик 2)
+P0042 | HO2S heater control circuit (bank 1 sensor 3) | Цепь нагревателя датчика кислорода (банк 1, датчик 3)
+P0043 | HO2S heater control circuit low (bank 1 sensor 3) | Цепь нагревателя датчика кислорода: низкий уровень (банк 1, датчик 3)
+P0044 | HO2S heater control circuit high (bank 1 sensor 3) | Цепь нагревателя датчика кислорода: высокий уровень (банк 1, датчик 3)
+P0045 | Turbocharger/supercharger boost control "A" circuit / open | Цепь управления давлением наддува "A" / обрыв
+P0046 | Turbocharger/supercharger boost control "A" circuit range/performance | Цепь управления давлением наддува "A": нарушение диапазона/характеристики
+P0047 | Turbocharger/supercharger boost control "A" circuit low | Цепь управления давлением наддува "A": низкий уровень
+P0048 | Turbocharger/supercharger boost control "A" circuit high | Цепь управления давлением наддува "A": высокий уровень
+P0049 | Turbocharger/supercharger turbine overspeed | Превышение частоты вращения турбины турбокомпрессора
 P0050 | HO2S heater control circuit (bank 2 sensor 1) | Цепь нагревателя датчика кислорода (банк 2, датчик 1)
 P0051 | HO2S heater control circuit low (bank 2 sensor 1) | Цепь нагревателя датчика кислорода: низкий уровень (банк 2, датчик 1)
 P0052 | HO2S heater control circuit high (bank 2 sensor 1) | Цепь нагревателя датчика кислорода: высокий уровень (банк 2, датчик 1)
+P0053 | HO2S heater resistance (bank 1 sensor 1) | Сопротивление нагревателя датчика кислорода (банк 1, датчик 1)
+P0054 | HO2S heater resistance (bank 1 sensor 2) | Сопротивление нагревателя датчика кислорода (банк 1, датчик 2)
+P0055 | HO2S heater resistance (bank 1 sensor 3) | Сопротивление нагревателя датчика кислорода (банк 1, датчик 3)
 P0056 | HO2S heater control circuit (bank 2 sensor 2) | Цепь нагревателя датчика кислорода (банк 2, датчик 2)
 P0057 | HO2S heater control circuit low (bank 2 sensor 2) | Цепь нагревателя датчика кислорода: низкий уровень (банк 2, датчик 2)
 P0058 | HO2S heater control circuit high (bank 2 sensor 2) | Цепь нагревателя датчика кислорода: высокий уровень (банк 2, датчик 2)
+P0059 | HO2S heater resistance (bank 2 sensor 1) | Сопротивление нагревателя датчика кислорода (банк 2, датчик 1)
+P0060 | HO2S heater resistance (bank 2 sensor 2) | Сопротивление нагревателя датчика кислорода (банк 2, датчик 2)
+P0061 | HO2S heater resistance (bank 2 sensor 3) | Сопротивление нагревателя датчика кислорода (банк 2, датчик 3)
+P0062 | HO2S heater control circuit (bank 2 sensor 3) | Цепь нагревателя датчика кислорода (банк 2, датчик 3)
+P0063 | HO2S heater control circuit low (bank 2 sensor 3) | Цепь нагревателя датчика кислорода: низкий уровень (банк 2, датчик 3)
+P0064 | HO2S heater control circuit high (bank 2 sensor 3) | Цепь нагревателя датчика кислорода: высокий уровень (банк 2, датчик 3)
+P0065 | Air assisted injector control range/performance | Управление форсунками с воздушным распылением: нарушение диапазона/характеристики
+P0066 | Air assisted injector control circuit or circuit low | Цепь управления форсунками с воздушным распылением: неисправность или низкий уровень
+P0067 | Air assisted injector control circuit high | Цепь управления форсунками с воздушным распылением: высокий уровень
 P0068 | MAP/MAF - throttle position correlation | Рассогласование ДАД/ДМРВ и положения дросселя
 P0069 | Manifold absolute pressure - barometric pressure correlation | Рассогласование давления во впускном коллекторе и атмосферного давления
 P0070 | Ambient air temperature sensor circuit | Цепь датчика температуры наружного воздуха
 P0071 | Ambient air temperature sensor range/performance | Датчик температуры наружного воздуха: нарушение диапазона/характеристики
 P0072 | Ambient air temperature sensor circuit low | Цепь датчика температуры наружного воздуха: низкий уровень
 P0073 | Ambient air temperature sensor circuit high | Цепь датчика температуры наружного воздуха: высокий уровень
+P0074 | Ambient air temperature sensor circuit intermittent | Цепь датчика температуры наружного воздуха: нестабильный сигнал
+P0075 | Intake valve control solenoid circuit (bank 1) | Цепь соленоида управления впускными клапанами (банк 1)
+P0076 | Intake valve control solenoid circuit low (bank 1) | Цепь соленоида управления впускными клапанами: низкий уровень (банк 1)
+P0077 | Intake valve control solenoid circuit high (bank 1) | Цепь соленоида управления впускными клапанами: высокий уровень (банк 1)
+P0078 | Exhaust valve control solenoid circuit (bank 1) | Цепь соленоида управления выпускными клапанами (банк 1)
+P0079 | Exhaust valve control solenoid circuit low (bank 1) | Цепь соленоида управления выпускными клапанами: низкий уровень (банк 1)
+P0080 | Exhaust valve control solenoid circuit high (bank 1) | Цепь соленоида управления выпускными клапанами: высокий уровень (банк 1)
+P0081 | Intake valve control solenoid circuit (bank 2) | Цепь соленоида управления впускными клапанами (банк 2)
+P0082 | Intake valve control solenoid circuit low (bank 2) | Цепь соленоида управления впускными клапанами: низкий уровень (банк 2)
+P0083 | Intake valve control solenoid circuit high (bank 2) | Цепь соленоида управления впускными клапанами: высокий уровень (банк 2)
+P0084 | Exhaust valve control solenoid circuit (bank 2) | Цепь соленоида управления выпускными клапанами (банк 2)
+P0085 | Exhaust valve control solenoid circuit low (bank 2) | Цепь соленоида управления выпускными клапанами: низкий уровень (банк 2)
+P0086 | Exhaust valve control solenoid circuit high (bank 2) | Цепь соленоида управления выпускными клапанами: высокий уровень (банк 2)
 P0087 | Fuel rail/system pressure too low | Давление в топливной рампе/системе слишком низкое
 P0088 | Fuel rail/system pressure too high | Давление в топливной рампе/системе слишком высокое
 P0089 | Fuel pressure regulator 1 performance | Регулятор давления топлива 1: нарушение работы
 P0090 | Fuel pressure regulator 1 control circuit | Цепь управления регулятором давления топлива 1
+P0091 | Fuel pressure regulator 1 control circuit low | Цепь управления регулятором давления топлива 1: низкий уровень
+P0092 | Fuel pressure regulator 1 control circuit high | Цепь управления регулятором давления топлива 1: высокий уровень
 P0093 | Fuel system leak detected - large leak | Обнаружена большая утечка в топливной системе
+P0094 | Fuel system leak detected - small leak | Обнаружена малая утечка в топливной системе
+P0095 | Intake air temperature sensor 2 circuit | Цепь датчика температуры воздуха 2
+P0096 | Intake air temperature sensor 2 circuit range/performance | Датчик температуры воздуха 2: нарушение диапазона/характеристики
 P0097 | Intake air temperature sensor 2 circuit low | Цепь датчика температуры воздуха 2: низкий уровень
 P0098 | Intake air temperature sensor 2 circuit high | Цепь датчика температуры воздуха 2: высокий уровень
+P0099 | Intake air temperature sensor 2 circuit intermittent/erratic | Цепь датчика температуры воздуха 2: нестабильный сигнал
 P0100 | Mass or volume air flow circuit | Цепь датчика массового расхода воздуха (ДМРВ)
 P0101 | Mass or volume air flow circuit range/performance | ДМРВ: выход сигнала за допустимый диапазон
 P0102 | Mass or volume air flow circuit low input | Цепь ДМРВ: низкий уровень сигнала
@@ -75,6 +129,7 @@ P0125 | Insufficient coolant temperature for closed loop fuel control | Недо
 P0126 | Insufficient coolant temperature for stable operation | Недостаточная температура ОЖ для стабильной работы
 P0127 | Intake air temperature too high | Слишком высокая температура впускного воздуха
 P0128 | Coolant thermostat (coolant temperature below regulating temperature) | Термостат: температура ОЖ ниже рабочей
+P0129 | Barometric pressure too low | Слишком низкое атмосферное давление
 P0130 | O2 sensor circuit (bank 1 sensor 1) | Цепь датчика кислорода (банк 1, датчик 1)
 P0131 | O2 sensor circuit low voltage (bank 1 sensor 1) | Датчик кислорода: низкий уровень сигнала (банк 1, датчик 1)
 P0132 | O2 sensor circuit high voltage (bank 1 sensor 1) | Датчик кислорода: высокий уровень сигнала (банк 1, датчик 1)
@@ -93,6 +148,8 @@ P0144 | O2 sensor circuit high voltage (bank 1 sensor 3) | Датчик кисл
 P0145 | O2 sensor circuit slow response (bank 1 sensor 3) | Датчик кислорода: медленный отклик (банк 1, датчик 3)
 P0146 | O2 sensor circuit no activity detected (bank 1 sensor 3) | Датчик кислорода: нет активности (банк 1, датчик 3)
 P0147 | O2 sensor heater circuit (bank 1 sensor 3) | Цепь нагревателя датчика кислорода (банк 1, датчик 3)
+P0148 | Fuel delivery error | Ошибка подачи топлива
+P0149 | Fuel timing error | Ошибка момента подачи топлива
 P0150 | O2 sensor circuit (bank 2 sensor 1) | Цепь датчика кислорода (банк 2, датчик 1)
 P0151 | O2 sensor circuit low voltage (bank 2 sensor 1) | Датчик кислорода: низкий уровень сигнала (банк 2, датчик 1)
 P0152 | O2 sensor circuit high voltage (bank 2 sensor 1) | Датчик кислорода: высокий уровень сигнала (банк 2, датчик 1)
@@ -105,6 +162,13 @@ P0158 | O2 sensor circuit high voltage (bank 2 sensor 2) | Датчик кисл
 P0159 | O2 sensor circuit slow response (bank 2 sensor 2) | Датчик кислорода: медленный отклик (банк 2, датчик 2)
 P0160 | O2 sensor circuit no activity detected (bank 2 sensor 2) | Датчик кислорода: нет активности (банк 2, датчик 2)
 P0161 | O2 sensor heater circuit (bank 2 sensor 2) | Цепь нагревателя датчика кислорода (банк 2, датчик 2)
+P0162 | O2 sensor circuit (bank 2 sensor 3) | Цепь датчика кислорода (банк 2, датчик 3)
+P0163 | O2 sensor circuit low voltage (bank 2 sensor 3) | Датчик кислорода: низкий уровень сигнала (банк 2, датчик 3)
+P0164 | O2 sensor circuit high voltage (bank 2 sensor 3) | Датчик кислорода: высокий уровень сигнала (банк 2, датчик 3)
+P0165 | O2 sensor circuit slow response (bank 2 sensor 3) | Датчик кислорода: медленный отклик (банк 2, датчик 3)
+P0166 | O2 sensor circuit no activity detected (bank 2 sensor 3) | Датчик кислорода: нет активности (банк 2, датчик 3)
+P0167 | O2 sensor heater circuit (bank 2 sensor 3) | Цепь нагревателя датчика кислорода (банк 2, датчик 3)
+P0168 | Fuel temperature too high | Слишком высокая температура топлива
 P0169 | Incorrect fuel composition | Неверный состав топлива
 P0170 | Fuel trim (bank 1) | Коррекция топливоподачи (банк 1)
 P0171 | System too lean (bank 1) | Слишком бедная смесь (банк 1)
@@ -113,10 +177,19 @@ P0173 | Fuel trim (bank 2) | Коррекция топливоподачи (ба
 P0174 | System too lean (bank 2) | Слишком бедная смесь (банк 2)
 P0175 | System too rich (bank 2) | Слишком богатая смесь (банк 2)
 P0176 | Fuel composition sensor circuit | Цепь датчика состава топлива
+P0177 | Fuel composition sensor circuit range/performance | Датчик состава топлива: нарушение диапазона/характеристики
+P0178 | Fuel composition sensor circuit low | Цепь датчика состава топлива: низкий уровень сигнала
+P0179 | Fuel composition sensor circuit high | Цепь датчика состава топлива: высокий уровень сигнала
 P0180 | Fuel temperature sensor "A" circuit | Цепь датчика температуры топлива "A"
 P0181 | Fuel temperature sensor "A" circuit range/performance | Датчик температуры топлива "A": выход за диапазон
 P0182 | Fuel temperature sensor "A" circuit low | Цепь датчика температуры топлива "A": низкий уровень
 P0183 | Fuel temperature sensor "A" circuit high | Цепь датчика температуры топлива "A": высокий уровень
+P0184 | Fuel temperature sensor "A" circuit intermittent | Цепь датчика температуры топлива "A": нестабильный сигнал
+P0185 | Fuel temperature sensor "B" circuit | Цепь датчика температуры топлива "B"
+P0186 | Fuel temperature sensor "B" circuit range/performance | Датчик температуры топлива "B": нарушение диапазона/характеристики
+P0187 | Fuel temperature sensor "B" circuit low | Цепь датчика температуры топлива "B": низкий уровень сигнала
+P0188 | Fuel temperature sensor "B" circuit high | Цепь датчика температуры топлива "B": высокий уровень сигнала
+P0189 | Fuel temperature sensor "B" circuit intermittent | Цепь датчика температуры топлива "B": нестабильный сигнал
 P0190 | Fuel rail pressure sensor "A" circuit | Цепь датчика давления топлива в рампе "A"
 P0191 | Fuel rail pressure sensor "A" circuit range/performance | Датчик давления в рампе "A": выход за диапазон
 P0192 | Fuel rail pressure sensor "A" circuit low | Цепь датчика давления в рампе "A": низкий уровень
@@ -126,6 +199,7 @@ P0195 | Engine oil temperature sensor | Датчик температуры мо
 P0196 | Engine oil temperature sensor range/performance | Датчик температуры масла: выход за диапазон
 P0197 | Engine oil temperature sensor low | Датчик температуры масла: низкий уровень
 P0198 | Engine oil temperature sensor high | Датчик температуры масла: высокий уровень
+P0199 | Engine oil temperature sensor intermittent | Датчик температуры масла: нестабильный сигнал
 P0200 | Injector circuit / open | Цепь форсунок / обрыв
 P0201 | Injector circuit / open - cylinder 1 | Цепь форсунки цилиндра 1 / обрыв
 P0202 | Injector circuit / open - cylinder 2 | Цепь форсунки цилиндра 2 / обрыв
@@ -150,20 +224,43 @@ P0220 | Throttle/pedal position sensor/switch "B" circuit | Цепь датчи�
 P0221 | Throttle/pedal position sensor/switch "B" circuit range/performance | Датчик положения дросселя/педали "B": выход за диапазон
 P0222 | Throttle/pedal position sensor/switch "B" circuit low | Цепь датчика положения дросселя/педали "B": низкий уровень
 P0223 | Throttle/pedal position sensor/switch "B" circuit high | Цепь датчика положения дросселя/педали "B": высокий уровень
+P0224 | Throttle/pedal position sensor/switch "B" circuit intermittent | Цепь датчика положения дросселя/педали "B": нестабильный сигнал
 P0225 | Throttle/pedal position sensor/switch "C" circuit | Цепь датчика положения дросселя/педали "C"
 P0226 | Throttle/pedal position sensor/switch "C" circuit range/performance | Датчик положения дросселя/педали "C": выход за диапазон
 P0227 | Throttle/pedal position sensor/switch "C" circuit low | Цепь датчика положения дросселя/педали "C": низкий уровень
 P0228 | Throttle/pedal position sensor/switch "C" circuit high | Цепь датчика положения дросселя/педали "C": высокий уровень
+P0229 | Throttle/pedal position sensor/switch "C" circuit intermittent | Цепь датчика положения дросселя/педали "C": нестабильный сигнал
 P0230 | Fuel pump primary circuit | Первичная цепь топливного насоса
 P0231 | Fuel pump secondary circuit low | Вторичная цепь топливного насоса: низкий уровень
 P0232 | Fuel pump secondary circuit high | Вторичная цепь топливного насоса: высокий уровень
+P0233 | Fuel pump secondary circuit intermittent | Вторичная цепь топливного насоса: периодическая неисправность
 P0234 | Turbocharger/supercharger "A" overboost condition | Турбокомпрессор "A": превышение давления наддува
 P0235 | Turbocharger/supercharger boost sensor "A" circuit | Цепь датчика давления наддува "A"
 P0236 | Turbocharger/supercharger boost sensor "A" circuit range/performance | Датчик давления наддува "A": выход за диапазон
 P0237 | Turbocharger/supercharger boost sensor "A" circuit low | Цепь датчика давления наддува "A": низкий уровень
 P0238 | Turbocharger/supercharger boost sensor "A" circuit high | Цепь датчика давления наддува "A": высокий уровень
+P0239 | Turbocharger/supercharger boost sensor "B" circuit | Цепь датчика давления наддува "B"
+P0240 | Turbocharger/supercharger boost sensor "B" circuit range/performance | Датчик давления наддува "B": нарушение диапазона/характеристики
+P0241 | Turbocharger/supercharger boost sensor "B" circuit low | Цепь датчика давления наддува "B": низкий уровень сигнала
+P0242 | Turbocharger/supercharger boost sensor "B" circuit high | Цепь датчика давления наддува "B": высокий уровень сигнала
 P0243 | Turbocharger/supercharger wastegate solenoid "A" | Клапан перепуска (вестгейт) турбокомпрессора "A"
+P0244 | Turbocharger/supercharger wastegate solenoid "A" range/performance | Клапан перепуска (вестгейт) турбокомпрессора "A": нарушение диапазона/характеристики
+P0245 | Turbocharger/supercharger wastegate solenoid "A" low | Клапан перепуска (вестгейт) турбокомпрессора "A": низкий уровень
+P0246 | Turbocharger/supercharger wastegate solenoid "A" high | Клапан перепуска (вестгейт) турбокомпрессора "A": высокий уровень
+P0247 | Turbocharger/supercharger wastegate solenoid "B" | Клапан перепуска (вестгейт) турбокомпрессора "B"
+P0248 | Turbocharger/supercharger wastegate solenoid "B" range/performance | Клапан перепуска (вестгейт) турбокомпрессора "B": нарушение диапазона/характеристики
+P0249 | Turbocharger/supercharger wastegate solenoid "B" low | Клапан перепуска (вестгейт) турбокомпрессора "B": низкий уровень
+P0250 | Turbocharger/supercharger wastegate solenoid "B" high | Клапан перепуска (вестгейт) турбокомпрессора "B": высокий уровень
 P0251 | Injection pump fuel metering control "A" | Дозирование топлива ТНВД "A"
+P0252 | Injection pump fuel metering control "A" range/performance | Дозирование топлива ТНВД "A": нарушение диапазона/характеристики
+P0253 | Injection pump fuel metering control "A" low | Дозирование топлива ТНВД "A": низкий уровень
+P0254 | Injection pump fuel metering control "A" high | Дозирование топлива ТНВД "A": высокий уровень
+P0255 | Injection pump fuel metering control "A" intermittent | Дозирование топлива ТНВД "A": периодическая неисправность
+P0256 | Injection pump fuel metering control "B" | Дозирование топлива ТНВД "B"
+P0257 | Injection pump fuel metering control "B" range/performance | Дозирование топлива ТНВД "B": нарушение диапазона/характеристики
+P0258 | Injection pump fuel metering control "B" low | Дозирование топлива ТНВД "B": низкий уровень
+P0259 | Injection pump fuel metering control "B" high | Дозирование топлива ТНВД "B": высокий уровень
+P0260 | Injection pump fuel metering control "B" intermittent | Дозирование топлива ТНВД "B": периодическая неисправность
 P0261 | Cylinder 1 injector "A" circuit low | Цепь форсунки цилиндра 1: низкий уровень
 P0262 | Cylinder 1 injector "A" circuit high | Цепь форсунки цилиндра 1: высокий уровень
 P0263 | Cylinder 1 contribution/balance | Вклад/баланс цилиндра 1
@@ -188,6 +285,20 @@ P0281 | Cylinder 7 contribution/balance | Вклад/баланс цилиндр
 P0282 | Cylinder 8 injector "A" circuit low | Цепь форсунки цилиндра 8: низкий уровень
 P0283 | Cylinder 8 injector "A" circuit high | Цепь форсунки цилиндра 8: высокий уровень
 P0284 | Cylinder 8 contribution/balance | Вклад/баланс цилиндра 8
+P0285 | Cylinder 9 injector "A" circuit low | Цепь форсунки цилиндра 9: низкий уровень
+P0286 | Cylinder 9 injector "A" circuit high | Цепь форсунки цилиндра 9: высокий уровень
+P0287 | Cylinder 9 contribution/balance | Вклад/баланс цилиндра 9
+P0288 | Cylinder 10 injector "A" circuit low | Цепь форсунки цилиндра 10: низкий уровень
+P0289 | Cylinder 10 injector "A" circuit high | Цепь форсунки цилиндра 10: высокий уровень
+P0290 | Cylinder 10 contribution/balance | Вклад/баланс цилиндра 10
+P0291 | Cylinder 11 injector "A" circuit low | Цепь форсунки цилиндра 11: низкий уровень
+P0292 | Cylinder 11 injector "A" circuit high | Цепь форсунки цилиндра 11: высокий уровень
+P0293 | Cylinder 11 contribution/balance | Вклад/баланс цилиндра 11
+P0294 | Cylinder 12 injector "A" circuit low | Цепь форсунки цилиндра 12: низкий уровень
+P0295 | Cylinder 12 injector "A" circuit high | Цепь форсунки цилиндра 12: высокий уровень
+P0296 | Cylinder 12 contribution/balance | Вклад/баланс цилиндра 12
+P0297 | Vehicle overspeed condition | Превышение максимальной скорости автомобиля
+P0298 | Engine oil over temperature | Перегрев моторного масла
 P0299 | Turbocharger/supercharger "A" underboost condition | Турбокомпрессор "A": недостаточное давление наддува
 P0300 | Random/multiple cylinder misfire detected | Обнаружены случайные/множественные пропуски воспламенения
 P0301 | Cylinder 1 misfire detected | Пропуски воспламенения в цилиндре 1
@@ -206,17 +317,24 @@ P0313 | Misfire detected with low fuel | Пропуски воспламенен
 P0314 | Single cylinder misfire (cylinder not specified) | Пропуски воспламенения в одном цилиндре (не определён)
 P0315 | Crankshaft position system variation not learned | Не выполнено обучение системы положения коленвала
 P0316 | Engine misfire detected on startup (first 1000 revolutions) | Пропуски воспламенения при пуске (первые 1000 оборотов)
+P0317 | Rough road hardware not present | Не обнаружено оборудование определения неровной дороги
+P0318 | Rough road sensor "A" signal circuit | Цепь сигнала датчика неровной дороги "A"
+P0319 | Rough road sensor "B" | Датчик неровной дороги "B"
 P0320 | Ignition/distributor engine speed input circuit | Входная цепь сигнала частоты вращения (зажигание/распределитель)
 P0321 | Ignition/distributor engine speed input circuit range/performance | Сигнал частоты вращения: выход за диапазон
 P0322 | Ignition/distributor engine speed input circuit no signal | Сигнал частоты вращения: нет сигнала
+P0323 | Ignition/distributor engine speed input circuit intermittent | Входная цепь сигнала частоты вращения (зажигание/распределитель): нестабильный сигнал
+P0324 | Knock control system error | Ошибка системы контроля детонации
 P0325 | Knock sensor 1 circuit (bank 1 or single sensor) | Цепь датчика детонации 1
 P0326 | Knock sensor 1 circuit range/performance | Датчик детонации 1: выход за диапазон
 P0327 | Knock sensor 1 circuit low | Цепь датчика детонации 1: низкий уровень сигнала
 P0328 | Knock sensor 1 circuit high | Цепь датчика детонации 1: высокий уровень сигнала
 P0329 | Knock sensor 1 circuit input intermittent | Цепь датчика детонации 1: нестабильный сигнал
 P0330 | Knock sensor 2 circuit (bank 2) | Цепь датчика детонации 2 (банк 2)
+P0331 | Knock sensor 2 circuit range/performance (bank 2) | Датчик детонации 2: нарушение диапазона/характеристики (банк 2)
 P0332 | Knock sensor 2 circuit low (bank 2) | Цепь датчика детонации 2: низкий уровень сигнала
 P0333 | Knock sensor 2 circuit high (bank 2) | Цепь датчика детонации 2: высокий уровень сигнала
+P0334 | Knock sensor 2 circuit input intermittent (bank 2) | Цепь датчика детонации 2: нестабильный сигнал (банк 2)
 P0335 | Crankshaft position sensor "A" circuit | Цепь датчика положения коленвала (ДПКВ)
 P0336 | Crankshaft position sensor "A" circuit range/performance | ДПКВ: выход сигнала за диапазон / ошибка синхронизации
 P0337 | Crankshaft position sensor "A" circuit low | Цепь ДПКВ: низкий уровень сигнала
@@ -228,6 +346,10 @@ P0342 | Camshaft position sensor "A" circuit low | Цепь датчика фа�
 P0343 | Camshaft position sensor "A" circuit high | Цепь датчика фазы: высокий уровень сигнала
 P0344 | Camshaft position sensor "A" circuit intermittent | Цепь датчика фазы: нестабильный сигнал
 P0345 | Camshaft position sensor "A" circuit (bank 2) | Цепь датчика положения распредвала "A" (банк 2)
+P0346 | Camshaft position sensor "A" circuit range/performance (bank 2) | Датчик положения распредвала "A": нарушение диапазона/характеристики (банк 2)
+P0347 | Camshaft position sensor "A" circuit low (bank 2) | Цепь датчика положения распредвала "A": низкий уровень сигнала (банк 2)
+P0348 | Camshaft position sensor "A" circuit high (bank 2) | Цепь датчика положения распредвала "A": высокий уровень сигнала (банк 2)
+P0349 | Camshaft position sensor "A" circuit intermittent (bank 2) | Цепь датчика положения распредвала "A": нестабильный сигнал (банк 2)
 P0350 | Ignition coil primary/secondary circuit | Первичная/вторичная цепь катушки зажигания
 P0351 | Ignition coil "A" primary/secondary circuit | Цепь катушки зажигания "A" (цилиндр 1)
 P0352 | Ignition coil "B" primary/secondary circuit | Цепь катушки зажигания "B" (цилиндр 2)
@@ -237,10 +359,41 @@ P0355 | Ignition coil "E" primary/secondary circuit | Цепь катушки з
 P0356 | Ignition coil "F" primary/secondary circuit | Цепь катушки зажигания "F" (цилиндр 6)
 P0357 | Ignition coil "G" primary/secondary circuit | Цепь катушки зажигания "G" (цилиндр 7)
 P0358 | Ignition coil "H" primary/secondary circuit | Цепь катушки зажигания "H" (цилиндр 8)
+P0359 | Ignition coil "I" primary/secondary circuit | Цепь катушки зажигания "I" (цилиндр 9)
+P0360 | Ignition coil "J" primary/secondary circuit | Цепь катушки зажигания "J" (цилиндр 10)
+P0361 | Ignition coil "K" primary/secondary circuit | Цепь катушки зажигания "K" (цилиндр 11)
+P0362 | Ignition coil "L" primary/secondary circuit | Цепь катушки зажигания "L" (цилиндр 12)
+P0363 | Misfire detected - fueling disabled | Пропуски воспламенения: подача топлива отключена
 P0365 | Camshaft position sensor "B" circuit (bank 1) | Цепь датчика положения распредвала "B" (банк 1)
 P0366 | Camshaft position sensor "B" circuit range/performance (bank 1) | Датчик положения распредвала "B": выход за диапазон
+P0367 | Camshaft position sensor "B" circuit low (bank 1) | Цепь датчика положения распредвала "B": низкий уровень сигнала (банк 1)
+P0368 | Camshaft position sensor "B" circuit high (bank 1) | Цепь датчика положения распредвала "B": высокий уровень сигнала (банк 1)
+P0369 | Camshaft position sensor "B" circuit intermittent (bank 1) | Цепь датчика положения распредвала "B": нестабильный сигнал (банк 1)
+P0370 | Timing reference high resolution signal "A" | Сигнал синхронизации высокого разрешения "A"
+P0371 | Timing reference high resolution signal "A" too many pulses | Сигнал синхронизации высокого разрешения "A": слишком много импульсов
+P0372 | Timing reference high resolution signal "A" too few pulses | Сигнал синхронизации высокого разрешения "A": слишком мало импульсов
+P0373 | Timing reference high resolution signal "A" intermittent/erratic pulses | Сигнал синхронизации высокого разрешения "A": нестабильные импульсы
+P0374 | Timing reference high resolution signal "A" no pulse | Сигнал синхронизации высокого разрешения "A": нет импульсов
+P0375 | Timing reference high resolution signal "B" | Сигнал синхронизации высокого разрешения "B"
+P0376 | Timing reference high resolution signal "B" too many pulses | Сигнал синхронизации высокого разрешения "B": слишком много импульсов
+P0377 | Timing reference high resolution signal "B" too few pulses | Сигнал синхронизации высокого разрешения "B": слишком мало импульсов
+P0378 | Timing reference high resolution signal "B" intermittent/erratic pulses | Сигнал синхронизации высокого разрешения "B": нестабильные импульсы
+P0379 | Timing reference high resolution signal "B" no pulses | Сигнал синхронизации высокого разрешения "B": нет импульсов
 P0380 | Glow plug/heater circuit "A" | Цепь свечей накаливания "A"
 P0381 | Glow plug/heater indicator circuit | Цепь индикатора свечей накаливания
+P0382 | Glow plug/heater circuit "B" | Цепь свечей накаливания "B"
+P0383 | Glow plug control module control circuit low | Цепь управления блоком свечей накаливания: низкий уровень
+P0384 | Glow plug control module control circuit high | Цепь управления блоком свечей накаливания: высокий уровень
+P0385 | Crankshaft position sensor "B" circuit | Цепь датчика положения коленвала "B"
+P0386 | Crankshaft position sensor "B" circuit range/performance | Датчик положения коленвала "B": нарушение диапазона/характеристики
+P0387 | Crankshaft position sensor "B" circuit low | Цепь датчика положения коленвала "B": низкий уровень сигнала
+P0388 | Crankshaft position sensor "B" circuit high | Цепь датчика положения коленвала "B": высокий уровень сигнала
+P0389 | Crankshaft position sensor "B" circuit intermittent | Цепь датчика положения коленвала "B": нестабильный сигнал
+P0390 | Camshaft position sensor "B" circuit (bank 2) | Цепь датчика положения распредвала "B" (банк 2)
+P0391 | Camshaft position sensor "B" circuit range/performance (bank 2) | Датчик положения распредвала "B": нарушение диапазона/характеристики (банк 2)
+P0392 | Camshaft position sensor "B" circuit low (bank 2) | Цепь датчика положения распредвала "B": низкий уровень сигнала (банк 2)
+P0393 | Camshaft position sensor "B" circuit high (bank 2) | Цепь датчика положения распредвала "B": высокий уровень сигнала (банк 2)
+P0394 | Camshaft position sensor "B" circuit intermittent (bank 2) | Цепь датчика положения распредвала "B": нестабильный сигнал (банк 2)
 P0400 | Exhaust gas recirculation "A" flow | Расход рециркуляции отработавших газов (EGR) "A"
 P0401 | Exhaust gas recirculation "A" flow insufficient detected | Недостаточный расход EGR "A"
 P0402 | Exhaust gas recirculation "A" flow excessive detected | Чрезмерный расход EGR "A"
@@ -248,12 +401,39 @@ P0403 | Exhaust gas recirculation "A" control circuit | Цепь управле�
 P0404 | Exhaust gas recirculation "A" control circuit range/performance | Клапан EGR "A": нарушение диапазона/характеристики
 P0405 | Exhaust gas recirculation sensor "A" circuit low | Цепь датчика EGR "A": низкий уровень
 P0406 | Exhaust gas recirculation sensor "A" circuit high | Цепь датчика EGR "A": высокий уровень
+P0407 | Exhaust gas recirculation sensor "B" circuit low | Цепь датчика EGR "B": низкий уровень
+P0408 | Exhaust gas recirculation sensor "B" circuit high | Цепь датчика EGR "B": высокий уровень
+P0409 | Exhaust gas recirculation sensor "A" circuit | Цепь датчика EGR "A"
 P0410 | Secondary air injection system | Система подачи вторичного воздуха
 P0411 | Secondary air injection system incorrect flow detected | Система вторичного воздуха: неверный расход
+P0412 | Secondary air injection system switching valve "A" circuit | Цепь переключающего клапана системы вторичного воздуха "A"
+P0413 | Secondary air injection system switching valve "A" circuit open | Цепь переключающего клапана системы вторичного воздуха "A": обрыв
+P0414 | Secondary air injection system switching valve "A" circuit shorted | Цепь переключающего клапана системы вторичного воздуха "A": замыкание
+P0415 | Secondary air injection system switching valve "B" circuit | Цепь переключающего клапана системы вторичного воздуха "B"
+P0416 | Secondary air injection system switching valve "B" circuit open | Цепь переключающего клапана системы вторичного воздуха "B": обрыв
+P0417 | Secondary air injection system switching valve "B" circuit shorted | Цепь переключающего клапана системы вторичного воздуха "B": замыкание
+P0418 | Secondary air injection system control "A" circuit | Цепь управления системой вторичного воздуха "A"
+P0419 | Secondary air injection system control "B" circuit | Цепь управления системой вторичного воздуха "B"
 P0420 | Catalyst system efficiency below threshold (bank 1) | Эффективность нейтрализатора ниже порога (банк 1)
-P0421 | Warm up catalyst efficiency below threshold (bank 1) | Эффективность прогрева нейтрализатора ниже порога (банк 1)
+P0421 | Warm up catalyst efficiency below threshold (bank 1) | Эффективность предварительного (пускового) нейтрализатора ниже порога (банк 1)
 P0422 | Main catalyst efficiency below threshold (bank 1) | Эффективность основного нейтрализатора ниже порога (банк 1)
+P0423 | Heated catalyst efficiency below threshold (bank 1) | Эффективность нейтрализатора с подогревом ниже порога (банк 1)
+P0424 | Heated catalyst temperature below threshold (bank 1) | Температура нейтрализатора с подогревом ниже порога (банк 1)
+P0425 | Catalyst temperature sensor (bank 1) | Датчик температуры нейтрализатора (банк 1)
+P0426 | Catalyst temperature sensor range/performance (bank 1) | Датчик температуры нейтрализатора: нарушение диапазона/характеристики (банк 1)
+P0427 | Catalyst temperature sensor low (bank 1) | Датчик температуры нейтрализатора: низкий уровень сигнала (банк 1)
+P0428 | Catalyst temperature sensor high (bank 1) | Датчик температуры нейтрализатора: высокий уровень сигнала (банк 1)
+P0429 | Catalyst heater control circuit (bank 1) | Цепь управления подогревом нейтрализатора (банк 1)
 P0430 | Catalyst system efficiency below threshold (bank 2) | Эффективность нейтрализатора ниже порога (банк 2)
+P0431 | Warm up catalyst efficiency below threshold (bank 2) | Эффективность предварительного (пускового) нейтрализатора ниже порога (банк 2)
+P0432 | Main catalyst efficiency below threshold (bank 2) | Эффективность основного нейтрализатора ниже порога (банк 2)
+P0433 | Heated catalyst efficiency below threshold (bank 2) | Эффективность нейтрализатора с подогревом ниже порога (банк 2)
+P0434 | Heated catalyst temperature below threshold (bank 2) | Температура нейтрализатора с подогревом ниже порога (банк 2)
+P0435 | Catalyst temperature sensor (bank 2) | Датчик температуры нейтрализатора (банк 2)
+P0436 | Catalyst temperature sensor range/performance (bank 2) | Датчик температуры нейтрализатора: нарушение диапазона/характеристики (банк 2)
+P0437 | Catalyst temperature sensor low (bank 2) | Датчик температуры нейтрализатора: низкий уровень сигнала (банк 2)
+P0438 | Catalyst temperature sensor high (bank 2) | Датчик температуры нейтрализатора: высокий уровень сигнала (банк 2)
+P0439 | Catalyst heater control circuit (bank 2) | Цепь управления подогревом нейтрализатора (банк 2)
 P0440 | Evaporative emission system | Система улавливания паров топлива (адсорбер)
 P0441 | Evaporative emission system incorrect purge flow | Неверный расход продувки адсорбера
 P0442 | Evaporative emission system leak detected (small leak) | Утечка в системе улавливания паров топлива (малая)
@@ -261,22 +441,59 @@ P0443 | Evaporative emission system purge control valve "A" circuit | Цепь �
 P0444 | Evaporative emission system purge control valve "A" circuit open | Цепь клапана продувки адсорбера: обрыв
 P0445 | Evaporative emission system purge control valve "A" circuit shorted | Цепь клапана продувки адсорбера: замыкание
 P0446 | Evaporative emission system vent control circuit | Цепь управления вентиляцией системы улавливания паров
+P0447 | Evaporative emission system vent control circuit open | Цепь управления вентиляцией системы улавливания паров: обрыв
+P0448 | Evaporative emission system vent control circuit shorted | Цепь управления вентиляцией системы улавливания паров: замыкание
 P0449 | Evaporative emission system vent valve/solenoid circuit | Цепь клапана вентиляции системы улавливания паров
+P0450 | Evaporative emission system pressure sensor/switch "A" circuit | Цепь датчика давления системы улавливания паров
 P0451 | Evaporative emission system pressure sensor/switch "A" range/performance | Датчик давления системы улавливания паров: выход за диапазон
 P0452 | Evaporative emission system pressure sensor/switch "A" circuit low | Датчик давления системы улавливания паров: низкий уровень
 P0453 | Evaporative emission system pressure sensor/switch "A" circuit high | Датчик давления системы улавливания паров: высокий уровень
+P0454 | Evaporative emission system pressure sensor/switch "A" circuit intermittent | Датчик давления системы улавливания паров: нестабильный сигнал
 P0455 | Evaporative emission system leak detected (large leak) | Утечка в системе улавливания паров топлива (большая)
 P0456 | Evaporative emission system leak detected (very small leak) | Утечка в системе улавливания паров топлива (очень малая)
 P0457 | Evaporative emission system leak detected (fuel cap loose/off) | Утечка паров топлива (не закрыта пробка бака)
+P0458 | Evaporative emission system purge control valve "A" circuit low | Цепь клапана продувки адсорбера: низкий уровень
+P0459 | Evaporative emission system purge control valve "A" circuit high | Цепь клапана продувки адсорбера: высокий уровень
 P0460 | Fuel level sensor "A" circuit | Цепь датчика уровня топлива "A"
 P0461 | Fuel level sensor "A" circuit range/performance | Датчик уровня топлива "A": выход за диапазон
 P0462 | Fuel level sensor "A" circuit low | Цепь датчика уровня топлива "A": низкий уровень
 P0463 | Fuel level sensor "A" circuit high | Цепь датчика уровня топлива "A": высокий уровень
+P0464 | Fuel level sensor "A" circuit intermittent | Цепь датчика уровня топлива "A": нестабильный сигнал
+P0465 | EVAP purge flow sensor circuit | Цепь датчика расхода продувки адсорбера
+P0466 | EVAP purge flow sensor circuit range/performance | Датчик расхода продувки адсорбера: нарушение диапазона/характеристики
+P0467 | EVAP purge flow sensor circuit low | Цепь датчика расхода продувки адсорбера: низкий уровень сигнала
+P0468 | EVAP purge flow sensor circuit high | Цепь датчика расхода продувки адсорбера: высокий уровень сигнала
+P0469 | EVAP purge flow sensor circuit intermittent | Цепь датчика расхода продувки адсорбера: нестабильный сигнал
+P0470 | Exhaust pressure sensor | Датчик давления отработавших газов
+P0471 | Exhaust pressure sensor range/performance | Датчик давления отработавших газов: нарушение диапазона/характеристики
+P0472 | Exhaust pressure sensor low | Датчик давления отработавших газов: низкий уровень сигнала
+P0473 | Exhaust pressure sensor high | Датчик давления отработавших газов: высокий уровень сигнала
+P0474 | Exhaust pressure sensor intermittent | Датчик давления отработавших газов: нестабильный сигнал
+P0475 | Exhaust pressure control valve | Клапан регулирования давления отработавших газов
+P0476 | Exhaust pressure control valve range/performance | Клапан регулирования давления отработавших газов: нарушение диапазона/характеристики
+P0477 | Exhaust pressure control valve low | Клапан регулирования давления отработавших газов: низкий уровень
+P0478 | Exhaust pressure control valve high | Клапан регулирования давления отработавших газов: высокий уровень
+P0479 | Exhaust pressure control valve intermittent | Клапан регулирования давления отработавших газов: периодическая неисправность
 P0480 | Fan 1 control circuit | Цепь управления вентилятором 1
 P0481 | Fan 2 control circuit | Цепь управления вентилятором 2
 P0482 | Fan 3 control circuit | Цепь управления вентилятором 3
+P0483 | Fan rationality check | Вентилятор: ошибка проверки достоверности
+P0484 | Fan circuit over current | Цепь вентилятора: превышение тока
+P0485 | Fan power/ground circuit | Цепь питания/массы вентилятора
+P0486 | Exhaust gas recirculation sensor "B" circuit | Цепь датчика EGR "B"
+P0487 | Exhaust gas recirculation throttle position control circuit | Цепь управления положением дроссельной заслонки EGR
+P0488 | Exhaust gas recirculation throttle position control range/performance | Управление положением дроссельной заслонки EGR: нарушение диапазона/характеристики
+P0489 | Exhaust gas recirculation "A" control circuit low | Цепь управления клапаном EGR "A": низкий уровень
+P0490 | Exhaust gas recirculation "A" control circuit high | Цепь управления клапаном EGR "A": высокий уровень
 P0491 | Secondary air injection system insufficient flow (bank 1) | Недостаточный расход вторичного воздуха (банк 1)
+P0492 | Secondary air injection system insufficient flow (bank 2) | Недостаточный расход вторичного воздуха (банк 2)
+P0493 | Fan overspeed | Превышение частоты вращения вентилятора
+P0494 | Fan speed low | Низкая частота вращения вентилятора
+P0495 | Fan speed high | Высокая частота вращения вентилятора
 P0496 | Evaporative emission system high purge flow | Чрезмерный расход продувки адсорбера
+P0497 | Evaporative emission system low purge flow | Недостаточный расход продувки адсорбера
+P0498 | Evaporative emission system vent valve control circuit low | Цепь управления клапаном вентиляции системы улавливания паров: низкий уровень
+P0499 | Evaporative emission system vent valve control circuit high | Цепь управления клапаном вентиляции системы улавливания паров: высокий уровень
 P0500 | Vehicle speed sensor "A" | Датчик скорости автомобиля "A"
 P0501 | Vehicle speed sensor "A" range/performance | Датчик скорости автомобиля: выход за диапазон
 P0502 | Vehicle speed sensor "A" circuit low input | Цепь датчика скорости: низкий уровень
@@ -287,22 +504,96 @@ P0506 | Idle air control system RPM lower than expected | Обороты хол�
 P0507 | Idle air control system RPM higher than expected | Обороты холостого хода выше заданных
 P0508 | Idle air control system circuit low | Цепь РХХ: низкий уровень (замыкание на массу)
 P0509 | Idle air control system circuit high | Цепь РХХ: высокий уровень (замыкание на питание)
+P0510 | Closed throttle position switch | Выключатель закрытого положения дроссельной заслонки
 P0511 | Idle air control circuit | Цепь управления регулятором холостого хода
+P0512 | Starter request circuit | Цепь запроса включения стартера
+P0513 | Incorrect immobilizer key | Неверный ключ иммобилайзера
+P0514 | Battery temperature sensor circuit range/performance | Датчик температуры аккумулятора: нарушение диапазона/характеристики
+P0515 | Battery temperature sensor circuit | Цепь датчика температуры аккумулятора
+P0516 | Battery temperature sensor circuit low | Цепь датчика температуры аккумулятора: низкий уровень сигнала
+P0517 | Battery temperature sensor circuit high | Цепь датчика температуры аккумулятора: высокий уровень сигнала
+P0518 | Idle air control circuit intermittent | Цепь регулятора холостого хода: периодическая неисправность
+P0519 | Idle air control system performance | Система регулирования холостого хода: нарушение работы
 P0520 | Engine oil pressure sensor/switch "A" circuit | Цепь датчика давления масла
 P0521 | Engine oil pressure sensor/switch "A" range/performance | Датчик давления масла: выход за диапазон
 P0522 | Engine oil pressure sensor/switch "A" circuit low | Цепь датчика давления масла: низкий уровень
 P0523 | Engine oil pressure sensor/switch "A" circuit high | Цепь датчика давления масла: высокий уровень
 P0524 | Engine oil pressure too low | Слишком низкое давление масла
+P0525 | Cruise control servo control circuit range/performance | Цепь управления сервоприводом круиз-контроля: нарушение диапазона/характеристики
+P0526 | Fan speed sensor circuit | Цепь датчика частоты вращения вентилятора
+P0527 | Fan speed sensor circuit range/performance | Датчик частоты вращения вентилятора: нарушение диапазона/характеристики
+P0528 | Fan speed sensor circuit no signal | Цепь датчика частоты вращения вентилятора: нет сигнала
+P0529 | Fan speed sensor circuit intermittent | Цепь датчика частоты вращения вентилятора: нестабильный сигнал
 P0530 | A/C refrigerant pressure sensor "A" circuit | Цепь датчика давления хладагента кондиционера
+P0531 | A/C refrigerant pressure sensor "A" circuit range/performance | Датчик давления хладагента: нарушение диапазона/характеристики
 P0532 | A/C refrigerant pressure sensor "A" circuit low | Цепь датчика давления хладагента: низкий уровень
 P0533 | A/C refrigerant pressure sensor "A" circuit high | Цепь датчика давления хладагента: высокий уровень
+P0534 | Air conditioner refrigerant charge loss | Утечка хладагента кондиционера
+P0535 | A/C evaporator temperature sensor circuit | Цепь датчика температуры испарителя кондиционера
+P0536 | A/C evaporator temperature sensor circuit range/performance | Датчик температуры испарителя кондиционера: нарушение диапазона/характеристики
+P0537 | A/C evaporator temperature sensor circuit low | Цепь датчика температуры испарителя кондиционера: низкий уровень сигнала
+P0538 | A/C evaporator temperature sensor circuit high | Цепь датчика температуры испарителя кондиционера: высокий уровень сигнала
+P0539 | A/C evaporator temperature sensor circuit intermittent | Цепь датчика температуры испарителя кондиционера: нестабильный сигнал
+P0540 | Intake air heater "A" circuit | Цепь подогревателя впускного воздуха "A"
+P0541 | Intake air heater "A" circuit low | Цепь подогревателя впускного воздуха "A": низкий уровень
+P0542 | Intake air heater "A" circuit high | Цепь подогревателя впускного воздуха "A": высокий уровень
+P0543 | Intake air heater "A" circuit open | Цепь подогревателя впускного воздуха "A": обрыв
+P0544 | Exhaust gas temperature sensor circuit (bank 1 sensor 1) | Цепь датчика температуры отработавших газов (банк 1, датчик 1)
+P0545 | Exhaust gas temperature sensor circuit low (bank 1 sensor 1) | Цепь датчика температуры отработавших газов: низкий уровень сигнала (банк 1, датчик 1)
+P0546 | Exhaust gas temperature sensor circuit high (bank 1 sensor 1) | Цепь датчика температуры отработавших газов: высокий уровень сигнала (банк 1, датчик 1)
+P0547 | Exhaust gas temperature sensor circuit (bank 2 sensor 1) | Цепь датчика температуры отработавших газов (банк 2, датчик 1)
+P0548 | Exhaust gas temperature sensor circuit low (bank 2 sensor 1) | Цепь датчика температуры отработавших газов: низкий уровень сигнала (банк 2, датчик 1)
+P0549 | Exhaust gas temperature sensor circuit high (bank 2 sensor 1) | Цепь датчика температуры отработавших газов: высокий уровень сигнала (банк 2, датчик 1)
+P0550 | Power steering pressure sensor/switch circuit | Цепь датчика/выключателя давления гидроусилителя руля
+P0551 | Power steering pressure sensor/switch circuit range/performance | Датчик/выключатель давления гидроусилителя руля: нарушение диапазона/характеристики
+P0552 | Power steering pressure sensor/switch circuit low input | Цепь датчика/выключателя давления гидроусилителя руля: низкий уровень сигнала
+P0553 | Power steering pressure sensor/switch circuit high input | Цепь датчика/выключателя давления гидроусилителя руля: высокий уровень сигнала
+P0554 | Power steering pressure sensor/switch circuit intermittent | Цепь датчика/выключателя давления гидроусилителя руля: нестабильный сигнал
+P0555 | Brake booster pressure sensor circuit | Цепь датчика давления усилителя тормозов
+P0556 | Brake booster pressure sensor circuit range/performance | Датчик давления усилителя тормозов: нарушение диапазона/характеристики
+P0557 | Brake booster pressure sensor circuit low input | Цепь датчика давления усилителя тормозов: низкий уровень сигнала
+P0558 | Brake booster pressure sensor circuit high input | Цепь датчика давления усилителя тормозов: высокий уровень сигнала
+P0559 | Brake booster pressure sensor circuit intermittent | Цепь датчика давления усилителя тормозов: нестабильный сигнал
 P0560 | System voltage | Напряжение бортовой сети
 P0561 | System voltage unstable | Нестабильное напряжение бортовой сети
 P0562 | System voltage low | Пониженное напряжение бортовой сети
 P0563 | System voltage high | Повышенное напряжение бортовой сети
+P0564 | Cruise control multi-function input "A" circuit | Цепь многофункционального входа круиз-контроля "A"
+P0565 | Cruise control on signal | Сигнал включения круиз-контроля
+P0566 | Cruise control off signal | Сигнал выключения круиз-контроля
+P0567 | Cruise control resume signal | Сигнал возобновления круиз-контроля
+P0568 | Cruise control set signal | Сигнал установки скорости круиз-контроля
+P0569 | Cruise control coast signal | Сигнал замедления (накат) круиз-контроля
+P0570 | Cruise control accelerate signal | Сигнал ускорения круиз-контроля
 P0571 | Brake switch "A" circuit | Цепь выключателя тормоза "A"
 P0572 | Brake switch "A" circuit low | Цепь выключателя тормоза "A": низкий уровень
 P0573 | Brake switch "A" circuit high | Цепь выключателя тормоза "A": высокий уровень
+P0574 | Cruise control system - vehicle speed too high | Круиз-контроль: слишком высокая скорость автомобиля
+P0575 | Cruise control input circuit | Входная цепь круиз-контроля
+P0576 | Cruise control input circuit low | Входная цепь круиз-контроля: низкий уровень
+P0577 | Cruise control input circuit high | Входная цепь круиз-контроля: высокий уровень
+P0578 | Cruise control multi-function input "A" circuit stuck | Многофункциональный вход круиз-контроля "A": залипание
+P0579 | Cruise control multi-function input "A" circuit range/performance | Цепь многофункционального входа круиз-контроля "A": нарушение диапазона/характеристики
+P0580 | Cruise control multi-function input "A" circuit low | Цепь многофункционального входа круиз-контроля "A": низкий уровень
+P0581 | Cruise control multi-function input "A" circuit high | Цепь многофункционального входа круиз-контроля "A": высокий уровень
+P0582 | Cruise control vacuum control circuit / open | Цепь управления вакуумным клапаном круиз-контроля / обрыв
+P0583 | Cruise control vacuum control circuit low | Цепь управления вакуумным клапаном круиз-контроля: низкий уровень
+P0584 | Cruise control vacuum control circuit high | Цепь управления вакуумным клапаном круиз-контроля: высокий уровень
+P0585 | Cruise control multi-function input "A"/"B" correlation | Рассогласование многофункциональных входов круиз-контроля "A"/"B"
+P0586 | Cruise control vent control circuit / open | Цепь управления клапаном сброса круиз-контроля / обрыв
+P0587 | Cruise control vent control circuit low | Цепь управления клапаном сброса круиз-контроля: низкий уровень
+P0588 | Cruise control vent control circuit high | Цепь управления клапаном сброса круиз-контроля: высокий уровень
+P0589 | Cruise control multi-function input "B" circuit | Цепь многофункционального входа круиз-контроля "B"
+P0590 | Cruise control multi-function input "B" circuit stuck | Многофункциональный вход круиз-контроля "B": залипание
+P0591 | Cruise control multi-function input "B" circuit range/performance | Цепь многофункционального входа круиз-контроля "B": нарушение диапазона/характеристики
+P0592 | Cruise control multi-function input "B" circuit low | Цепь многофункционального входа круиз-контроля "B": низкий уровень
+P0593 | Cruise control multi-function input "B" circuit high | Цепь многофункционального входа круиз-контроля "B": высокий уровень
+P0594 | Cruise control servo control circuit / open | Цепь управления сервоприводом круиз-контроля / обрыв
+P0595 | Cruise control servo control circuit low | Цепь управления сервоприводом круиз-контроля: низкий уровень
+P0596 | Cruise control servo control circuit high | Цепь управления сервоприводом круиз-контроля: высокий уровень
+P0597 | Thermostat heater control circuit / open | Цепь управления подогревом термостата / обрыв
+P0598 | Thermostat heater control circuit low | Цепь управления подогревом термостата: низкий уровень
+P0599 | Thermostat heater control circuit high | Цепь управления подогревом термостата: высокий уровень
 P0600 | Serial communication link | Последовательный канал связи
 P0601 | Internal control module memory checksum error | Ошибка контрольной суммы памяти блока управления (ПЗУ)
 P0602 | Control module programming error | Ошибка программирования блока управления
@@ -312,45 +603,397 @@ P0605 | Internal control module read only memory (ROM) error | Ошибка ПЗ
 P0606 | Control module processor | Неисправность процессора блока управления
 P0607 | Control module performance | Нарушение работы блока управления
 P0608 | Control module VSS output "A" | Выход сигнала скорости "A" блока управления
+P0609 | Control module VSS output "B" | Выход сигнала скорости "B" блока управления
 P0610 | Control module vehicle options error | Ошибка конфигурации комплектации в блоке управления
+P0611 | Fuel injector control module performance | Блок управления форсунками: нарушение работы
+P0612 | Fuel injector control module relay control | Управление реле блока управления форсунками
+P0613 | TCM processor | Неисправность процессора блока управления трансмиссией
+P0614 | ECM / TCM incompatible | Блоки управления двигателем и трансмиссией несовместимы
 P0615 | Starter relay circuit | Цепь реле стартера
 P0616 | Starter relay circuit low | Цепь реле стартера: низкий уровень
 P0617 | Starter relay circuit high | Цепь реле стартера: высокий уровень
+P0618 | Alternative fuel control module KAM error | Ошибка памяти KAM блока управления альтернативным топливом
+P0619 | Alternative fuel control module RAM/ROM error | Ошибка ОЗУ/ПЗУ блока управления альтернативным топливом
 P0620 | Generator control circuit | Цепь управления генератором
+P0621 | Generator lamp/L terminal circuit | Цепь лампы генератора (вывод L)
+P0622 | Generator field/F terminal circuit | Цепь обмотки возбуждения генератора (вывод F)
+P0623 | Generator lamp control circuit | Цепь управления лампой генератора
+P0624 | Fuel cap lamp control circuit | Цепь управления лампой пробки топливного бака
+P0625 | Generator field/F terminal circuit low | Цепь обмотки возбуждения генератора (вывод F): низкий уровень
+P0626 | Generator field/F terminal circuit high | Цепь обмотки возбуждения генератора (вывод F): высокий уровень
 P0627 | Fuel pump "A" control circuit / open | Цепь управления топливным насосом (реле) / обрыв
 P0628 | Fuel pump "A" control circuit low | Цепь управления топливным насосом: низкий уровень
 P0629 | Fuel pump "A" control circuit high | Цепь управления топливным насосом: высокий уровень
 P0630 | VIN not programmed or incompatible - ECM/PCM | VIN не записан или не совпадает (блок управления двигателем)
+P0631 | VIN not programmed or incompatible - TCM | VIN не записан или не совпадает (блок управления трансмиссией)
+P0632 | Odometer not programmed - ECM/PCM | Пробег не записан в блок управления двигателем
+P0633 | Immobilizer key not programmed - ECM/PCM | Ключ иммобилайзера не прописан в блоке управления двигателем
+P0634 | PCM/ECM/TCM internal temperature too high | Слишком высокая внутренняя температура блока управления
+P0635 | Power steering control circuit | Цепь управления усилителем руля
+P0636 | Power steering control circuit low | Цепь управления усилителем руля: низкий уровень
+P0637 | Power steering control circuit high | Цепь управления усилителем руля: высокий уровень
+P0638 | Throttle actuator control range/performance (bank 1) | Привод дроссельной заслонки: нарушение диапазона/характеристики (банк 1)
+P0639 | Throttle actuator control range/performance (bank 2) | Привод дроссельной заслонки: нарушение диапазона/характеристики (банк 2)
+P0640 | Intake air heater control circuit | Цепь управления подогревателем впускного воздуха
 P0641 | Sensor reference voltage "A" circuit / open | Цепь опорного напряжения датчиков "A" / обрыв
+P0642 | Sensor reference voltage "A" circuit low | Цепь опорного напряжения датчиков "A": низкий уровень
+P0643 | Sensor reference voltage "A" circuit high | Цепь опорного напряжения датчиков "A": высокий уровень
+P0644 | Driver display serial communication circuit | Цепь последовательной связи с дисплеем водителя
 P0645 | A/C clutch relay control circuit | Цепь управления реле муфты кондиционера
 P0646 | A/C clutch relay control circuit low | Цепь реле муфты кондиционера: низкий уровень
 P0647 | A/C clutch relay control circuit high | Цепь реле муфты кондиционера: высокий уровень
+P0648 | Immobilizer lamp control circuit | Цепь управления лампой иммобилайзера
+P0649 | Speed control lamp control circuit | Цепь управления лампой круиз-контроля
 P0650 | Malfunction indicator lamp (MIL) control circuit | Цепь управления лампой неисправности (MIL / Check Engine)
+P0651 | Sensor reference voltage "B" circuit / open | Цепь опорного напряжения датчиков "B" / обрыв
+P0652 | Sensor reference voltage "B" circuit low | Цепь опорного напряжения датчиков "B": низкий уровень
+P0653 | Sensor reference voltage "B" circuit high | Цепь опорного напряжения датчиков "B": высокий уровень
 P0654 | Engine RPM output circuit | Выходная цепь сигнала оборотов (тахометр)
+P0655 | Engine hot lamp output control circuit | Цепь управления лампой перегрева двигателя
+P0656 | Fuel level output circuit | Выходная цепь сигнала уровня топлива
+P0657 | Actuator supply voltage "A" circuit / open | Цепь питания исполнительных механизмов "A" / обрыв
+P0658 | Actuator supply voltage "A" circuit low | Цепь питания исполнительных механизмов "A": низкий уровень
+P0659 | Actuator supply voltage "A" circuit high | Цепь питания исполнительных механизмов "A": высокий уровень
+P0660 | Intake manifold tuning valve control circuit / open (bank 1) | Цепь управления клапаном изменения геометрии впускного коллектора / обрыв (банк 1)
+P0661 | Intake manifold tuning valve control circuit low (bank 1) | Цепь управления клапаном изменения геометрии впускного коллектора: низкий уровень (банк 1)
+P0662 | Intake manifold tuning valve control circuit high (bank 1) | Цепь управления клапаном изменения геометрии впускного коллектора: высокий уровень (банк 1)
+P0663 | Intake manifold tuning valve control circuit / open (bank 2) | Цепь управления клапаном изменения геометрии впускного коллектора / обрыв (банк 2)
+P0664 | Intake manifold tuning valve control circuit low (bank 2) | Цепь управления клапаном изменения геометрии впускного коллектора: низкий уровень (банк 2)
+P0665 | Intake manifold tuning valve control circuit high (bank 2) | Цепь управления клапаном изменения геометрии впускного коллектора: высокий уровень (банк 2)
+P0666 | PCM/ECM/TCM internal temperature sensor circuit | Цепь внутреннего датчика температуры блока управления
+P0667 | PCM/ECM/TCM internal temperature sensor range/performance | Внутренний датчик температуры блока управления: нарушение диапазона/характеристики
+P0668 | PCM/ECM/TCM internal temperature sensor circuit low | Цепь внутреннего датчика температуры блока управления: низкий уровень сигнала
+P0669 | PCM/ECM/TCM internal temperature sensor circuit high | Цепь внутреннего датчика температуры блока управления: высокий уровень сигнала
 P0670 | Glow plug control module circuit | Цепь блока управления свечами накаливания
+P0671 | Cylinder 1 glow plug circuit | Цепь свечи накаливания цилиндра 1
+P0672 | Cylinder 2 glow plug circuit | Цепь свечи накаливания цилиндра 2
+P0673 | Cylinder 3 glow plug circuit | Цепь свечи накаливания цилиндра 3
+P0674 | Cylinder 4 glow plug circuit | Цепь свечи накаливания цилиндра 4
+P0675 | Cylinder 5 glow plug circuit | Цепь свечи накаливания цилиндра 5
+P0676 | Cylinder 6 glow plug circuit | Цепь свечи накаливания цилиндра 6
+P0677 | Cylinder 7 glow plug circuit | Цепь свечи накаливания цилиндра 7
+P0678 | Cylinder 8 glow plug circuit | Цепь свечи накаливания цилиндра 8
+P0679 | Cylinder 9 glow plug circuit | Цепь свечи накаливания цилиндра 9
+P0680 | Cylinder 10 glow plug circuit | Цепь свечи накаливания цилиндра 10
+P0681 | Cylinder 11 glow plug circuit | Цепь свечи накаливания цилиндра 11
+P0682 | Cylinder 12 glow plug circuit | Цепь свечи накаливания цилиндра 12
+P0683 | Glow plug control module to PCM communication circuit | Цепь связи блока управления свечами накаливания с блоком управления двигателем
+P0684 | Glow plug control module to PCM communication circuit range/performance | Цепь связи блока управления свечами накаливания с блоком управления двигателем: нарушение диапазона/характеристики
 P0685 | ECM/PCM power relay control circuit / open | Цепь управления главным реле / обрыв
 P0686 | ECM/PCM power relay control circuit low | Цепь управления главным реле: низкий уровень
 P0687 | ECM/PCM power relay control circuit high | Цепь управления главным реле: высокий уровень
 P0688 | ECM/PCM power relay sense circuit / open | Цепь контроля главного реле / обрыв
+P0689 | ECM/PCM power relay sense circuit low | Цепь контроля главного реле: низкий уровень
 P0690 | ECM/PCM power relay sense circuit high | Цепь контроля главного реле: высокий уровень
+P0691 | Fan 1 control circuit low | Цепь управления вентилятором 1: низкий уровень
+P0692 | Fan 1 control circuit high | Цепь управления вентилятором 1: высокий уровень
+P0693 | Fan 2 control circuit low | Цепь управления вентилятором 2: низкий уровень
+P0694 | Fan 2 control circuit high | Цепь управления вентилятором 2: высокий уровень
+P0695 | Fan 3 control circuit low | Цепь управления вентилятором 3: низкий уровень
+P0696 | Fan 3 control circuit high | Цепь управления вентилятором 3: высокий уровень
+P0697 | Sensor reference voltage "C" circuit / open | Цепь опорного напряжения датчиков "C" / обрыв
+P0698 | Sensor reference voltage "C" circuit low | Цепь опорного напряжения датчиков "C": низкий уровень
+P0699 | Sensor reference voltage "C" circuit high | Цепь опорного напряжения датчиков "C": высокий уровень
 P0700 | Transmission control system (MIL request) | Система управления трансмиссией (запрос лампы MIL)
+P0701 | Transmission control system range/performance | Система управления трансмиссией: нарушение диапазона/характеристики
+P0702 | Transmission control system electrical | Система управления трансмиссией: электрическая неисправность
+P0703 | Brake switch "B" circuit | Цепь выключателя тормоза "B"
+P0704 | Clutch switch input circuit malfunction | Неисправность входной цепи выключателя сцепления
 P0705 | Transmission range sensor "A" circuit (PRNDL input) | Цепь датчика положения селектора (PRNDL)
+P0706 | Transmission range sensor "A" circuit range/performance | Датчик положения селектора "A": нарушение диапазона/характеристики
+P0707 | Transmission range sensor "A" circuit low | Цепь датчика положения селектора "A": низкий уровень сигнала
+P0708 | Transmission range sensor "A" circuit high | Цепь датчика положения селектора "A": высокий уровень сигнала
+P0709 | Transmission range sensor "A" circuit intermittent | Цепь датчика положения селектора "A": нестабильный сигнал
 P0710 | Transmission fluid temperature sensor "A" circuit | Цепь датчика температуры жидкости трансмиссии
+P0711 | Transmission fluid temperature sensor "A" circuit range/performance | Датчик температуры жидкости трансмиссии "A": нарушение диапазона/характеристики
+P0712 | Transmission fluid temperature sensor "A" circuit low | Цепь датчика температуры жидкости трансмиссии "A": низкий уровень сигнала
+P0713 | Transmission fluid temperature sensor "A" circuit high | Цепь датчика температуры жидкости трансмиссии "A": высокий уровень сигнала
+P0714 | Transmission fluid temperature sensor "A" circuit intermittent | Цепь датчика температуры жидкости трансмиссии "A": нестабильный сигнал
 P0715 | Input/turbine speed sensor "A" circuit | Цепь датчика скорости входного вала / турбины
+P0716 | Input/turbine speed sensor "A" circuit range/performance | Датчик скорости входного вала / турбины "A": нарушение диапазона/характеристики
+P0717 | Input/turbine speed sensor "A" circuit no signal | Цепь датчика скорости входного вала / турбины "A": нет сигнала
+P0718 | Input/turbine speed sensor "A" circuit intermittent | Цепь датчика скорости входного вала / турбины "A": нестабильный сигнал
+P0719 | Brake switch "B" circuit low | Цепь выключателя тормоза "B": низкий уровень
 P0720 | Output speed sensor circuit | Цепь датчика скорости выходного вала
+P0721 | Output speed sensor circuit range/performance | Датчик скорости выходного вала: нарушение диапазона/характеристики
+P0722 | Output speed sensor circuit no signal | Цепь датчика скорости выходного вала: нет сигнала
+P0723 | Output speed sensor circuit intermittent | Цепь датчика скорости выходного вала: нестабильный сигнал
+P0724 | Brake switch "B" circuit high | Цепь выключателя тормоза "B": высокий уровень
+P0725 | Engine speed input circuit | Входная цепь сигнала частоты вращения двигателя
+P0726 | Engine speed input circuit range/performance | Входной сигнал частоты вращения двигателя: нарушение диапазона/характеристики
+P0727 | Engine speed input circuit no signal | Входная цепь сигнала частоты вращения двигателя: нет сигнала
+P0728 | Engine speed input circuit intermittent | Входная цепь сигнала частоты вращения двигателя: нестабильный сигнал
+P0729 | Gear 6 incorrect ratio | Неверное передаточное отношение 6-й передачи
 P0730 | Incorrect gear ratio | Неверное передаточное отношение
 P0731 | Gear 1 incorrect ratio | Неверное передаточное отношение 1-й передачи
 P0732 | Gear 2 incorrect ratio | Неверное передаточное отношение 2-й передачи
 P0733 | Gear 3 incorrect ratio | Неверное передаточное отношение 3-й передачи
 P0734 | Gear 4 incorrect ratio | Неверное передаточное отношение 4-й передачи
 P0735 | Gear 5 incorrect ratio | Неверное передаточное отношение 5-й передачи
+P0736 | Reverse incorrect ratio | Неверное передаточное отношение передачи заднего хода
+P0737 | TCM engine speed output circuit | Выходная цепь сигнала оборотов двигателя блока управления трансмиссией
+P0738 | TCM engine speed output circuit low | Выходная цепь сигнала оборотов двигателя блока управления трансмиссией: низкий уровень
+P0739 | TCM engine speed output circuit high | Выходная цепь сигнала оборотов двигателя блока управления трансмиссией: высокий уровень
 P0740 | Torque converter clutch solenoid circuit / open | Цепь клапана блокировки гидротрансформатора / обрыв
 P0741 | Torque converter clutch solenoid circuit performance / stuck off | Клапан блокировки гидротрансформатора: не включается
+P0742 | Torque converter clutch solenoid circuit stuck on | Клапан блокировки гидротрансформатора: залипание во включённом положении
+P0743 | Torque converter clutch solenoid circuit electrical | Цепь клапана блокировки гидротрансформатора: электрическая неисправность
+P0744 | Torque converter clutch solenoid circuit intermittent | Цепь клапана блокировки гидротрансформатора: периодическая неисправность
+P0745 | Pressure control solenoid "A" | Соленоид регулирования давления "A"
+P0746 | Pressure control solenoid "A" performance / stuck off | Соленоид регулирования давления "A": нарушение работы / залипание в выключенном положении
+P0747 | Pressure control solenoid "A" stuck on | Соленоид регулирования давления "A": залипание во включённом положении
+P0748 | Pressure control solenoid "A" electrical | Соленоид регулирования давления "A": электрическая неисправность
+P0749 | Pressure control solenoid "A" intermittent | Соленоид регулирования давления "A": периодическая неисправность
 P0750 | Shift solenoid "A" | Электромагнитный клапан переключения "A"
+P0751 | Shift solenoid "A" performance / stuck off | Соленоид переключения "A": нарушение работы / залипание в выключенном положении
+P0752 | Shift solenoid "A" stuck on | Соленоид переключения "A": залипание во включённом положении
+P0753 | Shift solenoid "A" electrical | Соленоид переключения "A": электрическая неисправность
+P0754 | Shift solenoid "A" intermittent | Соленоид переключения "A": периодическая неисправность
 P0755 | Shift solenoid "B" | Электромагнитный клапан переключения "B"
+P0756 | Shift solenoid "B" performance / stuck off | Соленоид переключения "B": нарушение работы / залипание в выключенном положении
+P0757 | Shift solenoid "B" stuck on | Соленоид переключения "B": залипание во включённом положении
+P0758 | Shift solenoid "B" electrical | Соленоид переключения "B": электрическая неисправность
+P0759 | Shift solenoid "B" intermittent | Соленоид переключения "B": периодическая неисправность
 P0760 | Shift solenoid "C" | Электромагнитный клапан переключения "C"
+P0761 | Shift solenoid "C" performance / stuck off | Соленоид переключения "C": нарушение работы / залипание в выключенном положении
+P0762 | Shift solenoid "C" stuck on | Соленоид переключения "C": залипание во включённом положении
+P0763 | Shift solenoid "C" electrical | Соленоид переключения "C": электрическая неисправность
+P0764 | Shift solenoid "C" intermittent | Соленоид переключения "C": периодическая неисправность
 P0765 | Shift solenoid "D" | Электромагнитный клапан переключения "D"
+P0766 | Shift solenoid "D" performance / stuck off | Соленоид переключения "D": нарушение работы / залипание в выключенном положении
+P0767 | Shift solenoid "D" stuck on | Соленоид переключения "D": залипание во включённом положении
+P0768 | Shift solenoid "D" electrical | Соленоид переключения "D": электрическая неисправность
+P0769 | Shift solenoid "D" intermittent | Соленоид переключения "D": периодическая неисправность
+P0770 | Shift solenoid "E" | Соленоид переключения "E"
+P0771 | Shift solenoid "E" performance / stuck off | Соленоид переключения "E": нарушение работы / залипание в выключенном положении
+P0772 | Shift solenoid "E" stuck on | Соленоид переключения "E": залипание во включённом положении
+P0773 | Shift solenoid "E" electrical | Соленоид переключения "E": электрическая неисправность
+P0774 | Shift solenoid "E" intermittent | Соленоид переключения "E": периодическая неисправность
+P0775 | Pressure control solenoid "B" | Соленоид регулирования давления "B"
+P0776 | Pressure control solenoid "B" performance / stuck off | Соленоид регулирования давления "B": нарушение работы / залипание в выключенном положении
+P0777 | Pressure control solenoid "B" stuck on | Соленоид регулирования давления "B": залипание во включённом положении
+P0778 | Pressure control solenoid "B" electrical | Соленоид регулирования давления "B": электрическая неисправность
+P0779 | Pressure control solenoid "B" intermittent | Соленоид регулирования давления "B": периодическая неисправность
 P0780 | Shift error | Ошибка переключения передач
+P0781 | 1-2 shift | Переключение 1-2: неисправность
+P0782 | 2-3 shift | Переключение 2-3: неисправность
+P0783 | 3-4 shift | Переключение 3-4: неисправность
+P0784 | 4-5 shift | Переключение 4-5: неисправность
+P0785 | Shift/timing solenoid | Соленоид переключения/синхронизации
+P0786 | Shift/timing solenoid range/performance | Соленоид переключения/синхронизации: нарушение диапазона/характеристики
+P0787 | Shift/timing solenoid low | Соленоид переключения/синхронизации: низкий уровень
+P0788 | Shift/timing solenoid high | Соленоид переключения/синхронизации: высокий уровень
+P0789 | Shift/timing solenoid intermittent | Соленоид переключения/синхронизации: периодическая неисправность
+P0790 | Normal/performance switch circuit | Цепь переключателя режимов Normal/Performance
+P0791 | Intermediate shaft speed sensor "A" circuit | Цепь датчика скорости промежуточного вала "A"
+P0792 | Intermediate shaft speed sensor "A" circuit range/performance | Датчик скорости промежуточного вала "A": нарушение диапазона/характеристики
+P0793 | Intermediate shaft speed sensor "A" circuit no signal | Цепь датчика скорости промежуточного вала "A": нет сигнала
+P0794 | Intermediate shaft speed sensor "A" circuit intermittent | Цепь датчика скорости промежуточного вала "A": нестабильный сигнал
+P0795 | Pressure control solenoid "C" | Соленоид регулирования давления "C"
+P0796 | Pressure control solenoid "C" performance / stuck off | Соленоид регулирования давления "C": нарушение работы / залипание в выключенном положении
+P0797 | Pressure control solenoid "C" stuck on | Соленоид регулирования давления "C": залипание во включённом положении
+P0798 | Pressure control solenoid "C" electrical | Соленоид регулирования давления "C": электрическая неисправность
+P0799 | Pressure control solenoid "C" intermittent | Соленоид регулирования давления "C": периодическая неисправность
+P0800 | Transfer case control system (MIL request) | Система управления раздаточной коробкой (запрос лампы MIL)
+P0801 | Reverse inhibit control circuit | Цепь управления блокировкой включения заднего хода
+P0802 | Transmission control system MIL request circuit / open | Цепь запроса лампы MIL от системы управления трансмиссией / обрыв
+P0803 | 1-4 upshift (skip shift) solenoid control circuit | Цепь управления соленоидом переключения 1-4 (пропуск передач)
+P0804 | 1-4 upshift (skip shift) lamp control circuit | Цепь управления лампой переключения 1-4 (пропуск передач)
+P0805 | Clutch position sensor circuit | Цепь датчика положения сцепления
+P0806 | Clutch position sensor circuit range/performance | Датчик положения сцепления: нарушение диапазона/характеристики
+P0807 | Clutch position sensor circuit low | Цепь датчика положения сцепления: низкий уровень сигнала
+P0808 | Clutch position sensor circuit high | Цепь датчика положения сцепления: высокий уровень сигнала
+P0809 | Clutch position sensor circuit intermittent | Цепь датчика положения сцепления: нестабильный сигнал
+P0810 | Clutch position control error | Ошибка управления положением сцепления
+P0811 | Excessive clutch slippage | Чрезмерное проскальзывание сцепления
+P0812 | Reverse input circuit | Входная цепь сигнала заднего хода
+P0813 | Reverse output circuit | Выходная цепь сигнала заднего хода
+P0814 | Transmission range display circuit | Цепь индикатора положения селектора
+P0815 | Upshift switch circuit | Цепь выключателя переключения на повышенную передачу
+P0816 | Downshift switch circuit | Цепь выключателя переключения на пониженную передачу
+P0817 | Starter disable circuit | Цепь блокировки стартера
+P0818 | Driveline disconnect switch input circuit | Входная цепь выключателя отключения привода
+P0819 | Up and down shift switch to transmission range correlation | Рассогласование выключателя переключения вверх/вниз и положения селектора
+P0820 | Gear lever X-Y position sensor circuit | Цепь датчика положения рычага переключения по осям X-Y
+P0821 | Gear lever X position circuit | Цепь положения рычага переключения по оси X
+P0822 | Gear lever Y position circuit | Цепь положения рычага переключения по оси Y
+P0823 | Gear lever X position circuit intermittent | Цепь положения рычага переключения по оси X: нестабильный сигнал
+P0824 | Gear lever Y position circuit intermittent | Цепь положения рычага переключения по оси Y: нестабильный сигнал
+P0825 | Gear lever push-pull switch (shift anticipate) | Выключатель push-pull рычага переключения (упреждение переключения)
+P0826 | Up and down shift switch circuit | Цепь выключателя переключения вверх/вниз
+P0827 | Up and down shift switch circuit low | Цепь выключателя переключения вверх/вниз: низкий уровень
+P0828 | Up and down shift switch circuit high | Цепь выключателя переключения вверх/вниз: высокий уровень
+P0829 | 5-6 shift | Переключение 5-6: неисправность
+P0830 | Clutch pedal switch "A" circuit | Цепь выключателя педали сцепления "A"
+P0831 | Clutch pedal switch "A" circuit low | Цепь выключателя педали сцепления "A": низкий уровень
+P0832 | Clutch pedal switch "A" circuit high | Цепь выключателя педали сцепления "A": высокий уровень
+P0833 | Clutch pedal switch "B" circuit | Цепь выключателя педали сцепления "B"
+P0834 | Clutch pedal switch "B" circuit low | Цепь выключателя педали сцепления "B": низкий уровень
+P0835 | Clutch pedal switch "B" circuit high | Цепь выключателя педали сцепления "B": высокий уровень
+P0836 | Four wheel drive (4WD) switch circuit | Цепь выключателя полного привода (4WD)
+P0837 | Four wheel drive (4WD) switch circuit range/performance | Выключатель полного привода (4WD): нарушение диапазона/характеристики
+P0838 | Four wheel drive (4WD) switch circuit low | Цепь выключателя полного привода (4WD): низкий уровень
+P0839 | Four wheel drive (4WD) switch circuit high | Цепь выключателя полного привода (4WD): высокий уровень
+P0840 | Transmission fluid pressure sensor/switch "A" circuit | Цепь датчика/выключателя давления жидкости трансмиссии "A"
+P0841 | Transmission fluid pressure sensor/switch "A" circuit range/performance | Датчик/выключатель давления жидкости трансмиссии "A": нарушение диапазона/характеристики
+P0842 | Transmission fluid pressure sensor/switch "A" circuit low | Цепь датчика/выключателя давления жидкости трансмиссии "A": низкий уровень сигнала
+P0843 | Transmission fluid pressure sensor/switch "A" circuit high | Цепь датчика/выключателя давления жидкости трансмиссии "A": высокий уровень сигнала
+P0844 | Transmission fluid pressure sensor/switch "A" circuit intermittent | Цепь датчика/выключателя давления жидкости трансмиссии "A": нестабильный сигнал
+P0845 | Transmission fluid pressure sensor/switch "B" circuit | Цепь датчика/выключателя давления жидкости трансмиссии "B"
+P0846 | Transmission fluid pressure sensor/switch "B" circuit range/performance | Датчик/выключатель давления жидкости трансмиссии "B": нарушение диапазона/характеристики
+P0847 | Transmission fluid pressure sensor/switch "B" circuit low | Цепь датчика/выключателя давления жидкости трансмиссии "B": низкий уровень сигнала
+P0848 | Transmission fluid pressure sensor/switch "B" circuit high | Цепь датчика/выключателя давления жидкости трансмиссии "B": высокий уровень сигнала
+P0849 | Transmission fluid pressure sensor/switch "B" circuit intermittent | Цепь датчика/выключателя давления жидкости трансмиссии "B": нестабильный сигнал
+P0850 | Park/neutral switch input circuit | Входная цепь выключателя положения P/N
+P0851 | Park/neutral switch input circuit low | Входная цепь выключателя положения P/N: низкий уровень
+P0852 | Park/neutral switch input circuit high | Входная цепь выключателя положения P/N: высокий уровень
+P0853 | Drive switch input circuit | Входная цепь выключателя положения D
+P0854 | Drive switch input circuit low | Входная цепь выключателя положения D: низкий уровень
+P0855 | Drive switch input circuit high | Входная цепь выключателя положения D: высокий уровень
+P0856 | Traction control input signal | Входной сигнал противобуксовочной системы
+P0857 | Traction control input signal range/performance | Входной сигнал противобуксовочной системы: нарушение диапазона/характеристики
+P0858 | Traction control input signal low | Входной сигнал противобуксовочной системы: низкий уровень
+P0859 | Traction control input signal high | Входной сигнал противобуксовочной системы: высокий уровень
+P0860 | Gear shift module communication circuit | Цепь связи с модулем переключения передач
+P0861 | Gear shift module communication circuit low | Цепь связи с модулем переключения передач: низкий уровень
+P0862 | Gear shift module communication circuit high | Цепь связи с модулем переключения передач: высокий уровень
+P0863 | TCM communication circuit | Цепь связи с блоком управления трансмиссией
+P0864 | TCM communication circuit range/performance | Цепь связи с блоком управления трансмиссией: нарушение диапазона/характеристики
+P0865 | TCM communication circuit low | Цепь связи с блоком управления трансмиссией: низкий уровень
+P0866 | TCM communication circuit high | Цепь связи с блоком управления трансмиссией: высокий уровень
+P0867 | Transmission fluid pressure | Давление жидкости трансмиссии: неисправность
+P0868 | Transmission fluid pressure low | Низкое давление жидкости трансмиссии
+P0869 | Transmission fluid pressure high | Высокое давление жидкости трансмиссии
+P0870 | Transmission fluid pressure sensor/switch "C" circuit | Цепь датчика/выключателя давления жидкости трансмиссии "C"
+P0871 | Transmission fluid pressure sensor/switch "C" circuit range/performance | Датчик/выключатель давления жидкости трансмиссии "C": нарушение диапазона/характеристики
+P0872 | Transmission fluid pressure sensor/switch "C" circuit low | Цепь датчика/выключателя давления жидкости трансмиссии "C": низкий уровень сигнала
+P0873 | Transmission fluid pressure sensor/switch "C" circuit high | Цепь датчика/выключателя давления жидкости трансмиссии "C": высокий уровень сигнала
+P0874 | Transmission fluid pressure sensor/switch "C" circuit intermittent | Цепь датчика/выключателя давления жидкости трансмиссии "C": нестабильный сигнал
+P0875 | Transmission fluid pressure sensor/switch "D" circuit | Цепь датчика/выключателя давления жидкости трансмиссии "D"
+P0876 | Transmission fluid pressure sensor/switch "D" circuit range/performance | Датчик/выключатель давления жидкости трансмиссии "D": нарушение диапазона/характеристики
+P0877 | Transmission fluid pressure sensor/switch "D" circuit low | Цепь датчика/выключателя давления жидкости трансмиссии "D": низкий уровень сигнала
+P0878 | Transmission fluid pressure sensor/switch "D" circuit high | Цепь датчика/выключателя давления жидкости трансмиссии "D": высокий уровень сигнала
+P0879 | Transmission fluid pressure sensor/switch "D" circuit intermittent | Цепь датчика/выключателя давления жидкости трансмиссии "D": нестабильный сигнал
+P0880 | TCM power input signal | Входной сигнал питания блока управления трансмиссией
+P0881 | TCM power input signal range/performance | Входной сигнал питания блока управления трансмиссией: нарушение диапазона/характеристики
+P0882 | TCM power input signal low | Входной сигнал питания блока управления трансмиссией: низкий уровень
+P0883 | TCM power input signal high | Входной сигнал питания блока управления трансмиссией: высокий уровень
+P0884 | TCM power input signal intermittent | Входной сигнал питания блока управления трансмиссией: нестабильный сигнал
+P0885 | TCM power relay control circuit / open | Цепь управления реле питания блока управления трансмиссией / обрыв
+P0886 | TCM power relay control circuit low | Цепь управления реле питания блока управления трансмиссией: низкий уровень
+P0887 | TCM power relay control circuit high | Цепь управления реле питания блока управления трансмиссией: высокий уровень
+P0888 | TCM power relay sense circuit | Цепь контроля реле питания блока управления трансмиссией
+P0889 | TCM power relay sense circuit range/performance | Цепь контроля реле питания блока управления трансмиссией: нарушение диапазона/характеристики
+P0890 | TCM power relay sense circuit low | Цепь контроля реле питания блока управления трансмиссией: низкий уровень
+P0891 | TCM power relay sense circuit high | Цепь контроля реле питания блока управления трансмиссией: высокий уровень
+P0892 | TCM power relay sense circuit intermittent | Цепь контроля реле питания блока управления трансмиссией: нестабильный сигнал
+P0893 | Multiple gears engaged | Включено несколько передач одновременно
+P0894 | Transmission component slipping | Проскальзывание элемента трансмиссии
+P0895 | Shift time too short | Слишком короткое время переключения
+P0896 | Shift time too long | Слишком большое время переключения
+P0897 | Transmission fluid deteriorated | Ухудшение свойств жидкости трансмиссии
+P0898 | Transmission control system MIL request circuit low | Цепь запроса лампы MIL от системы управления трансмиссией: низкий уровень
+P0899 | Transmission control system MIL request circuit high | Цепь запроса лампы MIL от системы управления трансмиссией: высокий уровень
+P0900 | Clutch actuator circuit / open | Цепь привода сцепления / обрыв
+P0901 | Clutch actuator circuit range/performance | Цепь привода сцепления: нарушение диапазона/характеристики
+P0902 | Clutch actuator circuit low | Цепь привода сцепления: низкий уровень
+P0903 | Clutch actuator circuit high | Цепь привода сцепления: высокий уровень
+P0904 | Gate select position circuit | Цепь положения выбора ряда передач
+P0905 | Gate select position circuit range/performance | Положение выбора ряда передач: нарушение диапазона/характеристики
+P0906 | Gate select position circuit low | Цепь положения выбора ряда передач: низкий уровень сигнала
+P0907 | Gate select position circuit high | Цепь положения выбора ряда передач: высокий уровень сигнала
+P0908 | Gate select position circuit intermittent | Цепь положения выбора ряда передач: нестабильный сигнал
+P0909 | Gate select control error | Ошибка управления выбором ряда передач
+P0910 | Gate select actuator circuit / open | Цепь привода выбора ряда передач / обрыв
+P0911 | Gate select actuator circuit range/performance | Цепь привода выбора ряда передач: нарушение диапазона/характеристики
+P0912 | Gate select actuator circuit low | Цепь привода выбора ряда передач: низкий уровень
+P0913 | Gate select actuator circuit high | Цепь привода выбора ряда передач: высокий уровень
+P0914 | Gear shift position circuit | Цепь положения включения передачи
+P0915 | Gear shift position circuit range/performance | Положение включения передачи: нарушение диапазона/характеристики
+P0916 | Gear shift position circuit low | Цепь положения включения передачи: низкий уровень сигнала
+P0917 | Gear shift position circuit high | Цепь положения включения передачи: высокий уровень сигнала
+P0918 | Gear shift position circuit intermittent | Цепь положения включения передачи: нестабильный сигнал
+P0919 | Gear shift position control error | Ошибка управления положением включения передачи
+P0920 | Gear shift forward actuator circuit / open | Цепь привода переключения передач (вперёд) / обрыв
+P0921 | Gear shift forward actuator circuit range/performance | Цепь привода переключения передач (вперёд): нарушение диапазона/характеристики
+P0922 | Gear shift forward actuator circuit low | Цепь привода переключения передач (вперёд): низкий уровень
+P0923 | Gear shift forward actuator circuit high | Цепь привода переключения передач (вперёд): высокий уровень
+P0924 | Gear shift reverse actuator circuit / open | Цепь привода переключения передач (назад) / обрыв
+P0925 | Gear shift reverse actuator circuit range/performance | Цепь привода переключения передач (назад): нарушение диапазона/характеристики
+P0926 | Gear shift reverse actuator circuit low | Цепь привода переключения передач (назад): низкий уровень
+P0927 | Gear shift reverse actuator circuit high | Цепь привода переключения передач (назад): высокий уровень
+P0928 | Gear shift lock solenoid control circuit / open | Цепь управления соленоидом блокировки переключения / обрыв
+P0929 | Gear shift lock solenoid control circuit range/performance | Цепь управления соленоидом блокировки переключения: нарушение диапазона/характеристики
+P0930 | Gear shift lock solenoid control circuit low | Цепь управления соленоидом блокировки переключения: низкий уровень
+P0931 | Gear shift lock solenoid control circuit high | Цепь управления соленоидом блокировки переключения: высокий уровень
+P0932 | Hydraulic pressure sensor circuit | Цепь датчика давления гидросистемы
+P0933 | Hydraulic pressure sensor range/performance | Датчик давления гидросистемы: нарушение диапазона/характеристики
+P0934 | Hydraulic pressure sensor circuit low | Цепь датчика давления гидросистемы: низкий уровень сигнала
+P0935 | Hydraulic pressure sensor circuit high | Цепь датчика давления гидросистемы: высокий уровень сигнала
+P0936 | Hydraulic pressure sensor circuit intermittent | Цепь датчика давления гидросистемы: нестабильный сигнал
+P0937 | Hydraulic oil temperature sensor circuit | Цепь датчика температуры масла гидросистемы
+P0938 | Hydraulic oil temperature sensor range/performance | Датчик температуры масла гидросистемы: нарушение диапазона/характеристики
+P0939 | Hydraulic oil temperature sensor circuit low | Цепь датчика температуры масла гидросистемы: низкий уровень сигнала
+P0940 | Hydraulic oil temperature sensor circuit high | Цепь датчика температуры масла гидросистемы: высокий уровень сигнала
+P0941 | Hydraulic oil temperature sensor circuit intermittent | Цепь датчика температуры масла гидросистемы: нестабильный сигнал
+P0942 | Hydraulic pressure unit | Гидроагрегат создания давления: неисправность
+P0943 | Hydraulic pressure unit cycling period too short | Гидроагрегат: слишком короткий период цикла
+P0944 | Hydraulic pressure unit loss of pressure | Гидроагрегат: потеря давления
+P0945 | Hydraulic pump relay circuit / open | Цепь реле гидронасоса / обрыв
+P0946 | Hydraulic pump relay circuit range/performance | Цепь реле гидронасоса: нарушение диапазона/характеристики
+P0947 | Hydraulic pump relay circuit low | Цепь реле гидронасоса: низкий уровень
+P0948 | Hydraulic pump relay circuit high | Цепь реле гидронасоса: высокий уровень
+P0949 | Auto shift manual adaptive learning not complete | Ручной режим переключения (Auto Shift Manual): не завершена адаптация
+P0950 | Auto shift manual control circuit | Цепь управления ручным режимом переключения (Auto Shift Manual)
+P0951 | Auto shift manual control circuit range/performance | Цепь управления ручным режимом переключения (Auto Shift Manual): нарушение диапазона/характеристики
+P0952 | Auto shift manual control circuit low | Цепь управления ручным режимом переключения (Auto Shift Manual): низкий уровень
+P0953 | Auto shift manual control circuit high | Цепь управления ручным режимом переключения (Auto Shift Manual): высокий уровень
+P0954 | Auto shift manual control circuit intermittent | Цепь управления ручным режимом переключения (Auto Shift Manual): нестабильный сигнал
+P0955 | Auto shift manual mode circuit | Цепь включения ручного режима переключения (Auto Shift Manual)
+P0956 | Auto shift manual mode circuit range/performance | Цепь включения ручного режима переключения (Auto Shift Manual): нарушение диапазона/характеристики
+P0957 | Auto shift manual mode circuit low | Цепь включения ручного режима переключения (Auto Shift Manual): низкий уровень
+P0958 | Auto shift manual mode circuit high | Цепь включения ручного режима переключения (Auto Shift Manual): высокий уровень
+P0959 | Auto shift manual mode circuit intermittent | Цепь включения ручного режима переключения (Auto Shift Manual): нестабильный сигнал
+P0960 | Pressure control solenoid "A" control circuit / open | Цепь управления соленоидом регулирования давления "A" / обрыв
+P0961 | Pressure control solenoid "A" control circuit range/performance | Цепь управления соленоидом регулирования давления "A": нарушение диапазона/характеристики
+P0962 | Pressure control solenoid "A" control circuit low | Цепь управления соленоидом регулирования давления "A": низкий уровень
+P0963 | Pressure control solenoid "A" control circuit high | Цепь управления соленоидом регулирования давления "A": высокий уровень
+P0964 | Pressure control solenoid "B" control circuit / open | Цепь управления соленоидом регулирования давления "B" / обрыв
+P0965 | Pressure control solenoid "B" control circuit range/performance | Цепь управления соленоидом регулирования давления "B": нарушение диапазона/характеристики
+P0966 | Pressure control solenoid "B" control circuit low | Цепь управления соленоидом регулирования давления "B": низкий уровень
+P0967 | Pressure control solenoid "B" control circuit high | Цепь управления соленоидом регулирования давления "B": высокий уровень
+P0968 | Pressure control solenoid "C" control circuit / open | Цепь управления соленоидом регулирования давления "C" / обрыв
+P0969 | Pressure control solenoid "C" control circuit range/performance | Цепь управления соленоидом регулирования давления "C": нарушение диапазона/характеристики
+P0970 | Pressure control solenoid "C" control circuit low | Цепь управления соленоидом регулирования давления "C": низкий уровень
+P0971 | Pressure control solenoid "C" control circuit high | Цепь управления соленоидом регулирования давления "C": высокий уровень
+P0972 | Shift solenoid "A" control circuit range/performance | Цепь управления соленоидом переключения "A": нарушение диапазона/характеристики
+P0973 | Shift solenoid "A" control circuit low | Цепь управления соленоидом переключения "A": низкий уровень
+P0974 | Shift solenoid "A" control circuit high | Цепь управления соленоидом переключения "A": высокий уровень
+P0975 | Shift solenoid "B" control circuit range/performance | Цепь управления соленоидом переключения "B": нарушение диапазона/характеристики
+P0976 | Shift solenoid "B" control circuit low | Цепь управления соленоидом переключения "B": низкий уровень
+P0977 | Shift solenoid "B" control circuit high | Цепь управления соленоидом переключения "B": высокий уровень
+P0978 | Shift solenoid "C" control circuit range/performance | Цепь управления соленоидом переключения "C": нарушение диапазона/характеристики
+P0979 | Shift solenoid "C" control circuit low | Цепь управления соленоидом переключения "C": низкий уровень
+P0980 | Shift solenoid "C" control circuit high | Цепь управления соленоидом переключения "C": высокий уровень
+P0981 | Shift solenoid "D" control circuit range/performance | Цепь управления соленоидом переключения "D": нарушение диапазона/характеристики
+P0982 | Shift solenoid "D" control circuit low | Цепь управления соленоидом переключения "D": низкий уровень
+P0983 | Shift solenoid "D" control circuit high | Цепь управления соленоидом переключения "D": высокий уровень
+P0984 | Shift solenoid "E" control circuit range/performance | Цепь управления соленоидом переключения "E": нарушение диапазона/характеристики
+P0985 | Shift solenoid "E" control circuit low | Цепь управления соленоидом переключения "E": низкий уровень
+P0986 | Shift solenoid "E" control circuit high | Цепь управления соленоидом переключения "E": высокий уровень
+P0987 | Transmission fluid pressure sensor/switch "E" circuit | Цепь датчика/выключателя давления жидкости трансмиссии "E"
+P0988 | Transmission fluid pressure sensor/switch "E" circuit range/performance | Датчик/выключатель давления жидкости трансмиссии "E": нарушение диапазона/характеристики
+P0989 | Transmission fluid pressure sensor/switch "E" circuit low | Цепь датчика/выключателя давления жидкости трансмиссии "E": низкий уровень сигнала
+P0990 | Transmission fluid pressure sensor/switch "E" circuit high | Цепь датчика/выключателя давления жидкости трансмиссии "E": высокий уровень сигнала
+P0991 | Transmission fluid pressure sensor/switch "E" circuit intermittent | Цепь датчика/выключателя давления жидкости трансмиссии "E": нестабильный сигнал
+P0992 | Transmission fluid pressure sensor/switch "F" circuit | Цепь датчика/выключателя давления жидкости трансмиссии "F"
+P0993 | Transmission fluid pressure sensor/switch "F" circuit range/performance | Датчик/выключатель давления жидкости трансмиссии "F": нарушение диапазона/характеристики
+P0994 | Transmission fluid pressure sensor/switch "F" circuit low | Цепь датчика/выключателя давления жидкости трансмиссии "F": низкий уровень сигнала
+P0995 | Transmission fluid pressure sensor/switch "F" circuit high | Цепь датчика/выключателя давления жидкости трансмиссии "F": высокий уровень сигнала
+P0996 | Transmission fluid pressure sensor/switch "F" circuit intermittent | Цепь датчика/выключателя давления жидкости трансмиссии "F": нестабильный сигнал
+P0997 | Shift solenoid "F" control circuit range/performance | Цепь управления соленоидом переключения "F": нарушение диапазона/характеристики
+P0998 | Shift solenoid "F" control circuit low | Цепь управления соленоидом переключения "F": низкий уровень
+P0999 | Shift solenoid "F" control circuit high | Цепь управления соленоидом переключения "F": высокий уровень
 P0A80 | Replace hybrid battery pack | Требуется замена тяговой батареи гибрида
 P2002 | Diesel particulate filter efficiency below threshold (bank 1) | Эффективность сажевого фильтра ниже порога (банк 1)
 P2096 | Post catalyst fuel trim system too lean (bank 1) | Коррекция после нейтрализатора: смесь слишком бедная (банк 1)

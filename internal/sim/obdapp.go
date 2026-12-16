@@ -18,6 +18,9 @@ type OBDApp struct {
 	// few PIDs and no faults of its own.
 	Minor bool
 	UDS   bool // answer UDS services (CAN units)
+	// OnUDS makes the unit speak OBD on UDS (SAE J1979-2), as cars of
+	// model year 2027 do, and none of the classic OBD services.
+	OnUDS bool
 
 	mu       sync.Mutex
 	session  byte
@@ -203,6 +206,9 @@ func (a *OBDApp) Handle(req []byte, t Transport, functional bool) [][]byte {
 	if len(req) == 0 {
 		return nil
 	}
+	if a.OnUDS {
+		return a.onUDS(req, functional)
+	}
 	s := a.Engine.State()
 	switch req[0] {
 	case 0x01:
@@ -298,6 +304,146 @@ func (a *OBDApp) Handle(req []byte, t Transport, functional bool) [][]byte {
 	return nrc(req[0], 0x11)
 }
 
+// onUDS answers OBD on UDS (SAE J1979-2): 22 F4xx for the PIDs, 22 F8xx
+// for the info types, 19 42 / 19 55 / 19 04 for the codes and the
+// snapshot, 14 FF FF 33 to clear. Classic services get no answer.
+func (a *OBDApp) onUDS(req []byte, functional bool) [][]byte {
+	s := a.Engine.State()
+	refuse := func(code byte) [][]byte {
+		if functional {
+			return nil
+		}
+		return nrc(req[0], code)
+	}
+	switch req[0] {
+	case 0x22:
+		if len(req) < 3 || (len(req)-1)%2 != 0 {
+			return refuse(0x13)
+		}
+		out := []byte{0x62}
+		for i := 1; i+1 < len(req); i += 2 {
+			hi, lo := req[i], req[i+1]
+			var d []byte
+			ok := false
+			switch hi {
+			case 0xF4:
+				d, ok = a.pidData(lo, s)
+			case 0xF8:
+				// The data of 49 xx, with its record count.
+				if ans := a.mode09(lo, TransportCAN); len(ans) == 1 && len(ans[0]) > 2 {
+					d, ok = ans[0][2:], true
+				}
+			default:
+				if !functional && a.UDS {
+					a.mu.Lock()
+					d, ok = a.readDID(uint16(hi)<<8|uint16(lo), s)
+					a.mu.Unlock()
+				}
+			}
+			if ok {
+				out = append(out, hi, lo)
+				out = append(out, d...)
+			}
+		}
+		if len(out) == 1 {
+			return refuse(0x31)
+		}
+		return [][]byte{out}
+	case 0x19:
+		return a.wwhDTC(req, refuse)
+	case 0x14:
+		if len(req) != 4 || req[1] != 0xFF || req[2] != 0xFF || (req[3] != 0x33 && req[3] != 0xFF) {
+			return refuse(0x31)
+		}
+		if !a.Minor {
+			a.Engine.ClearFaults()
+		}
+		return [][]byte{{0x54}}
+	}
+	if !functional && a.UDS {
+		return a.uds(req, s)
+	}
+	return refuse(0x11)
+}
+
+// wwhDTC answers ReadDTCInformation for the emission group 33: 42 (by
+// status mask), 55 (permanent) and 04 (snapshot record 00).
+func (a *OBDApp) wwhDTC(req []byte, refuse func(byte) [][]byte) [][]byte {
+	if len(req) < 3 {
+		return refuse(0x13)
+	}
+	type rec struct {
+		code      [3]byte
+		status    byte
+		permanent bool
+	}
+	var recs []rec
+	if !a.Minor {
+		for _, f := range a.Engine.Faults() {
+			hi, lo, err := dtc.ParseSAE(f.Code)
+			if err != nil {
+				continue
+			}
+			st := byte(0x28) // confirmed, failed since clear
+			if f.Active {
+				st |= 0x83 // failing now and this cycle, lamp on
+			}
+			if f.Pending {
+				st = 0x25 // pending, failing now
+			}
+			recs = append(recs, rec{[3]byte{hi, lo, 0x00}, st, f.Active && !f.Pending})
+		}
+	}
+	switch req[1] {
+	case 0x42:
+		if len(req) < 5 || req[2] != 0x33 {
+			return refuse(0x31)
+		}
+		out := []byte{0x59, 0x42, 0x33, 0xFF, 0xE0, 0x04}
+		for _, r := range recs {
+			if r.status&req[3] != 0 {
+				out = append(out, 0x20, r.code[0], r.code[1], r.code[2], r.status)
+			}
+		}
+		return [][]byte{out}
+	case 0x55:
+		if req[2] != 0x33 {
+			return refuse(0x31)
+		}
+		out := []byte{0x59, 0x55, 0x33, 0xFF, 0x04}
+		for _, r := range recs {
+			if r.permanent {
+				out = append(out, r.code[0], r.code[1], r.code[2], r.status)
+			}
+		}
+		return [][]byte{out}
+	case 0x04:
+		if len(req) < 6 {
+			return refuse(0x13)
+		}
+		ff, ok := a.Engine.FreezeFrame()
+		if !ok {
+			return refuse(0x31)
+		}
+		for _, r := range recs {
+			if r.code[0] != req[2] || r.code[1] != req[3] || r.code[2] != req[4] {
+				continue
+			}
+			pids := []byte{0x04, 0x05, 0x0C, 0x0D}
+			out := []byte{0x59, 0x04, r.code[0], r.code[1], r.code[2], r.status, 0x00, byte(len(pids))}
+			for _, pid := range pids {
+				if d, ok := a.pidData(pid, ff); ok {
+					out = append(out, 0xF4, pid)
+					out = append(out, d...)
+				}
+			}
+			return [][]byte{out}
+		}
+		return refuse(0x31)
+	}
+	return refuse(0x12)
+}
+
 func dtcAnswer(sid byte, codes []string, t Transport) [][]byte {
 	var raw []byte
 	for _, c := range codes {
@@ -327,7 +473,10 @@ func (a *OBDApp) mode09(info byte, t Transport) [][]byte {
 	vin := []byte(a.Engine.VIN)
 	switch info {
 	case 0x00:
-		mask := []byte{0x54, 0x40, 0x00, 0x00} // 02, 04, 06, 0A
+		mask := []byte{0x55, 0x40, 0x00, 0x00} // 02, 04, 06, 08, 0A
+		if a.Minor {
+			mask = []byte{0x00, 0x40, 0x00, 0x00} // 0A
+		}
 		if t == TransportCAN {
 			return [][]byte{append([]byte{0x49, 0x00}, mask...)}
 		}
@@ -354,6 +503,23 @@ func (a *OBDApp) mode09(info byte, t Transport) [][]byte {
 		return out
 	case 0x06:
 		return [][]byte{{0x49, 0x06, 0x01, 0x1A, 0x2B, 0x3C, 0x4D}}
+	case 0x08:
+		// In-use performance: conditions met, ignition cycles, then
+		// completed/conditions for catalyst 1 and 2, O2 sensor 1 and 2,
+		// EGR/VVT, secondary air, EVAP, secondary O2 sensor 1 and 2.
+		vals := []uint16{640, 812, 120, 450, 0, 0, 300, 450, 0, 0, 200, 450, 0, 0, 80, 450, 280, 450, 0, 0}
+		var data []byte
+		for _, v := range vals {
+			data = append(data, byte(v>>8), byte(v))
+		}
+		if t == TransportCAN {
+			return [][]byte{append([]byte{0x49, 0x08, byte(len(vals))}, data...)}
+		}
+		var out [][]byte
+		for i := 0; i < len(data); i += 4 {
+			out = append(out, append([]byte{0x49, 0x08, byte(i/4 + 1)}, data[i:i+4]...))
+		}
+		return out
 	case 0x0A:
 		if t != TransportCAN {
 			return nil
@@ -493,6 +659,10 @@ func (a *OBDApp) readDID(did uint16, s State) ([]byte, bool) {
 	case did >= 0xF400 && did <= 0xF4FF:
 		// ISO 27145 (WWH-OBD) maps OBD PIDs to DIDs F4xx.
 		return a.pidData(byte(did), s)
+	case did == 0xDD01:
+		// A manufacturer identifier (the distance, km) also kept in the
+		// snapshots: read only.
+		return []byte{0x00, 0x01, 0x86, 0xA0}, true
 	}
 	v, ok := a.dids[did]
 	return v, ok
@@ -557,9 +727,45 @@ func (a *OBDApp) readDTCInfo(req []byte) [][]byte {
 			out = append(out, r.status)
 		}
 		return [][]byte{out}
+	case 0x03:
+		out := []byte{0x59, 0x03}
+		for _, r := range recs {
+			out = append(out, r.code...)
+			out = append(out, 0x01)
+		}
+		return [][]byte{out}
+	case 0x04, 0x06:
+		if len(req) < 6 {
+			return nrc(0x19, 0x13)
+		}
+		for _, r := range recs {
+			if string(r.code) != string(req[2:5]) {
+				continue
+			}
+			if req[5] != 0x01 && req[5] != 0xFF {
+				return nrc(0x19, 0x31)
+			}
+			out := []byte{0x59, req[1], r.code[0], r.code[1], r.code[2], r.status}
+			if req[1] == 0x04 {
+				return [][]byte{append(out, engineSnapshot...)}
+			}
+			// Records 01 (seen 3 times) and 02 (40 drives ago).
+			return [][]byte{append(out, 0x01, 0x03, 0x02, 0x28)}
+		}
+		return nrc(0x19, 0x31)
 	}
 	return nrc(0x19, 0x12)
 }
+
+// engineSnapshot is what the simulated engine stored when it set a code
+// (record 01, four identifiers): engine speed 2240 rpm, a manufacturer
+// identifier DD01 whose length only a reading of it tells, coolant 87 °C
+// and supply voltage 13.9 V.
+var engineSnapshot = []byte{0x01, 0x04,
+	0xF4, 0x0C, 0x23, 0x00,
+	0xDD, 0x01, 0x00, 0x01, 0x86, 0xA0,
+	0xF4, 0x05, 0x7F,
+	0xF4, 0x42, 0x36, 0x4C}
 
 // mode06 answers on-board monitoring test results in the CAN format: the
 // oxygen sensors and their heaters, the catalyst (failing with P0420)

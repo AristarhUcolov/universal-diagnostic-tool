@@ -40,7 +40,11 @@ type KWPNode struct {
 	// LenByteFrom: answers with at least this many data bytes use the
 	// separate length byte (0 = only when longer than 63 bytes).
 	LenByteFrom int
-	P2          time.Duration
+	// StrictLenByte ignores requests that carry the length in the format
+	// byte (except StartCommunication), as a unit with key byte 1 0xEA
+	// (separate length byte only) may.
+	StrictLenByte bool
+	P2            time.Duration
 
 	in    chan kEvent
 	buf   []byte
@@ -132,6 +136,7 @@ func (n *KWPNode) tryFrame(bus *KBus) {
 	if checksum(frame[:total-1]) != frame[total-1] {
 		return
 	}
+	lenInFormat := frame[0]&0x3F != 0
 	functional := mode == 3
 	if mode != 0 && !(tgt == n.Addr || (n.Functional && functional && tgt == 0x33)) {
 		return
@@ -140,6 +145,9 @@ func (n *KWPNode) tryFrame(bus *KBus) {
 		src = 0xF1
 	}
 	data := frame[pos : pos+length]
+	if n.StrictLenByte && lenInFormat && !(len(data) == 1 && data[0] == 0x81) {
+		return
+	}
 	var answers [][]byte
 	switch {
 	case len(data) == 1 && data[0] == 0x81:

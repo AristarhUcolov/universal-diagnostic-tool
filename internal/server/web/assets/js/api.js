@@ -44,6 +44,8 @@ async function call(method, path, body) {
 export const api = {
   get: (p) => call('GET', p),
   post: (p, b) => call('POST', p, b === undefined ? {} : b),
+  patch: (p, b) => call('PATCH', p, b === undefined ? {} : b),
+  del: (p) => call('DELETE', p),
 };
 
 // events opens the server-sent event stream and reconnects on failure.

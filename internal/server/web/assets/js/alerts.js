@@ -49,7 +49,7 @@ async function check(ev) {
   for (const v of ev.values) {
     const p = ps[v.id];
     if (!p || !v.ok || v.t) continue;
-    const lim = limitsFor(p);
+    const lim = limitsFor(p, v.v);
     const lvl = level(v.v, lim);
     const cur = active[v.id];
     if (lvl === 'bad') {
@@ -73,10 +73,10 @@ function message(p, v, lim) {
   const c = convert(v, p.unit, store.settings.units);
   const value = fmt(c.v, p.digits) + ' ' + unitName(c.unit);
   const name = tr(p.name);
-  if (lim.bad !== undefined && v >= lim.bad && (p.obd === '05' || /coolant|охлажд/i.test(name))) return fill(t('alert.hot'), { v: value });
+  if (lim.bad !== undefined && v >= lim.bad && (p.obd === '05' || (p.unit === '°C' && /coolant|охлажд/i.test(name)))) return fill(t('alert.hot'), { v: value });
   if (lim.badBelow !== undefined && v <= lim.badBelow) return fill(t('alert.lowV'), { v: value });
   if (lim.bad !== undefined && v >= lim.bad && p.unit === 'V') return fill(t('alert.highV'), { v: value });
-  if (p.obd === '0C' || p.id === 'j1939.spn190') return fill(t('alert.rpm'), { v: value });
+  if (p.obd === '0C' || p.id === 'j1939.spn190' || p.id === 'j1587.pid190') return fill(t('alert.rpm'), { v: value });
   return fill(t('alert.generic'), { name, v: value });
 }
 

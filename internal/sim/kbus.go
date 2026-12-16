@@ -21,6 +21,7 @@ type kEvent struct {
 	kind kEventKind
 	b    byte
 	baud int
+	low  time.Duration // how long a wake-up held the line low
 }
 
 // kNode is a simulated control unit on the K-Line.
@@ -150,7 +151,7 @@ func (b *KBus) Drain() {
 
 func (b *KBus) WakeUp(low, high time.Duration) error {
 	b.Drain()
-	b.broadcast(kEvent{kind: evWake})
+	b.broadcast(kEvent{kind: evWake, low: low})
 	b.sleep(low + high)
 	return nil
 }

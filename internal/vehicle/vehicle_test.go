@@ -22,8 +22,12 @@ func TestConnectSimulatedVehicles(t *testing.T) {
 		{"can", ProfileAuto, 2, "obd.05", ""},
 		{"can", ProfileUDS, 2, "", ""},
 		{"vag-can", ProfileTP20, 2, "kw.g001.2", ""},
-		{"truck", ProfileJ1939, 3, "j1939.spn190", ""},
+		{"truck", ProfileJ1939, 4, "j1939.spn190", ""},       // 2 active (one also permanent), 1 previous, 1 pending
+		{"truck-j1708", ProfileJ1708, 3, "j1587.pid190", ""}, // engine: 1 active, 1 inactive; brakes: 1 active
 		{"doip", ProfileUDS, 2, "", ""},
+		{"moto-suzuki", ProfileMoto, 2, "rpm", "suzuki-sds"},
+		{"moto-kawasaki", ProfileMoto, 1, "rpm", "kawasaki-kds"},
+		{"moto-honda", ProfileMoto, 3, "honda.rpm", ""}, // 1 present now, 2 stored before
 	}
 	for _, c := range cases {
 		t.Run(c.variant+"/"+c.profile, func(t *testing.T) {

@@ -10,10 +10,11 @@ import { ecuPath } from './common.js';
 //
 // A verdict is { state: 'wait' | 'ok' | 'warn' | 'bad', text }.
 
-const RPM = '0C', COOLANT = '05', VOLTS = '42', O2 = '14', TPS = '11';
+const RPM = '0C', COOLANT = '05', VOLTS = '42', O2 = '14', O2REAR = '15', TPS = '11';
+const STFT1 = '06', LTFT1 = '07', STFT2 = '08', LTFT2 = '09';
 
 // Samples kept per value during a step.
-class Samples {
+export class Samples {
   constructor() { this.s = {}; this.t0 = Date.now(); }
   add(id, v) { (this.s[id] = this.s[id] || []).push([Date.now(), v]); }
   since(id, sec) {
@@ -21,6 +22,7 @@ class Samples {
     return (this.s[id] || []).filter(x => x[0] >= from).map(x => x[1]);
   }
   all(id) { return (this.s[id] || []).map(x => x[1]); }
+  from(id, at) { return (this.s[id] || []).filter(x => x[0] >= at).map(x => x[1]); }
   last(id) { const a = this.s[id]; return a && a.length ? a[a.length - 1][1] : null; }
   first(id) { const a = this.s[id]; return a && a.length ? a[0][1] : null; }
   elapsed() { return (Date.now() - this.t0) / 1000; }
@@ -43,7 +45,74 @@ function engineGate(s, need) {
   return null;
 }
 
-const CHECKS = [
+// steady waits until the engine speed has stayed between lo and hi for
+// sec seconds; s.mark is when it came there, and the values of the step
+// count from then on. It returns null when the time is up.
+function steady(s, lo, hi, sec, hint) {
+  const rpm = s.last(RPM);
+  if (rpm === null) return wait();
+  if (rpm < lo || rpm > hi) { s.mark = 0; return wait(hint); }
+  if (!s.mark) s.mark = Date.now();
+  const left = sec - (Date.now() - s.mark) / 1000;
+  return left > 0 ? wait(fill(t('chk.secondsLeft'), { n: Math.ceil(left) })) : null;
+}
+
+// fuelTrims is the total fuel trim (short + long term) of each bank since
+// the engine speed settled; bank 2 is null on an engine with one bank.
+function fuelTrims(s) {
+  const bank = (st, lt) => {
+    const a = s.from(st, s.mark), b = s.from(lt, s.mark);
+    return a.length && b.length ? avg(a) + avg(b) : null;
+  };
+  const b1 = bank(STFT1, LTFT1), b2 = bank(STFT2, LTFT2);
+  return b1 === null ? null : { b1, b2, mean: b2 === null ? b1 : (b1 + b2) / 2 };
+}
+
+const pct = x => (x > 0 ? '+' : '') + fmt(x, 1) + ' %';
+const trimText = x => x.b2 === null ? pct(x.b1) : fill(t('chk.fuel.banksAt'), { b1: pct(x.b1), b2: pct(x.b2) });
+
+// Within 10 % the control unit only fine-tunes the mixture; past 20 % it
+// runs out of room and soon sets P0171/P0172 (P0174/P0175).
+const worstTrim = list => Math.max(...list.flatMap(x => [x.b1, x.b2 === null ? 0 : x.b2]).map(Math.abs));
+const banksDiffer = x => x.b2 !== null && Math.abs(x.b1 - x.b2) > 10;
+
+// idleVerdict judges the trims at idle alone.
+function idleVerdict(x) {
+  const worst = worstTrim([x]);
+  const state = worst > 20 ? 'bad' : worst > 10 ? 'warn' : 'ok';
+  const stats = ' — ' + (x.b2 === null ? fill(t('chk.fuel.total'), { x: pct(x.b1) }) : trimText(x));
+  if (banksDiffer(x)) return { state: state === 'ok' ? 'warn' : state, text: t('chk.fuel.banks') + stats };
+  if (state === 'ok') return { state, text: t('chk.fuel.ok1') + stats };
+  return { state, text: t(x.mean > 0 ? 'chk.fuel.lean' : 'chk.fuel.richShort') + stats };
+}
+
+// The leanest and the richest bank: each bank is judged by the same
+// limits as at idle, not by the average of the two.
+const leanest = x => (x.b2 === null ? x.b1 : Math.max(x.b1, x.b2));
+const richest = x => (x.b2 === null ? x.b1 : Math.min(x.b1, x.b2));
+
+// revVerdict compares the trims at 2500 rpm with those at idle (when the
+// first step was measured): the change with the air flow tells the cause.
+function revVerdict(x, idle) {
+  const all = idle ? [idle, x] : [x];
+  const stats = ' — ' + (idle ? fill(t('chk.fuel.stats'), { i: trimText(idle), r: trimText(x) }) : fill(t('chk.fuel.at2500'), { r: trimText(x) }));
+  const state = worstTrim(all) > 20 ? 'bad' : 'warn';
+  if (all.some(banksDiffer)) return { state, text: t('chk.fuel.banks') + stats };
+  if (idle && leanest(idle) > 10 && leanest(x) < leanest(idle) - 5) return { state, text: t('chk.fuel.vacuum') + stats };
+  if (all.some(v => leanest(v) > 10)) return { state, text: t('chk.fuel.delivery') + stats };
+  if (all.some(v => richest(v) < -10)) return { state, text: t('chk.fuel.rich') + stats };
+  return { state: 'ok', text: t(idle ? 'chk.fuel.ok2' : 'chk.fuel.ok1') + stats };
+}
+
+// switches counts how often a narrow-band oxygen sensor crosses 0.45 V.
+function switches(v) {
+  let n = 0;
+  for (let i = 1; i < v.length; i++) if ((v[i - 1] < 0.45) !== (v[i] < 0.45)) n++;
+  return n;
+}
+
+// CHECKS is exported for trying the verdicts on made-up values.
+export const CHECKS = [
   {
     id: 'battery', needs: [VOLTS],
     steps: [
@@ -145,6 +214,60 @@ const CHECKS = [
     ],
   },
   {
+    // Fuel trims at idle and at 2500 rpm: how the error changes with the
+    // air flow tells an air leak (lean at idle only) from a fuel supply
+    // fault (lean everywhere, more under load).
+    id: 'fuel', needs: [STFT1, LTFT1],
+    steps: [
+      {
+        text: 'chk.fuel.s1', watch: [STFT1, LTFT1, STFT2, LTFT2, RPM, COOLANT], need: 'warm', note: 'chk.fuel.note',
+        judge: (s, memo) => {
+          const w = steady(s, 400, 1100, 20, t('chk.fuel.idleHint'));
+          if (w) return w;
+          const x = fuelTrims(s);
+          if (!x) return wait();
+          memo.idle = x;
+          return idleVerdict(x);
+        },
+      },
+      {
+        text: 'chk.fuel.s2', watch: [STFT1, LTFT1, STFT2, LTFT2, RPM, COOLANT], need: 'warm',
+        judge: (s, memo) => {
+          const w = steady(s, 2200, 2900, 20, t('chk.fuel.revHint'));
+          if (w) return w;
+          const x = fuelTrims(s);
+          return x ? revVerdict(x, memo.idle) : wait();
+        },
+      },
+    ],
+  },
+  {
+    // The catalyst stores oxygen: behind a working one the rear sensor
+    // stays steady while the front one switches.
+    id: 'cat', needs: [O2REAR],
+    steps: [
+      {
+        text: 'chk.cat.s1', watch: [O2, O2REAR, RPM, COOLANT], need: 'warm', note: 'chk.cat.note',
+        judge: s => {
+          const w = steady(s, 1800, 3000, 20, t('chk.cat.rpm'));
+          if (w) return w;
+          const rear = s.from(O2REAR, s.mark), front = s.from(O2, s.mark);
+          if (rear.length < 10) return wait();
+          const lo = Math.min(...rear), hi = Math.max(...rear), amp = hi - lo, mean = avg(rear);
+          const fs = front.length >= 10 ? switches(front) : null, rs = switches(rear);
+          const stats = ' — ' + fill(t(fs === null ? 'chk.cat.statsRear' : 'chk.cat.stats'), { f: fs, r: rs, lo: fmt(lo, 2), hi: fmt(hi, 2) });
+          if (fs !== null && fs < 4) return { state: 'warn', text: t('chk.cat.front') + stats };
+          const ok = { state: 'ok', text: t(fs === null ? 'chk.cat.okRear' : 'chk.cat.ok') + stats };
+          if (amp < 0.15) return mean >= 0.45 ? ok : { state: 'warn', text: t('chk.cat.lowRear') + stats };
+          const ratio = fs ? rs / fs : 0;
+          if (ratio >= 0.7 || amp > 0.5) return { state: 'bad', text: t('chk.cat.bad') + stats };
+          if (ratio >= 0.3 || amp >= 0.3) return { state: 'warn', text: t('chk.cat.weak') + stats };
+          return ok;
+        },
+      },
+    ],
+  },
+  {
     id: 'tps', needs: [TPS],
     steps: [
       {
@@ -164,18 +287,23 @@ const CHECKS = [
   },
 ];
 
-const verdictIcon = { wait: '…', ok: '✓', warn: '!', bad: '✕' };
+const verdictIcon = { wait: '…', ok: '✓', warn: '!', bad: '✕', skip: '–' };
 
 export function render(view) {
   const box = el('div');
   let params = [];
   let alive = true;
   let timer = 0;
+  // runId: each run, and the list, gets a new number; a poll that comes
+  // back from the car for an older one stops instead of carrying on.
+  let runId = 0;
   view.append(pageHeader(t('chk.title'), t('chk.lead')), box);
 
-  const paramFor = obd => params.find(p => p.obd === obd && p.kind === 'num' && (obd !== O2 || p.unit === 'V'));
+  // PIDs 14 and 15 hold two values, the sensor voltage and its trim.
+  const paramFor = obd => params.find(p => p.obd === obd && p.kind === 'num' && (![O2, O2REAR].includes(obd) || p.unit === 'V'));
 
   function list() {
+    runId++;
     clearTimeout(timer);
     clear(box);
     const grid = el('div.grid.chk-grid');
@@ -194,10 +322,17 @@ export function render(view) {
   }
 
   function run(c) {
+    const my = ++runId;
+    clearTimeout(timer);
     const results = [];
+    const memo = {}; // what one step tells the next one
     let i = 0;
     let samples = new Samples();
     let verdict = wait();
+    // judged is the last verdict of the step: it stays when the engine
+    // leaves the conditions of the step (the pedal released, the engine
+    // stopped) and the step waits again.
+    let judged = null;
     const stepTitle = el('div.chk-step');
     const text = el('p.chk-text');
     const note = el('p.muted.small');
@@ -216,6 +351,7 @@ export function render(view) {
       const st = c.steps[i];
       samples = new Samples();
       verdict = wait();
+      judged = null;
       stepTitle.textContent = `${t('chk.step')} ${i + 1} ${t('chk.of')} ${c.steps.length}`;
       text.textContent = t(st.text);
       note.textContent = st.note ? t(st.note) : '';
@@ -234,12 +370,14 @@ export function render(view) {
     };
 
     const paintVerdict = () => {
-      clear(verdictBox).append(el('div.verdict.' + verdict.state,
-        el('span.verdict-icon', verdictIcon[verdict.state]), el('span', verdict.text)));
+      const v = verdict.state === 'wait' && judged ? judged : verdict;
+      clear(verdictBox).append(el('div.verdict.' + v.state,
+        el('span.verdict-icon', verdictIcon[v.state]), el('span', v.text)),
+        v !== verdict ? el('p.muted.small', verdict.text) : null);
     };
 
     const poll = async () => {
-      if (!alive) return;
+      if (!alive || my !== runId) return;
       const st = c.steps[i];
       const ids = Object.values(tileMap).map(x => x.p.id);
       if (ids.length) {
@@ -255,27 +393,32 @@ export function render(view) {
         } catch (e) {
           verdict = { state: 'warn', text: errText(e) };
         }
+        if (!alive || my !== runId) return;
       }
       const gate = engineGate(samples, st.need);
       if (gate) {
         verdict = gate;
         samples = Object.assign(new Samples(), { s: samples.s, t0: Date.now() });
       } else if (!['ok', 'bad'].includes(verdict.state)) {
-        verdict = st.judge(samples);
+        verdict = st.judge(samples, memo);
       }
+      if (verdict.state !== 'wait') judged = verdict;
       paintVerdict();
       timer = setTimeout(poll, 500);
     };
 
     back.onclick = () => { if (i > 0) { i--; results.length = i; showStep(); } };
     next.onclick = () => {
-      results[i] = verdict;
+      // A step left before it was judged is reported as not measured,
+      // not as "measuring…".
+      results[i] = verdict.state !== 'wait' ? verdict : judged || { state: 'skip', text: t('chk.notMeasured') };
       if (i < c.steps.length - 1) { i++; showStep(); return; }
       finish();
     };
     abort.onclick = () => list();
 
     const finish = () => {
+      runId++;
       clearTimeout(timer);
       const worst = results.some(r => r.state === 'bad') ? 'bad' : results.some(r => r.state !== 'ok') ? 'warn' : 'ok';
       clear(box).append(el('div.card.chk-run',

@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -32,6 +33,7 @@ import (
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/update"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/vehicle"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/version"
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/vin"
 )
 
 var errNotConnected = errors.New("not connected to a vehicle")
@@ -77,27 +79,45 @@ func (s *Server) apiDefinitions(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) apiGetSettings(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, s.settings)
+	writeJSON(w, s.prefs())
 }
 
+// apiSetSettings applies the fields the interface sends and keeps the
+// others. The last connection and the chosen live values are the
+// server's own: a window that loaded the settings earlier must not turn
+// them back.
 func (s *Server) apiSetSettings(w http.ResponseWriter, r *http.Request) {
-	var in settings.Settings
-	if err := readJSON(r, &in); err != nil {
+	var patch map[string]json.RawMessage
+	if err := readJSON(r, &patch); err != nil {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
-	if in.LiveParams == nil {
-		in.LiveParams = s.settings.LiveParams
+	delete(patch, "last")
+	delete(patch, "liveParams")
+	body, _ := json.Marshal(patch)
+	var bad error
+	out, err := s.changePrefs(func(st *settings.Settings) {
+		next := st.Clone()
+		if _, ok := patch["gauges"]; ok {
+			next.Gauges = nil // replaced, not merged
+		}
+		if bad = json.Unmarshal(body, &next); bad != nil {
+			return
+		}
+		if next.Gauges == nil {
+			next.Gauges = map[string][]string{}
+		}
+		*st = next
+	})
+	if bad != nil {
+		writeError(w, http.StatusBadRequest, bad)
+		return
 	}
-	if in.Gauges == nil {
-		in.Gauges = s.settings.Gauges
-	}
-	*s.settings = in
-	if err := s.settings.Save(); err != nil {
+	if err != nil {
 		writeError(w, http.StatusInternalServerError, err)
 		return
 	}
-	writeJSON(w, s.settings)
+	writeJSON(w, out)
 }
 
 func (s *Server) apiConnect(w http.ResponseWriter, r *http.Request) {
@@ -112,8 +132,7 @@ func (s *Server) apiConnect(w http.ResponseWriter, r *http.Request) {
 	}
 	// "Try the simulator" keeps the user's own last connection.
 	if r.URL.Query().Get("try") != "1" {
-		s.settings.Last = cfg
-		_ = s.settings.Save()
+		_, _ = s.changePrefs(func(st *settings.Settings) { st.Last = cfg })
 	}
 	s.mgr.connect(cfg, func(sess *vehicle.Session) { go s.pumpSession(sess) })
 	writeJSON(w, map[string]string{"state": StateConnecting})
@@ -145,6 +164,7 @@ func (s *Server) statusView() map[string]any {
 		out["config"] = sess.Config
 		out["started"] = sess.Started
 		out["canBus"] = sess.Bus() != nil
+		out["busListenOnly"] = sess.BusListenOnly()
 		out["simulator"] = sess.World() != nil
 		if live, on := sess.LiveRunning(); on {
 			out["live"] = live
@@ -158,7 +178,43 @@ func (s *Server) statusView() map[string]any {
 		out["bridge"] = map[string]any{"addr": s.bridge.Addr(), "clients": s.bridge.Clients()}
 	}
 	s.bridgeMu.Unlock()
+	s.scanMu.Lock()
+	if s.scanTotal > 0 {
+		out["scan"] = map[string]int{"done": s.scanDone, "total": s.scanTotal}
+	}
+	s.scanMu.Unlock()
 	return out
+}
+
+// apiScan runs the system scan: it looks for the control units the
+// connection did not find and adds them. The progress goes out with the
+// status.
+func (s *Server) apiScan(w http.ResponseWriter, r *http.Request) {
+	sess := s.mgr.session()
+	if sess == nil {
+		writeError(w, http.StatusConflict, errNotConnected)
+		return
+	}
+	ctx, cancel := ctxFor(r, 2*time.Minute)
+	defer cancel()
+	setProgress := func(done, total int) {
+		s.scanMu.Lock()
+		s.scanDone, s.scanTotal = done, total
+		s.scanMu.Unlock()
+		s.notifyStatus()
+	}
+	units, err := sess.Scan(ctx, setProgress)
+	if !errors.Is(err, vehicle.ErrScanBusy) {
+		setProgress(0, 0)
+	}
+	if err != nil && len(units) == 0 {
+		writeError(w, http.StatusConflict, err)
+		return
+	}
+	if units == nil {
+		units = []vehicle.ScanUnit{}
+	}
+	writeJSON(w, map[string]any{"units": units})
 }
 
 func (s *Server) apiStatus(w http.ResponseWriter, r *http.Request) {
@@ -217,7 +273,7 @@ func (s *Server) apiIdentify(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) apiDTC(w http.ResponseWriter, r *http.Request) {
-	h, _, ok := s.handler(w, r)
+	h, sess, ok := s.handler(w, r)
 	if !ok {
 		return
 	}
@@ -231,15 +287,81 @@ func (s *Server) apiDTC(w http.ResponseWriter, r *http.Request) {
 	if codes == nil {
 		codes = []dtc.DTC{}
 	}
+	names := make([]string, len(codes))
 	for i := range codes {
 		codes[i].Hint = repair.Match(codes[i].Code, codes[i].Desc)
+		names[i] = codes[i].Code
 	}
-	journal.Infof(s.journal, "app", "read %d trouble code(s)", len(codes))
-	writeJSON(w, map[string]any{"codes": codes, "flagNames": dtc.FlagNames, "time": time.Now()})
+	journal.Infof(s.journal, "app", "read %d trouble code(s)%s", len(codes), codeSummary(codes))
+	if e, err := sess.ECU(r.PathValue("id")); err == nil {
+		s.garageRecord(sess, e, codes, false)
+	}
+	writeJSON(w, map[string]any{"codes": codes, "flagNames": dtc.FlagNames, "time": time.Now(),
+		"findings": nonNil(repair.Correlate(names))})
+}
+
+// codeSummary lists the codes for the journal, so that a log someone
+// shares tells what was read and not only how many:
+// ": P0301 (confirmed, MIL, 7E8), SPN 110 FMI 0 (active, seen 3 times)".
+func codeSummary(codes []dtc.DTC) string {
+	if len(codes) == 0 {
+		return ""
+	}
+	var b strings.Builder
+	b.WriteString(": ")
+	for i, d := range codes {
+		if i == 40 {
+			fmt.Fprintf(&b, ", and %d more", len(codes)-i)
+			break
+		}
+		if i > 0 {
+			b.WriteString(", ")
+		}
+		b.WriteString(d.Code)
+		var st []string
+		for _, f := range []struct {
+			on   bool
+			name string
+		}{{d.Active, "active"}, {d.Confirmed, "confirmed"}, {d.Pending, "pending"}, {d.Permanent, "permanent"}, {d.MIL, "MIL"}} {
+			if f.on {
+				st = append(st, f.name)
+			}
+		}
+		if oc := d.Extra["oc"]; oc != "" && oc != "0" {
+			st = append(st, "seen "+oc+" times")
+		}
+		if d.Source != "" {
+			st = append(st, d.Source)
+		}
+		if len(st) > 0 {
+			b.WriteString(" (" + strings.Join(st, ", ") + ")")
+		}
+	}
+	return b.String()
+}
+
+// apiAnalyze tells what codes point to together: the codes of all the
+// control units of a car (the system scan) or typed in by hand.
+func (s *Server) apiAnalyze(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query().Get("codes")
+	if len(q) > 4000 {
+		writeError(w, http.StatusBadRequest, errors.New("too many codes"))
+		return
+	}
+	codes := strings.FieldsFunc(q, func(c rune) bool { return c == ',' || c == ' ' || c == ';' })
+	writeJSON(w, map[string]any{"findings": nonNil(repair.Correlate(codes))})
+}
+
+// nonNil makes an empty list encode as [] rather than null.
+func nonNil[T any](v []T) []T {
+	if v == nil {
+		return []T{}
+	}
+	return v
 }
 
 func (s *Server) apiClearDTC(w http.ResponseWriter, r *http.Request) {
-	h, _, ok := s.handler(w, r)
+	h, sess, ok := s.handler(w, r)
 	if !ok {
 		return
 	}
@@ -250,6 +372,9 @@ func (s *Server) apiClearDTC(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	journal.Infof(s.journal, "app", "trouble codes cleared")
+	if e, err := sess.ECU(r.PathValue("id")); err == nil {
+		s.garageRecord(sess, e, nil, true)
+	}
 	writeJSON(w, map[string]bool{"ok": true})
 }
 
@@ -271,6 +396,33 @@ func (s *Server) apiFreeze(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, map[string]any{"supported": true, "values": vals, "params": ecu.ParamIndex(h.Params())})
+}
+
+// apiDTCDetail reads what a control unit stored with one code (UDS
+// snapshots and extended data); code is the code as the unit sent it.
+func (s *Server) apiDTCDetail(w http.ResponseWriter, r *http.Request) {
+	h, _, ok := s.handler(w, r)
+	if !ok {
+		return
+	}
+	dr, isDR := h.(ecu.DTCDetailReader)
+	if !isDR || !slices.Contains(h.Describe().Capabilities, ecu.CapDTCDetail) {
+		writeJSON(w, map[string]any{"supported": false})
+		return
+	}
+	code := strings.ReplaceAll(r.URL.Query().Get("code"), " ", "")
+	if b, err := hexutil.Parse(code); err != nil || len(b) != 3 {
+		writeError(w, http.StatusBadRequest, errors.New("the code is three bytes as the unit sent it, such as 403101"))
+		return
+	}
+	ctx, cancel := ctxFor(r, 30*time.Second)
+	defer cancel()
+	d, err := dr.DTCDetail(ctx, code)
+	if err != nil {
+		writeError(w, http.StatusBadGateway, err)
+		return
+	}
+	writeJSON(w, map[string]any{"supported": true, "detail": d})
 }
 
 func (s *Server) apiReadiness(w http.ResponseWriter, r *http.Request) {
@@ -349,7 +501,7 @@ func (s *Server) apiParams(w http.ResponseWriter, r *http.Request) {
 	if key == "" {
 		key = desc.ID
 	}
-	writeJSON(w, map[string]any{"params": ps, "selected": s.settings.LiveParams[key], "key": key})
+	writeJSON(w, map[string]any{"params": ps, "selected": s.prefs().LiveParams[key], "key": key})
 }
 
 func (s *Server) apiRead(w http.ResponseWriter, r *http.Request) {
@@ -458,15 +610,23 @@ func (s *Server) apiRaw(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := ctxFor(r, 20*time.Second)
 	defer cancel()
-	out := map[string]any{"request": hexutil.Format(req), "service": diag.ServiceName(req[0])}
+	out := map[string]any{"request": hexutil.Format(req)}
+	// The answer is named by its service (KWP2000, UDS, OBD), or by the
+	// handler when its protocol has none.
+	describe := func(b []byte) any { return describeAnswer(b) }
+	if d, own := h.(ecu.RawDescriber); own {
+		describe = func(b []byte) any { return d.DescribeRaw(req, b) }
+	} else {
+		out["service"] = diag.ServiceName(req[0])
+	}
 	type rawAll interface {
 		RawAll(context.Context, []byte) ([]diag.Message, error)
 	}
 	if ra, isAll := h.(rawAll); isAll {
 		msgs, err := ra.RawAll(ctx, req)
-		var answers []map[string]string
+		var answers []map[string]any
 		for _, m := range msgs {
-			answers = append(answers, map[string]string{"from": fmt.Sprintf("%X", m.Src), "hex": hexutil.Format(m.Data), "text": describeAnswer(m.Data)})
+			answers = append(answers, map[string]any{"from": fmt.Sprintf("%X", m.Src), "hex": hexutil.Format(m.Data), "text": describe(m.Data)})
 		}
 		out["answers"] = answers
 		if err != nil {
@@ -477,7 +637,7 @@ func (s *Server) apiRaw(w http.ResponseWriter, r *http.Request) {
 	}
 	resp, err := h.Raw(ctx, req)
 	if len(resp) > 0 {
-		out["answers"] = []map[string]string{{"hex": hexutil.Format(resp), "text": describeAnswer(resp), "ascii": hexutil.Printable(resp)}}
+		out["answers"] = []map[string]any{{"hex": hexutil.Format(resp), "text": describe(resp), "ascii": hexutil.Printable(resp)}}
 	}
 	if err != nil {
 		out["error"] = err.Error()
@@ -556,8 +716,8 @@ func (s *Server) apiLiveStart(w http.ResponseWriter, r *http.Request) {
 		if key == "" {
 			key = d.ID
 		}
-		s.settings.LiveParams[key] = cfg.Params
-		_ = s.settings.Save()
+		params := append([]string(nil), cfg.Params...)
+		_, _ = s.changePrefs(func(st *settings.Settings) { st.LiveParams[key] = params })
 	}
 	if err := sess.StartLive(cfg); err != nil {
 		writeError(w, http.StatusBadRequest, err)
@@ -675,10 +835,10 @@ func (s *Server) apiBridgeStart(w http.ResponseWriter, r *http.Request) {
 	}
 	_ = readJSON(r, &in)
 	if in.Addr == "" {
-		in.Addr = s.settings.BridgeAddr
+		in.Addr = s.prefs().BridgeAddr
 	}
 	s.stopBridge()
-	b, err := bridge.Start(in.Addr, s.mgr.session, s.journal)
+	b, err := bridge.Start(in.Addr, s.mgr.session, s.journal, s.prefs().BridgeWrites)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, err)
 		return
@@ -819,7 +979,7 @@ func (s *Server) apiOpenURL(w http.ResponseWriter, r *http.Request) {
 // button (force=1).
 func (s *Server) apiUpdate(w http.ResponseWriter, r *http.Request) {
 	force := r.URL.Query().Get("force") == "1"
-	if !force && !s.settings.Updates {
+	if !force && !s.prefs().Updates {
 		writeJSON(w, update.Result{Current: version.Version})
 		return
 	}
@@ -937,4 +1097,18 @@ func (s *Server) pumpSession(sess *vehicle.Session) {
 			s.notifyStatus()
 		}
 	}
+}
+
+// apiVIN decodes a vehicle identification number offline.
+func (s *Server) apiVIN(w http.ResponseWriter, r *http.Request) {
+	v := r.URL.Query().Get("v")
+	if strings.TrimSpace(v) == "" {
+		writeError(w, http.StatusBadRequest, fmt.Errorf("enter a VIN"))
+		return
+	}
+	if len(v) > 64 {
+		writeError(w, http.StatusBadRequest, fmt.Errorf("a VIN has 17 characters"))
+		return
+	}
+	writeJSON(w, vin.Decode(v))
 }

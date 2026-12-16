@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/hexutil"
@@ -121,6 +122,12 @@ type BusInfo struct {
 var (
 	ErrTimeout = errors.New("can: no frame (timeout)")
 	ErrClosed  = errors.New("can: bus closed")
+	// ErrBusErrors: the adapter reports error states on the bus, as
+	// when nothing acknowledges its frames (ignition off, wrong pins)
+	// or the bit rate is wrong.
+	ErrBusErrors = errors.New("the adapter sees errors on the bus: nothing acknowledges its frames (is the ignition on, is the adapter on the vehicle's CAN pins, is the bit rate right?)")
+	// ErrNoListen: the adapter cannot listen without taking part.
+	ErrNoListen = errors.New("can: this adapter cannot listen silently")
 )
 
 // ParseFrame parses candump-style text "123#DEADBEEF" or "18DAF110#0201".
@@ -154,14 +161,15 @@ func ParseFrame(s string) (Frame, error) {
 // Mux reads frames from a Bus in the background and delivers them to
 // subscribers whose filter accepts them.
 type Mux struct {
-	bus  Bus
-	log  journal.Logger
-	mu   sync.Mutex
-	subs map[int]*Sub
-	next int
-	done chan struct{}
-	err  error
-	smu  sync.Mutex // serialises Send
+	bus     Bus
+	log     journal.Logger
+	mu      sync.Mutex
+	subs    map[int]*Sub
+	next    int
+	done    chan struct{}
+	err     error
+	closing atomic.Bool
+	smu     sync.Mutex // serialises Send
 	// LogFrames controls whether every frame goes to the journal
 	// (useful for small amounts of diagnostic traffic, too much for a
 	// busy powertrain bus).
@@ -183,13 +191,27 @@ func NewMux(bus Bus, log journal.Logger) *Mux {
 	return m
 }
 
+// muxRetries is how many receive errors in a row the mux rides out (a
+// bus-heavy or error-passive state, a USB hiccup) before it gives up.
+const muxRetries = 40
+
 func (m *Mux) loop() {
 	defer close(m.done)
 	ctx := context.Background()
+	fails := 0
 	for {
 		f, err := m.bus.Recv(ctx, 200*time.Millisecond)
 		if err != nil {
 			if errors.Is(err, ErrTimeout) {
+				fails = 0
+				continue
+			}
+			if !m.closing.Load() && !errors.Is(err, ErrClosed) && fails < muxRetries {
+				if fails == 0 {
+					journal.Warnf(m.log, "can", "receive error, retrying: %v", err)
+				}
+				fails++
+				time.Sleep(50 * time.Millisecond)
 				continue
 			}
 			m.mu.Lock()
@@ -201,6 +223,7 @@ func (m *Mux) loop() {
 			m.mu.Unlock()
 			return
 		}
+		fails = 0
 		if m.LogFrames && !f.Echo {
 			journal.Rx(m.log, "can", f.IDText(), f.Payload(), "")
 		}
@@ -251,6 +274,16 @@ func (s *Sub) Recv(ctx context.Context, timeout time.Duration) (Frame, error) {
 	}
 }
 
+// TryRecv returns a frame that is already queued, without waiting.
+func (s *Sub) TryRecv() (Frame, bool) {
+	select {
+	case f, ok := <-s.ch:
+		return f, ok
+	default:
+		return Frame{}, false
+	}
+}
+
 // Drain discards queued frames.
 func (s *Sub) Drain() {
 	for {
@@ -290,6 +323,7 @@ func (m *Mux) Bus() Bus { return m.bus }
 
 // Close closes the bus and waits for the reader to stop.
 func (m *Mux) Close() error {
+	m.closing.Store(true)
 	err := m.bus.Close()
 	<-m.done
 	return err

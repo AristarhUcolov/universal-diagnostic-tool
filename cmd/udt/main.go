@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/desktop"
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/ecu"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/journal"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/server"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/settings"
@@ -51,10 +52,14 @@ func runGUI(args []string) int {
 		}
 		pruneLogs(settings.Sub("logs"), 50)
 	}
+	defer j.CloseFile()
 	journal.Infof(j, "app", "%s %s started", version.Name, version.Version)
 	journal.Infof(j, "app", "data folder: %s (%s)", loc.Dir, loc.Mode)
 	if loc.Note != "" {
 		journal.Warnf(j, "app", "data folder in the user profile: %s", loc.Note)
+	}
+	if d := st.Damaged(); d != "" {
+		journal.Warnf(j, "app", "the settings file could not be read and was kept as %s; starting with default settings", d)
 	}
 	if loc.Copied != "" {
 		journal.Infof(j, "app", "settings and journals copied from %s", loc.Copied)
@@ -83,6 +88,7 @@ func runGUI(args []string) int {
 				signal.Notify(sig, os.Interrupt, syscall.SIGTERM)
 				<-sig
 				srv.Close()
+				j.CloseFile()
 				os.Exit(0)
 			}()
 			// The console window is only hidden once the program's own
@@ -102,6 +108,18 @@ func runGUI(args []string) int {
 	signal.Notify(sig, os.Interrupt, syscall.SIGTERM)
 	<-sig
 	return 0
+}
+
+// loadUserData finds the data folder as the interface does and adds the
+// user's control unit descriptions from it, so that the command line
+// sees the same descriptions as the window.
+func loadUserData(custom string) []error {
+	settings.Init(custom)
+	dir := filepath.Join(settings.Current().Dir, "definitions")
+	if _, err := os.Stat(dir); err != nil {
+		return nil
+	}
+	return ecu.Builtin().LoadDir(dir)
 }
 
 // pruneLogs keeps the newest n journal files.

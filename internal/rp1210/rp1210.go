@@ -1,8 +1,9 @@
 // Package rp1210 uses TMC RP1210 adapters, the Windows API of the truck
-// and heavy equipment world: Nexiq USB-Link, Noregon DLA+, Dearborn DPA
-// 4/5/XL, Cummins INLINE, CAT Communication Adapter, Jaltest Link, TEXA,
-// Volvo VOCOM, DAF/MAN/Iveco tools and others. Installed adapters are
-// listed in C:\Windows\RP121032.INI.
+// and heavy equipment world, for J1939 on CAN and J1708/J1587 on older
+// trucks: Nexiq USB-Link, Noregon DLA+, Dearborn DPA 4/5/XL, Cummins
+// INLINE, CAT Communication Adapter, Jaltest Link, TEXA, Volvo VOCOM,
+// DAF/MAN/Iveco tools and others. Installed adapters are listed in
+// C:\Windows\RP121032.INI.
 package rp1210
 
 import (
@@ -32,6 +33,23 @@ type Adapter struct {
 
 // ErrUnsupported is returned outside Windows.
 var ErrUnsupported = errors.New("rp1210: RP1210 adapters are only available on Windows")
+
+// Errors of the driver calls; each link turns them into its protocol's.
+var (
+	errClosed  = errors.New("rp1210: closed")
+	errTimeout = errors.New("rp1210: no message (timeout)")
+)
+
+// HasProtocol tells whether the adapter's driver offers a protocol
+// ("J1939", "J1708"...).
+func (a Adapter) HasProtocol(name string) bool {
+	for _, p := range a.Protocols {
+		if strings.EqualFold(strings.TrimSpace(p), name) {
+			return true
+		}
+	}
+	return false
+}
 
 // ListAdapters reads RP121032.INI and the vendor INI files.
 func ListAdapters() ([]Adapter, error) {

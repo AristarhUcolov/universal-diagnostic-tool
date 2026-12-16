@@ -38,6 +38,8 @@ const (
 	ProfileUDS      = "uds"        // any UDS control unit on CAN (custom identifiers)
 	ProfileKWP      = "kwp"        // any KWP2000 control unit on the K-Line (custom address)
 	ProfileJ1939    = "j1939"      // trucks, buses, tractors
+	ProfileJ1708    = "j1708"      // older trucks and buses: SAE J1708/J1587 (RP1210 adapters)
+	ProfileMoto     = "moto"       // motorcycles: OBD (Euro 4/5), Suzuki SDS, Kawasaki KDS, Honda PGM-FI
 	ProfileMonitor  = "monitor"    // CAN bus monitor only
 )
 
@@ -113,7 +115,15 @@ var Profiles = []ProfileInfo{
 	{ProfileKWP, i18n.T("KWP2000 on K-Line - custom address", "KWP2000 по K-Line - свой адрес"),
 		i18n.T("Any KWP2000 unit (ABS, airbag, immobiliser...).", "Любой KWP2000-блок (АБС, подушки, иммобилизатор...).")},
 	{ProfileJ1939, i18n.T("Trucks, buses, tractors - SAE J1939", "Грузовики, автобусы, тракторы - SAE J1939"),
-		i18n.T("Heavy-duty 9-pin Deutsch connector, 250 or 500 kbit/s.", "9-контактный разъём Deutsch, 250 или 500 кбит/с.")},
+		i18n.T("Heavy-duty 9-pin Deutsch connector, 250 or 500 kbit/s. An ELM327 works too, through an adapter cable: it listens and sends requests itself, slower than a CAN adapter.",
+			"9-контактный разъём Deutsch, 250 или 500 кбит/с. Подойдёт и ELM327 через переходник: он слушает шину и сам отправляет запросы, медленнее CAN-адаптера.")},
+	{ProfileJ1708, i18n.T("Older trucks and buses - SAE J1708 / J1587 (about 1990-2007)", "Старые грузовики и автобусы - SAE J1708 / J1587 (примерно 1990-2007)"),
+		i18n.T("RP1210 adapters only. 9-pin connector, pins F and G, or the older 6-pin one, pins A and B. Experimental: not yet tried on a truck.",
+			"Только адаптеры RP1210. 9-контактный разъём, контакты F и G, или старый 6-контактный, контакты A и B. Экспериментально: на грузовике ещё не проверялось.")},
+	{ProfileMoto, i18n.T("Motorcycles - OBD (Euro 4/5), Suzuki, Kawasaki, Honda", "Мотоциклы - OBD (Евро-4/5), Suzuki, Kawasaki, Honda"),
+		i18n.T("K-Line: tries Suzuki SDS (address 12), Kawasaki KDS (address 11), Honda PGM-FI (KKL cable only), then OBD. Experimental: not yet tried on a motorcycle. Most bikes need an adapter cable for their diagnostic socket.",
+			"K-Line: пробует Suzuki SDS (адрес 12), Kawasaki KDS (адрес 11), Honda PGM-FI (только кабель KKL), затем OBD. Экспериментально: на мотоцикле ещё не проверялось. Большинству мотоциклов нужен переходник на их диагностический разъём.")},
 	{ProfileMonitor, i18n.T("CAN bus monitor only", "Только монитор шины CAN"),
-		i18n.T("Listen to all CAN traffic (sniffer).", "Прослушивание всего трафика CAN (сниффер).")},
+		i18n.T("Listen to all CAN traffic (sniffer). An ELM327 listens silently and sends nothing; a cheap one shows only part of a busy bus.",
+			"Прослушивание всего трафика CAN (сниффер). ELM327 слушает молча и ничего не отправляет; дешёвый показывает только часть загруженной шины.")},
 }

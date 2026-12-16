@@ -38,6 +38,9 @@ type ISO15765 struct{ diag.Channel }
 // KLine is unavailable outside Windows.
 type KLine struct{ diag.Channel }
 
+// SetP3Min does nothing outside Windows.
+func (k *KLine) SetP3Min(time.Duration) {}
+
 // CANBus is unavailable outside Windows.
 type CANBus struct{}
 

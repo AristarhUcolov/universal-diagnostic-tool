@@ -1,0 +1,226 @@
+# World manufacturer identifiers (VIN characters 1-3, ISO 3780).
+# Format: WMI | Manufacturer | kind
+# kind: car, light-truck (pickups and vans on OBD-II), truck (heavy, on
+# J1939), moto, bus, agri, trailer, or empty when the code is used for
+# several kinds of vehicles. Only codes that are well documented
+# are listed; corrections and additions are welcome.
+#
+# Russia, Belarus, Ukraine, Uzbekistan
+XTA | Lada (AvtoVAZ) | car
+XTT | UAZ |
+XTH | GAZ |
+X96 | GAZ |
+X89 | small Russian manufacturer (special bodies) |
+XTC | KAMAZ | truck
+X9F | Ford Russia | car
+X4X | BMW (Avtotor) | car
+XW8 | Volkswagen Group Rus (Kaluga) | car
+X7L | Renault Russia | car
+X9L | GM-AvtoVAZ (Chevrolet Niva) | car
+XWB | GM Uzbekistan / UzAuto (Chevrolet, Ravon) | car
+Z8N | Nissan Russia | car
+Z94 | Hyundai Motor Manufacturing Rus | car
+Y3M | MAZ | truck
+Y6D | ZAZ | car
+# Germany
+WAU | Audi | car
+WUA | Audi Sport (quattro GmbH) | car
+WBA | BMW | car
+WBS | BMW M | car
+WBY | BMW i | car
+WB1 | BMW Motorrad | moto
+WDB | Mercedes-Benz |
+WDC | Mercedes-Benz (SUV) | car
+WDD | Mercedes-Benz | car
+WDF | Mercedes-Benz (vans) |
+W1K | Mercedes-Benz | car
+W1N | Mercedes-Benz (SUV) | car
+W1V | Mercedes-Benz (vans) |
+WEB | EvoBus (Mercedes-Benz, Setra buses) | bus
+WKK | Setra (Kässbohrer) | bus
+WMA | MAN Truck & Bus | truck
+WME | smart | car
+WMW | MINI | car
+WP0 | Porsche | car
+WP1 | Porsche (SUV) | car
+WVW | Volkswagen | car
+WVG | Volkswagen (SUV) | car
+WV1 | Volkswagen Commercial Vehicles |
+WV2 | Volkswagen (buses and vans) |
+WV3 | Volkswagen (trucks) | truck
+WF0 | Ford Germany | car
+W0L | Opel / Vauxhall | car
+W0V | Opel / Vauxhall | car
+WSM | Schmitz Cargobull | trailer
+# France, Spain, Italy, United Kingdom, other Europe
+VF1 | Renault | car
+VF3 | Peugeot | car
+VF7 | Citroën | car
+VR1 | DS Automobiles | car
+VF6 | Renault Trucks | truck
+VNK | Toyota France | car
+VSS | SEAT | car
+VSK | Nissan Spain |
+VS6 | Ford Spain | car
+TMB | Škoda | car
+TMA | Hyundai Motor Manufacturing Czech | car
+TRU | Audi Hungary | car
+TSM | Suzuki Hungary (Magyar Suzuki) | car
+ZFA | Fiat | car
+ZFF | Ferrari | car
+ZAR | Alfa Romeo | car
+ZLA | Lancia | car
+ZAM | Maserati | car
+ZHW | Lamborghini | car
+ZCF | Iveco | truck
+ZDM | Ducati | moto
+ZAP | Piaggio / Vespa | moto
+ZD4 | Aprilia | moto
+ZGU | Moto Guzzi | moto
+SAL | Land Rover | car
+SAJ | Jaguar | car
+SCC | Lotus | car
+SCF | Aston Martin | car
+SCB | Bentley | car
+SCA | Rolls-Royce | car
+SMT | Triumph Motorcycles | moto
+SB1 | Toyota UK | car
+SJN | Nissan UK | car
+SHH | Honda UK | car
+SHS | Honda UK | car
+YV1 | Volvo Cars | car
+YV2 | Volvo Trucks | truck
+YV3 | Volvo Buses | bus
+YV4 | Volvo Cars (SUV) | car
+YS2 | Scania (trucks) | truck
+YS3 | Saab | car
+YS4 | Scania (buses) | bus
+XLR | DAF Trucks | truck
+YK1 | Saab (Valmet, Finland) | car
+VBK | KTM | moto
+# Japan
+JHM | Honda | car
+JHL | Honda (SUV) | car
+JH2 | Honda (motorcycles) | moto
+JH4 | Acura | car
+JT2 | Toyota | car
+JTD | Toyota | car
+JTE | Toyota (SUV) | car
+JTM | Toyota (SUV) | car
+JTN | Toyota | car
+JT3 | Toyota (SUV) | car
+JTH | Lexus | car
+JTJ | Lexus (SUV) | car
+JN1 | Nissan | car
+JN8 | Nissan (SUV) | car
+JNK | Infiniti | car
+JM1 | Mazda | car
+JMZ | Mazda (Europe) | car
+JF1 | Subaru | car
+JF2 | Subaru (SUV) | car
+JA3 | Mitsubishi | car
+JA4 | Mitsubishi (SUV) | car
+JMB | Mitsubishi (Europe) | car
+JS1 | Suzuki (motorcycles) | moto
+JS2 | Suzuki | car
+JS3 | Suzuki (SUV) | car
+JSA | Suzuki (Europe) | car
+JKA | Kawasaki (motorcycles) | moto
+JYA | Yamaha (motorcycles) | moto
+JY4 | Yamaha (ATV) | moto
+JAA | Isuzu |
+JAL | Isuzu (trucks) | truck
+# Korea
+KMH | Hyundai | car
+KM8 | Hyundai (SUV) | car
+KMF | Hyundai (commercial) |
+KMT | Genesis | car
+KNA | Kia | car
+KND | Kia (SUV) | car
+KNM | Renault Samsung / Renault Korea | car
+KPT | SsangYong / KGM | car
+KL1 | GM Korea (Chevrolet) | car
+KLA | GM Daewoo / GM Korea | car
+# China
+LSV | SAIC Volkswagen | car
+LFV | FAW-Volkswagen | car
+LBV | BMW Brilliance | car
+LE4 | Beijing Benz | car
+LSG | SAIC-GM | car
+LVS | Changan Ford | car
+LHG | GAC Honda | car
+LVG | GAC Toyota | car
+LTV | FAW Toyota | car
+LRW | Tesla (Shanghai) | car
+LGX | BYD | car
+LVV | Chery | car
+LGW | Great Wall Motor (Haval) | car
+L6T | Geely | car
+LYV | Volvo Cars (China) | car
+LZZ | Sinotruk (HOWO) | truck
+# India, South-East Asia, Turkey
+MA1 | Mahindra |
+MA3 | Maruti Suzuki | car
+MAT | Tata Motors |
+MAL | Hyundai India | car
+MAJ | Ford India | car
+MD2 | Bajaj Auto | moto
+ME4 | Honda Motorcycle & Scooter India | moto
+MBL | Hero MotoCorp | moto
+MR0 | Toyota Thailand |
+MNT | Nissan Thailand |
+MHF | Toyota Indonesia |
+NM0 | Ford Otosan (Turkey) |
+NMT | Toyota Turkey | car
+# North America
+1G1 | Chevrolet | car
+1GC | Chevrolet (pickups, vans) | light-truck
+1GN | Chevrolet (SUV) | car
+1G4 | Buick | car
+1G6 | Cadillac | car
+1GT | GMC (pickups, vans) | light-truck
+2G1 | Chevrolet Canada | car
+1FA | Ford | car
+1FM | Ford (SUV) | car
+1FT | Ford (pickups, vans) | light-truck
+1FD | Ford (chassis cabs, medium trucks) |
+2FM | Ford Canada (SUV) | car
+3FA | Ford Mexico | car
+1C3 | Chrysler | car
+1C4 | Chrysler / Dodge / Jeep (SUV) | car
+1C6 | Ram (pickups) | light-truck
+2C3 | Chrysler Canada | car
+1J4 | Jeep | car
+1J8 | Jeep | car
+1HG | Honda USA | car
+2HG | Honda Canada | car
+5FN | Honda USA (SUV) | car
+1N4 | Nissan USA | car
+3N1 | Nissan Mexico | car
+4T1 | Toyota USA | car
+2T1 | Toyota Canada | car
+5TD | Toyota USA (SUV) | car
+4S3 | Subaru USA | car
+4S4 | Subaru USA (SUV) | car
+4JG | Mercedes-Benz USA (SUV) | car
+5UX | BMW USA (SUV) | car
+5NP | Hyundai USA | car
+5XY | Kia USA (SUV) | car
+3VW | Volkswagen Mexico | car
+5YJ | Tesla | car
+7SA | Tesla | car
+1HD | Harley-Davidson | moto
+1XK | Kenworth | truck
+1XP | Peterbilt | truck
+1FU | Freightliner | truck
+3AK | Freightliner (Mexico) | truck
+4V4 | Volvo Trucks North America | truck
+1M1 | Mack Trucks | truck
+1M2 | Mack Trucks | truck
+1HT | International (Navistar) | truck
+3HS | International (Mexico) | truck
+# South America
+9BW | Volkswagen Brazil | car
+9BG | General Motors Brazil | car
+9BD | Fiat Brazil | car
+8AJ | Toyota Argentina |

@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/can"
+	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/elm327"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/hexutil"
 	"github.com/AristarhUcolov/universal-diagnostic-tool/internal/j1939"
 )
@@ -41,9 +42,13 @@ func (s *Session) StartMonitor() error {
 	if s.mux == nil {
 		return errors.New("the bus monitor needs a CAN adapter")
 	}
-	s.StopMonitor()
 	ctx, cancel := context.WithCancel(context.Background())
+	s.monMu.Lock()
+	if s.monCancel != nil {
+		s.monCancel()
+	}
 	s.monCancel = cancel
+	s.monMu.Unlock()
 	sub := s.mux.Subscribe(nil, 8192)
 	var mu sync.Mutex
 	state := map[string]*monState{}
@@ -126,8 +131,20 @@ func (s *Session) StartMonitor() error {
 	return nil
 }
 
+// BusListenOnly tells whether the CAN bus only listens: an ELM327
+// monitoring with AT MA, which sends at most J1939 requests.
+func (s *Session) BusListenOnly() bool {
+	if s.mux == nil {
+		return false
+	}
+	_, ok := s.mux.Bus().(*elm327.Bus)
+	return ok
+}
+
 // StopMonitor stops the bus monitor.
 func (s *Session) StopMonitor() {
+	s.monMu.Lock()
+	defer s.monMu.Unlock()
 	if s.monCancel != nil {
 		s.monCancel()
 		s.monCancel = nil

@@ -153,6 +153,8 @@ export function render(view, { query }) {
   }
 
   const rows = {};
+  // Charts outlive a change of the selection, so their history stays.
+  const chartCache = {};
   function paintContent() {
     clearInterval(rawTimer);
     clear(content);
@@ -174,11 +176,21 @@ export function render(view, { query }) {
         tbody)));
     } else {
       const box = el('div.charts');
-      for (const p of sel.filter(p => p.kind !== 'text').slice(0, 16)) {
-        const c = convert(p.max, p.unit, store.settings.units);
-        const cmin = convert(p.min, p.unit, store.settings.units);
-        const ch = new StripChart({ title: tr(p.name), unit: unitName(c.unit), min: cmin.v, max: c.v, digits: p.digits });
-        ch.p = p;
+      const shown = sel.filter(p => p.kind !== 'text').slice(0, 16);
+      for (const id of Object.keys(chartCache)) {
+        if (!shown.find(p => p.id === id)) delete chartCache[id];
+      }
+      for (const p of shown) {
+        const units = store.settings.units;
+        let ch = chartCache[p.id];
+        if (!ch || ch.units !== units) {
+          const c = convert(p.max, p.unit, units);
+          const cmin = convert(p.min, p.unit, units);
+          ch = new StripChart({ title: tr(p.name), unit: unitName(c.unit), min: cmin.v, max: c.v, digits: p.digits });
+          ch.p = p;
+          ch.units = units;
+          chartCache[p.id] = ch;
+        }
         charts[p.id] = ch;
         box.append(ch.root);
       }
@@ -222,9 +234,13 @@ export function render(view, { query }) {
     api.get(ecuPath('blocks')).then(r => {
       for (const b of r.blocks || []) sel.append(el('option', { value: b }, b));
       readRaw();
-    });
+    }).catch(e => { info.textContent = errText(e); });
+    // One read at a time: a K-Line record can take longer than the
+    // refresh period, and requests must not pile up behind it.
+    let reading = false;
     async function readRaw() {
-      if (!sel.value) return;
+      if (!sel.value || reading) return;
+      reading = true;
       try {
         const r = await api.post(ecuPath('block'), { id: sel.value });
         clear(grid);
@@ -236,6 +252,8 @@ export function render(view, { query }) {
         prev = r.bytes;
       } catch (e) {
         info.textContent = errText(e);
+      } finally {
+        reading = false;
       }
     }
     rawTimer = setInterval(() => { if (auto.checked && content.isConnected) readRaw(); }, 700);

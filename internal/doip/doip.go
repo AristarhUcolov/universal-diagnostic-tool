@@ -84,6 +84,46 @@ func (p Packet) Encode() []byte {
 	return append(Header(v, p.Type, len(p.Payload)), p.Payload...)
 }
 
+// broadcast sends a datagram to the limited broadcast address and to the
+// broadcast address of every IPv4 network of this computer: Windows
+// sends 255.255.255.255 out of one interface only, and the ENET cable is
+// usually a second adapter with a 169.254.x.x address.
+func broadcast(conn *net.UDPConn, msg []byte, port int) error {
+	_, err := conn.WriteToUDP(msg, &net.UDPAddr{IP: net.IPv4bcast, Port: port})
+	sent := err == nil
+	ifs, _ := net.Interfaces()
+	for _, ifc := range ifs {
+		if ifc.Flags&net.FlagUp == 0 || ifc.Flags&net.FlagBroadcast == 0 || ifc.Flags&net.FlagLoopback != 0 {
+			continue
+		}
+		addrs, _ := ifc.Addrs()
+		for _, a := range addrs {
+			n, ok := a.(*net.IPNet)
+			if !ok || n.IP.To4() == nil {
+				continue
+			}
+			ip, mask := n.IP.To4(), n.Mask
+			if len(mask) == 16 {
+				mask = mask[12:]
+			}
+			if len(mask) != 4 {
+				continue
+			}
+			b := make(net.IP, 4)
+			for i := range b {
+				b[i] = ip[i] | ^mask[i]
+			}
+			if _, e := conn.WriteToUDP(msg, &net.UDPAddr{IP: b, Port: port}); e == nil {
+				sent = true
+			}
+		}
+	}
+	if sent {
+		return nil
+	}
+	return err
+}
+
 // Entity is a DoIP node found by discovery.
 type Entity struct {
 	IP      string `json:"ip"`
@@ -102,7 +142,7 @@ func Discover(ctx context.Context, timeout time.Duration) ([]Entity, error) {
 	}
 	defer conn.Close()
 	req := Packet{Version: 0xFF, Type: TypeVehicleIDRequest}.Encode()
-	if _, err := conn.WriteToUDP(req, &net.UDPAddr{IP: net.IPv4bcast, Port: Port}); err != nil {
+	if err := broadcast(conn, req, Port); err != nil {
 		return nil, fmt.Errorf("doip: broadcast failed (is the Ethernet adapter up?): %w", err)
 	}
 	_ = conn.SetReadDeadline(time.Now().Add(timeout))
@@ -148,19 +188,36 @@ func bytesReader(b []byte) io.Reader { return &sliceReader{b: b} }
 // Conn is a DoIP diagnostic connection to one target (implements
 // diag.Channel).
 type Conn struct {
-	c      net.Conn
-	tester uint16
-	target uint16
-	log    journal.Logger
-	rx     chan Packet
-	done   chan struct{}
-	err    error
-	wmu    sync.Mutex
-	addr   string
-	closed bool
+	c       net.Conn
+	version byte // DoIP protocol version: 2 (ISO 13400-2:2012) or 3 (2019)
+	tester  uint16
+	target  uint16
+	log     journal.Logger
+	rx      chan Packet
+	done    chan struct{}
+	err     error
+	wmu     sync.Mutex
+	addr    string
+	closed  bool
 }
 
-// Dial connects to a DoIP entity and activates routing.
+// errVersion: the entity refused the protocol version of the header.
+var errVersion = errors.New("doip: the vehicle refused the protocol version")
+
+// routingCodes explains the routing activation answers (ISO 13400-2).
+var routingCodes = map[byte]string{
+	0x00: "unknown tester address",
+	0x01: "all connections of the vehicle are in use",
+	0x02: "the tester address differs from the one registered on this connection",
+	0x03: "the tester address is already in use on another connection",
+	0x04: "authentication required",
+	0x05: "confirmation rejected",
+	0x06: "unsupported activation type",
+	0x07: "a secure (TLS) connection is required",
+}
+
+// Dial connects to a DoIP entity and activates routing. Protocol version
+// 2 is tried first; an entity that refuses it gets version 3.
 func Dial(ctx context.Context, addr string, tester, target uint16, log journal.Logger) (*Conn, error) {
 	if tester == 0 {
 		tester = DefaultTester
@@ -168,12 +225,21 @@ func Dial(ctx context.Context, addr string, tester, target uint16, log journal.L
 	if _, _, err := net.SplitHostPort(addr); err != nil {
 		addr = net.JoinHostPort(addr, fmt.Sprint(Port))
 	}
+	c, err := dial(ctx, addr, tester, target, protocolVersion, log)
+	if errors.Is(err, errVersion) {
+		journal.Infof(log, "doip", "protocol version 2 refused, trying version 3")
+		c, err = dial(ctx, addr, tester, target, 0x03, log)
+	}
+	return c, err
+}
+
+func dial(ctx context.Context, addr string, tester, target uint16, version byte, log journal.Logger) (*Conn, error) {
 	d := net.Dialer{Timeout: 3 * time.Second}
 	nc, err := d.DialContext(ctx, "tcp", addr)
 	if err != nil {
 		return nil, fmt.Errorf("doip: cannot connect to %s: %w", addr, err)
 	}
-	c := &Conn{c: nc, tester: tester, target: target, log: journal.Or(log), rx: make(chan Packet, 256), done: make(chan struct{}), addr: addr}
+	c := &Conn{c: nc, version: version, tester: tester, target: target, log: journal.Or(log), rx: make(chan Packet, 256), done: make(chan struct{}), addr: addr}
 	go c.reader()
 	req := make([]byte, 7)
 	binary.BigEndian.PutUint16(req, tester)
@@ -185,6 +251,19 @@ func Dial(ctx context.Context, addr string, tester, target uint16, log journal.L
 	for {
 		select {
 		case p := <-c.rx:
+			if p.Type == TypeNACK {
+				// A generic header NACK: code 0 (incorrect pattern) is
+				// what an entity answers to a version it does not speak.
+				code := byte(0xFF)
+				if len(p.Payload) > 0 {
+					code = p.Payload[0]
+				}
+				nc.Close()
+				if code == 0x00 && version == protocolVersion {
+					return nil, errVersion
+				}
+				return nil, fmt.Errorf("doip: the vehicle rejected the message header (NACK code 0x%02X)", code)
+			}
 			if p.Type != TypeRoutingResponse {
 				continue
 			}
@@ -192,16 +271,32 @@ func Dial(ctx context.Context, addr string, tester, target uint16, log journal.L
 				nc.Close()
 				return nil, fmt.Errorf("doip: short routing activation answer")
 			}
-			if code := p.Payload[4]; code != routingActivationOK {
+			code := p.Payload[4]
+			switch code {
+			case routingActivationOK:
+			case 0x11:
+				// Activated once confirmed on the vehicle (a button or the
+				// ignition, depending on the make).
+				journal.Warnf(c.log, "doip", "routing will be active after confirmation on the vehicle")
+			default:
 				nc.Close()
-				return nil, fmt.Errorf("doip: routing activation refused (code 0x%02X)", code)
+				why := routingCodes[code]
+				if why == "" {
+					why = "manufacturer-specific reason"
+				}
+				return nil, fmt.Errorf("doip: routing activation refused: %s (code 0x%02X)", why, code)
 			}
-			journal.Infof(c.log, "doip", "routing active: tester 0x%04X, entity 0x%04X", tester, binary.BigEndian.Uint16(p.Payload[2:]))
+			journal.Infof(c.log, "doip", "routing active (protocol version %d): tester 0x%04X, entity 0x%04X", version, tester, binary.BigEndian.Uint16(p.Payload[2:]))
 			return c, nil
 		case <-deadline:
 			nc.Close()
 			return nil, fmt.Errorf("doip: no routing activation answer from %s", addr)
 		case <-c.done:
+			if version == protocolVersion {
+				// Some entities drop the connection on a version they do
+				// not support instead of answering.
+				return nil, errVersion
+			}
 			return nil, fmt.Errorf("doip: connection closed: %v", c.err)
 		}
 	}
@@ -211,6 +306,9 @@ func (c *Conn) write(p Packet) error {
 	c.wmu.Lock()
 	defer c.wmu.Unlock()
 	_ = c.c.SetWriteDeadline(time.Now().Add(3 * time.Second))
+	if p.Version == 0 {
+		p.Version = c.version
+	}
 	_, err := c.c.Write(p.Encode())
 	return err
 }

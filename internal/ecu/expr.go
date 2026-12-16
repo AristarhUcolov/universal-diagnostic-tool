@@ -11,7 +11,7 @@ import (
 // "(x-128)/256". Variables are looked up by name at evaluation time.
 // Supported: numbers (decimal or 0x hex), + - * / %, & | ^ << >>,
 // parentheses, unary minus and the functions abs, min, max, round,
-// floor, ceil, sqrt.
+// floor, ceil, sqrt, pow.
 type Expr struct {
 	src  string
 	root node
@@ -120,6 +120,11 @@ func (n callNode) eval(vars map[string]float64) (float64, error) {
 		default:
 			return math.Sqrt(args[0]), nil
 		}
+	case "pow":
+		if err := need(2); err != nil {
+			return 0, err
+		}
+		return math.Pow(args[0], args[1]), nil
 	case "min", "max":
 		if len(args) == 0 {
 			return 0, fmt.Errorf("%s needs arguments", n.fn)
@@ -149,6 +154,47 @@ func Compile(src string) (*Expr, error) {
 		return nil, fmt.Errorf("formula %q: unexpected %q", src, p.tok)
 	}
 	return &Expr{src: src, root: root}, nil
+}
+
+// funcArgs gives the number of arguments of each function (-1: one or
+// more).
+var funcArgs = map[string]int{"abs": 1, "round": 1, "floor": 1, "ceil": 1, "sqrt": 1, "pow": 2, "min": -1, "max": -1}
+
+// Check reports a variable the formula uses that is not among vars, so
+// that a misspelt name is found when the definition loads and not as a
+// missing value on the car.
+func (e *Expr) Check(vars ...string) error {
+	if e == nil {
+		return nil
+	}
+	allowed := map[string]bool{}
+	for _, v := range vars {
+		allowed[v] = true
+	}
+	var walk func(n node) error
+	walk = func(n node) error {
+		switch n := n.(type) {
+		case varNode:
+			if !allowed[string(n)] {
+				return fmt.Errorf("formula %q: unknown name %q (use %s)", e.src, string(n), strings.Join(vars, ", "))
+			}
+		case unaryNode:
+			return walk(n.x)
+		case binNode:
+			if err := walk(n.l); err != nil {
+				return err
+			}
+			return walk(n.r)
+		case callNode:
+			for _, a := range n.args {
+				if err := walk(a); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	}
+	return walk(e.root)
 }
 
 // MustCompile panics on error (for constants).
@@ -314,7 +360,17 @@ func (p *parser) parsePrimary() (node, error) {
 				}
 			}
 			p.next()
-			return callNode{fn: strings.ToLower(tok), args: args}, nil
+			fn := strings.ToLower(tok)
+			want, ok := funcArgs[fn]
+			switch {
+			case !ok:
+				return nil, fmt.Errorf("unknown function %s", tok)
+			case want < 0 && len(args) == 0:
+				return nil, fmt.Errorf("%s needs arguments", fn)
+			case want >= 0 && len(args) != want:
+				return nil, fmt.Errorf("%s needs %d argument(s)", fn, want)
+			}
+			return callNode{fn: fn, args: args}, nil
 		}
 		return varNode(tok), nil
 	}

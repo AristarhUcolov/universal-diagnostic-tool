@@ -92,6 +92,22 @@ type tpSession struct {
 	src     byte
 	dst     byte
 	last    time.Time
+	// For RTS/CTS sessions to us: how many packets the sender allows
+	// per CTS (J1939-21, RTS byte 5) and the last packet of the block
+	// the current CTS asked for.
+	rts      bool
+	perCTS   int
+	blockEnd int
+}
+
+// cts builds a clear-to-send for the next block of a session.
+func (s *tpSession) cts() []byte {
+	n := s.packets - int(s.next) + 1
+	if s.perCTS > 0 && n > s.perCTS {
+		n = s.perCTS
+	}
+	s.blockEnd = int(s.next) - 1 + n
+	return []byte{17, byte(n), s.next, 0xFF, 0xFF, byte(s.pgn), byte(s.pgn >> 8), byte(s.pgn >> 16)}
 }
 
 // CANLink runs J1939 on a CAN bus, including the transport protocol.
@@ -105,6 +121,10 @@ type CANLink struct {
 	sessions map[[2]byte]*tpSession
 	ready    []Message
 	cts      chan [8]byte // flow control for our RTS/CTS transmissions
+	// tpMu keeps our multi-packet transmissions one at a time: J1939-21
+	// allows a node one broadcast (BAM) session at a time, and receivers
+	// tell sessions apart only by source and destination.
+	tpMu sync.Mutex
 }
 
 // ToolName is the 64-bit NAME of this program: arbitrary address
@@ -157,6 +177,8 @@ func (l *CANLink) Send(ctx context.Context, m Message) error {
 	if len(m.Data) <= 8 {
 		return l.sendFrame(ctx, m)
 	}
+	l.tpMu.Lock()
+	defer l.tpMu.Unlock()
 	n := len(m.Data)
 	packets := (n + 6) / 7
 	pgnb := []byte{byte(m.PGN), byte(m.PGN >> 8), byte(m.PGN >> 16)}
@@ -242,6 +264,9 @@ func (l *CANLink) Recv(ctx context.Context, timeout time.Duration) (Message, err
 // ErrTimeout is returned when no message arrived.
 var ErrTimeout = errors.New("j1939: no message (timeout)")
 
+// ErrClosed is returned by a link that has been closed.
+var ErrClosed = errors.New("j1939: link closed")
+
 func (l *CANLink) process(ctx context.Context, f can.Frame) {
 	pgn, prio, src, dst := Decode(f.ID)
 	data := f.Payload()
@@ -255,12 +280,22 @@ func (l *CANLink) process(ctx context.Context, f can.Frame) {
 		tpPGN := uint32(data[5]) | uint32(data[6])<<8 | uint32(data[7])<<16
 		switch data[0] {
 		case 32, 16: // BAM, RTS
-			l.mu.Lock()
-			l.sessions[key] = &tpSession{pgn: tpPGN, size: int(data[1]) | int(data[2])<<8, packets: int(data[3]),
+			ts := &tpSession{pgn: tpPGN, size: int(data[1]) | int(data[2])<<8, packets: int(data[3]),
 				next: 1, src: src, dst: dst, last: time.Now()}
-			l.mu.Unlock()
+			var cts []byte
 			if data[0] == 16 && dst == l.addr {
-				cts := []byte{17, data[3], 1, 0xFF, 0xFF, data[5], data[6], data[7]}
+				// Byte 5 of the RTS limits the packets per CTS (0xFF: no
+				// limit); the sender waits for a new CTS after each block.
+				ts.rts = true
+				if data[4] != 0xFF && data[4] != 0 {
+					ts.perCTS = int(data[4])
+				}
+				cts = ts.cts()
+			}
+			l.mu.Lock()
+			l.sessions[key] = ts
+			l.mu.Unlock()
+			if cts != nil {
 				_ = l.sendFrame(ctx, Message{PGN: PGNTPCM, Priority: 7, Src: l.addr, Dst: src, Data: cts})
 			}
 		case 17: // CTS for our transmission
@@ -285,22 +320,43 @@ func (l *CANLink) process(ctx context.Context, f can.Frame) {
 		key := [2]byte{src, dst}
 		l.mu.Lock()
 		s := l.sessions[key]
-		if s == nil || data[0] != s.next {
+		if s == nil {
 			l.mu.Unlock()
+			return
+		}
+		if data[0] != s.next {
+			// A packet was lost. A broadcast cannot be repeated, so it is
+			// dropped; a transfer to us asks again from the missing one.
+			var again []byte
+			if s.rts && dst == l.addr && data[0] > s.next {
+				again = s.cts()
+			} else if !s.rts {
+				delete(l.sessions, key)
+			}
+			l.mu.Unlock()
+			if again != nil {
+				_ = l.sendFrame(ctx, Message{PGN: PGNTPCM, Priority: 7, Src: l.addr, Dst: src, Data: again})
+			}
 			return
 		}
 		s.data = append(s.data, data[1:8]...)
 		s.next++
 		s.last = time.Now()
 		done := int(s.next-1) >= s.packets
+		var more []byte
 		if done {
 			delete(l.sessions, key)
 			if len(s.data) > s.size {
 				s.data = s.data[:s.size]
 			}
 			l.ready = append(l.ready, Message{PGN: s.pgn, Priority: 7, Src: src, Dst: dst, Data: s.data, Time: f.Time})
+		} else if s.rts && dst == l.addr && int(s.next)-1 >= s.blockEnd {
+			more = s.cts()
 		}
 		l.mu.Unlock()
+		if more != nil {
+			_ = l.sendFrame(ctx, Message{PGN: PGNTPCM, Priority: 7, Src: l.addr, Dst: src, Data: more})
+		}
 		if done && dst == l.addr {
 			ack := []byte{19, byte(s.size), byte(s.size >> 8), byte(s.packets), 0xFF, byte(s.pgn), byte(s.pgn >> 8), byte(s.pgn >> 16)}
 			_ = l.sendFrame(ctx, Message{PGN: PGNTPCM, Priority: 7, Src: l.addr, Dst: src, Data: ack})

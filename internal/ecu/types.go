@@ -71,6 +71,7 @@ type Actuator struct {
 type Description struct {
 	ID           string    `json:"id"`
 	Name         string    `json:"name"`
+	Role         i18n.Text `json:"role,omitempty"` // what the unit usually is, when only its address tells
 	Protocol     string    `json:"protocol"`
 	Address      string    `json:"address"`
 	Family       string    `json:"family,omitempty"`     // DTC description family
@@ -92,6 +93,9 @@ const (
 	CapBlocks    = "blocks"
 	CapReset     = "reset"
 	CapTests     = "tests" // on-board monitoring test results (OBD-II service $06)
+	// CapDTCDetail: the unit tells what it stored with a code (UDS
+	// snapshot and extended data records).
+	CapDTCDetail = "dtcdetail"
 )
 
 // TestResult is one on-board monitoring test (OBD-II service $06): a
@@ -178,6 +182,57 @@ type FreezeFrameReader interface {
 	FreezeFrame(ctx context.Context) ([]Value, error)
 }
 
+// DTCDetail is what a control unit stored together with one trouble
+// code: snapshots of the conditions when the code was set, and extended
+// data (counters and the like, laid out as the manufacturer chose).
+type DTCDetail struct {
+	Code      string         `json:"code"`
+	Raw       string         `json:"raw"`
+	Snapshots []SnapshotData `json:"snapshots"`
+	// Extended holds the extended data records as they came: a record
+	// number, then its data, for each record.
+	Extended string `json:"extended,omitempty"`
+}
+
+// SnapshotData is one stored snapshot.
+type SnapshotData struct {
+	Record int          `json:"record"`
+	Items  []DetailItem `json:"items"`
+	// Rest is what could not be split: it follows an identifier whose
+	// length the program does not know.
+	Rest string `json:"rest,omitempty"`
+}
+
+// DetailItem is one stored value. Identifiers with a standard meaning are
+// decoded; others are shown as their bytes (Value.Text).
+type DetailItem struct {
+	DID    string    `json:"did"`
+	Name   i18n.Text `json:"name"`
+	Value  Value     `json:"value"`
+	Unit   string    `json:"unit,omitempty"`
+	Digits int       `json:"digits"`
+}
+
+// DTCDetailReader is implemented by handlers that can read what a unit
+// stored with a code; raw is the code as the unit sent it (3 bytes, hex).
+type DTCDetailReader interface {
+	DTCDetail(ctx context.Context, raw string) (*DTCDetail, error)
+}
+
+// DIDDecoder knows data identifiers whose meaning is standard, such as the
+// OBD identifiers F400-F4FF (SAE J1979-2, ISO 27145).
+type DIDDecoder interface {
+	// DIDSize is the data length of an identifier, 0 when unknown.
+	DIDSize(did uint16) int
+	// DecodeDID decodes the data, nil when the identifier is unknown.
+	DecodeDID(did uint16, data []byte) []DetailItem
+}
+
+var didDecoders []DIDDecoder
+
+// RegisterDIDDecoder adds a decoder; packages register theirs at start.
+func RegisterDIDDecoder(d DIDDecoder) { didDecoders = append(didDecoders, d) }
+
 // Monitor is one OBD readiness monitor.
 type Monitor struct {
 	ID       string    `json:"id"`
@@ -196,6 +251,13 @@ type ReadinessReader interface {
 type BlockReader interface {
 	Blocks() []string
 	ReadBlock(ctx context.Context, id string) ([]byte, error)
+}
+
+// RawDescriber is implemented by handlers whose raw requests are not
+// KWP2000 or UDS services (J1939, J1587, Honda): the terminal shows what
+// it says about an answer instead of a service name, which would mislead.
+type RawDescriber interface {
+	DescribeRaw(req, resp []byte) i18n.Text
 }
 
 // ParamIndex finds parameters by id.

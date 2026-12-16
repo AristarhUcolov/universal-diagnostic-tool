@@ -203,6 +203,9 @@ func (h *Handler) TestResults(ctx context.Context) ([]ecu.TestResult, error) {
 	if !h.c.CAN {
 		return nil, ErrTestsNeedCAN
 	}
+	if h.c.UDS {
+		return nil, ErrTestsUnsupported
+	}
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	sup, err := h.c.supported(ctx, 0x06)

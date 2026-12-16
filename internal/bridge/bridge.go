@@ -27,24 +27,63 @@ import (
 
 // Server is the TCP bridge.
 type Server struct {
-	ln      net.Listener
-	session func() *vehicle.Session
-	log     journal.Logger
-	mu      sync.Mutex
-	clients int
-	conns   map[net.Conn]bool
+	ln          net.Listener
+	session     func() *vehicle.Session
+	log         journal.Logger
+	allowWrites bool
+	mu          sync.Mutex
+	clients     int
+	conns       map[net.Conn]bool
 }
 
-// Start listens on addr (e.g. "0.0.0.0:35000").
-func Start(addr string, session func() *vehicle.Session, log journal.Logger) (*Server, error) {
+// Start listens on addr (e.g. "0.0.0.0:35000"). Anyone on the network
+// can talk to the bridge, so unless allowWrites is set it only passes
+// requests that read: see Refused.
+func Start(addr string, session func() *vehicle.Session, log journal.Logger, allowWrites bool) (*Server, error) {
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
 		return nil, fmt.Errorf("bridge: cannot listen on %s: %w", addr, err)
 	}
-	s := &Server{ln: ln, session: session, log: journal.Or(log), conns: map[net.Conn]bool{}}
+	s := &Server{ln: ln, session: session, log: journal.Or(log), allowWrites: allowWrites, conns: map[net.Conn]bool{}}
 	go s.accept()
-	journal.Infof(s.log, "bridge", "ELM327 bridge listening on %s", ln.Addr())
+	mode := "reading only"
+	if allowWrites {
+		mode = "writing allowed"
+	}
+	journal.Infof(s.log, "bridge", "ELM327 bridge listening on %s (%s)", ln.Addr(), mode)
 	return s, nil
+}
+
+// Refused tells whether a read-only bridge refuses a request: services
+// that write to a control unit, run its routines or outputs, unlock it,
+// restart it, silence its communication or start programming. Reading
+// values, trouble codes and identification, and clearing trouble codes
+// (OBD service 04, as every OBD app offers) stay allowed.
+func Refused(data []byte) bool {
+	if len(data) == 0 {
+		return false
+	}
+	switch data[0] {
+	case 0x11, // ECU reset
+		0x27,             // security access
+		0x28,             // communication control
+		0x29,             // authentication
+		0x2E,             // write data by identifier
+		0x2F,             // input/output control by identifier
+		0x30,             // KWP2000 input/output control by local identifier
+		0x31, 0x32, 0x33, // routines
+		0x34, 0x35, 0x36, 0x37, 0x38, // download, upload, transfer
+		0x3B, // KWP2000 write data by local identifier
+		0x3D, // write memory by address
+		0x84, // secured data transmission
+		0x85, // control DTC setting
+		0x86, // response on event
+		0x87: // link control
+		return true
+	case 0x10: // session control: programming sessions only
+		return len(data) > 1 && (data[1]&0x7F == 0x02 || data[1] == 0x85)
+	}
+	return false
 }
 
 // Addr returns the listening address.
@@ -165,6 +204,10 @@ func (b *backend) Voltage() float64 {
 
 // Transact implements elm327.Backend.
 func (b *backend) Transact(ctx context.Context, proto byte, header []byte, data []byte) ([]elm327.Answer, error) {
+	if !b.s.allowWrites && Refused(data) {
+		journal.Warnf(b.s.log, "bridge", "request % X refused: the bridge only reads (allow writing in the settings)", data)
+		return []elm327.Answer{{Src: 0x7E8, Data: []byte{0x7F, data[0], 0x22}}}, nil
+	}
 	h, sess, err := b.handler()
 	if err != nil {
 		return nil, err
@@ -172,6 +215,9 @@ func (b *backend) Transact(ctx context.Context, proto byte, header []byte, data 
 	sess.Touch()
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	if functionalHeader(header) {
+		header = nil // the app set the OBD broadcast address itself
+	}
 	if ra, ok := h.(rawAller); ok && len(header) == 0 {
 		msgs, err := ra.RawAll(ctx, data)
 		if err != nil {
@@ -198,6 +244,21 @@ func (b *backend) Transact(ctx context.Context, proto byte, header []byte, data 
 		return nil, err
 	}
 	return []elm327.Answer{{Src: 0x7E8, Data: ans}}, nil
+}
+
+// functionalHeader tells whether an ATSH value is the OBD-II broadcast
+// address: 7DF, 18DB33F1 (or its last three bytes), or a K-Line / J1850
+// header addressed to 0x33 or 0x6A.
+func functionalHeader(h []byte) bool {
+	switch len(h) {
+	case 2:
+		return h[0] == 0x07 && h[1] == 0xDF
+	case 3:
+		return h[1] == 0x33 || (h[0] == 0x68 && h[1] == 0x6A) || (h[0] == 0xDB && h[1] == 0x33)
+	case 4:
+		return h[0] == 0x18 && h[1] == 0xDB && h[2] == 0x33
+	}
+	return false
 }
 
 // synthesize builds OBD-II answers from a manufacturer control unit.

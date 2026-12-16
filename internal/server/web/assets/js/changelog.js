@@ -3,6 +3,43 @@
 // of a new release here before tagging it.
 export const releases = [
   {
+    version: '0.5.0',
+    ru: [
+      '«Все блоки»: поиск блоков на шине CAN (АБС, подушки безопасности, приборы и другие) и чтение кодов всех блоков сразу.',
+      'Анализ кодов: на что указывают несколько кодов вместе — общая причина и что проверить первым.',
+      'Новые проверки: топливные коррекции (подсос воздуха, подача топлива, разница рядов) и нейтрализатор; предпроверка к техосмотру по OBD.',
+      'OBD-II: контрольные суммы прошивки (CVN), счётчики работы мониторов (IUMPR), серийный номер двигателя и номер одобрения типа; новый стандарт OBD on UDS (SAE J1979-2) для машин 2027 года и новее.',
+      'Мотоциклы (Suzuki SDS, Kawasaki KDS), грузовики и спецтехника: тип машины при подключении; J1939 — сообщения DM4, DM5, DM6, DM19, DM20, DM21 и DM28.',
+      'Мотоциклы Honda с PGM-FI (примерно 2001–2020) по собственному протоколу Honda: параметры двигателя, текущие и сохранённые ошибки, их стирание; нужен кабель KKL.',
+      'Старые грузовики и автобусы: SAE J1708 / J1587 через адаптеры RP1210 — блоки на шине, коды неисправностей с названиями, параметры, VIN, пробег и моточасы.',
+      'ELM327 для грузовиков: J1939 на 250 и 500 кбит/с (коды DM1 и DM2, VIN, стирание) и монитор шины CAN; адаптер слушает шину молча и сам отправляет только запросы.',
+      'По журналам, которые прислали пользователи: запись журнала больше не замедляет обмен с машиной, скорость шины CAN определяется только прослушиванием, понятные сообщения, когда шина CAN сообщает об ошибках или машина перестала отвечать, а найденные коды попадают в журнал.',
+      '«Гараж»: история каждой машины — что находили и стирали при каждом подключении и что изменилось с прошлого раза; хранится только на этом компьютере.',
+      'Снимок кода у блоков UDS: условия в момент появления ошибки (обороты, температура, напряжение и другие значения) и счётчики из расширенных данных — кнопка «Снимок» в таблице кодов.',
+      'Расшифровка VIN: изготовитель, страна, модельный год и контрольная цифра.',
+      'Отчёт для печати: машина по VIN, итог, лампа неисправности, стоп-кадр и общий анализ кодов.',
+      'База кодов выросла с 656 до 3014 описаний (P2xxx–P3xxx, U, B, C, Kawasaki, Honda); названия 636 параметров J1939 и 329 параметров J1587.',
+      'Исправлено много ошибок в протоколах, адаптерах и интерфейсе. Поиск блоков, OBD on UDS, снимки кодов, мотоциклы, J1708/J1587, J1939 через ELM327 и новые сообщения J1939 пока проверены только на симуляторе.',
+    ],
+    en: [
+      'All units: a search of the CAN bus for more control units (ABS, airbag, instruments and others) and the codes of all units in one go.',
+      'Code analysis: what several codes point to together — a common cause and what to check first.',
+      'New checks: fuel trims (air leak, fuel supply, bank difference) and the catalytic converter; an emissions inspection pre-check by OBD.',
+      'OBD-II: calibration verification numbers (CVN), monitor performance counters (IUMPR), the engine serial number and the type approval number; the new OBD on UDS standard (SAE J1979-2) for cars of model year 2027 and later.',
+      'Motorcycles (Suzuki SDS, Kawasaki KDS), trucks and machinery: the vehicle type when connecting; J1939 messages DM4, DM5, DM6, DM19, DM20, DM21 and DM28.',
+      'Honda motorcycles with PGM-FI (about 2001–2020) in Honda\'s own protocol: engine values, present and stored codes, clearing them; a KKL cable is needed.',
+      'Older trucks and buses: SAE J1708 / J1587 through RP1210 adapters — the units on the bus, trouble codes with names, live values, VIN, distance and engine hours.',
+      'An ELM327 for trucks: J1939 at 250 and 500 kbit/s (DM1 and DM2 codes, VIN, clearing) and the CAN bus monitor; the adapter listens silently and sends only the requests itself.',
+      'From journals users sent in: writing the journal no longer slows down the exchange with the vehicle, the CAN bit rate is found by listening only, clear messages when the CAN bus reports errors or the vehicle stops answering, and the codes found go into the journal.',
+      'Garage: the history of every vehicle — what was found and cleared on each connection and what changed since the time before; kept only on this computer.',
+      'Code snapshots of UDS units: the conditions when the fault was set (engine speed, temperature, voltage and other values) and the counters of the extended data — the Snapshot button in the table of codes.',
+      'VIN decoding: maker, country, model year and the check digit.',
+      'The printable report: the vehicle from its VIN, a summary, the warning lamp, the freeze frame and the analysis of the codes together.',
+      'The code database grew from 656 to 3014 descriptions (P2xxx–P3xxx, U, B, C, Kawasaki, Honda); names of 636 J1939 parameters and 329 J1587 parameters.',
+      'Many fixes in protocols, adapters and the interface. The unit search, OBD on UDS, code snapshots, motorcycles, J1708/J1587, J1939 through an ELM327 and the new J1939 messages are so far tried only on the simulator.',
+    ],
+  },
+  {
     version: '0.4.0', date: '2026-10-23',
     ru: [
       'Новый вид: значок программы, тёмная тема в его цвет, значки разделов; окно запоминает размер и положение.',

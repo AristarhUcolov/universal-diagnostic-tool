@@ -122,3 +122,25 @@ func TestSaveLoadInDataFolder(t *testing.T) {
 		t.Errorf("Sub = %q", got)
 	}
 }
+
+// An unreadable settings file is kept and the program starts with the
+// defaults.
+func TestDamagedSettings(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "data")
+	t.Setenv("UDT_DATA", dir)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	bad := []byte(`{"theme": "dark", "liveParams": [`)
+	if err := os.WriteFile(filepath.Join(dir, "settings.json"), bad, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	s := Load()
+	if s.Damaged() == "" || s.Theme != "auto" || s.LiveParams == nil {
+		t.Fatalf("damaged %q, theme %q", s.Damaged(), s.Theme)
+	}
+	kept, err := os.ReadFile(s.Damaged())
+	if err != nil || string(kept) != string(bad) {
+		t.Fatalf("damaged file not kept: %v", err)
+	}
+}

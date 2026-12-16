@@ -1,0 +1,44 @@
+{
+  "id": "suzuki-sds",
+  "name": "Suzuki SDS (motorcycles, K-Line)",
+  "vendor": "Suzuki (Denso, Mitsubishi)",
+  "protocol": "kwp2000",
+  "profile": "moto",
+  "family": "sae",
+  "status": "unverified",
+  "vehicles": ["Suzuki fuel-injected motorcycles of about 2001-2016: GSX-R600/750/1000, SV650/1000, Hayabusa, V-Strom, Bandit, B-King, GSR"],
+  "sources": [
+    "Community reverse engineering: github.com/aster94/Keyword-Protocol-2000 (ISO.h), github.com/HerrRiebmann/KDS2Bluetooth (TSuzuki.ino), github.com/synfinatic/sv650sds",
+    "Framing reproduced by several projects: fast init, address 0x12, key bytes EA 8F (separate length byte)"
+  ],
+  "notes": {
+    "en": "Not yet tried on a motorcycle. Trouble codes (service 18), clearing and identification are standard KWP2000 and the most reliable part. The positions of the live values in record 08 differ between control unit generations: check them at idle (engine speed about 1100-1300 rpm, coolant temperature) with the record explorer before trusting them. Needs a KKL cable and an adapter for the Suzuki dealer-mode connector; an ELM327 probably cannot send the header these units ask for.",
+    "ru": "На мотоцикле ещё не проверялось. Коды неисправностей (сервис 18), их сброс и идентификация — стандартный KWP2000, это самая надёжная часть. Положение параметров в записи 08 у разных поколений блоков разное: проверьте их на холостом ходу (обороты около 1100–1300, температура двигателя) в обозревателе записей, прежде чем доверять. Нужен KKL-кабель и переходник на сервисный разъём Suzuki; ELM327, скорее всего, не умеет отправлять заголовок, который требуют эти блоки."
+  },
+  "link": {"init": "fast", "baud": 10400, "target": "0x12", "tester": "0xF1", "p3min_ms": 60},
+  "match": {"fallback": true},
+  "keepalive": "21 08",
+  "ident": [{
+    "request": "1A 91",
+    "skip": 2,
+    "fields": [{"key": "part", "name": {"en": "Control unit part number", "ru": "Номер блока управления"}, "len": 0}]
+  }],
+  "dtc": {"read": "18 00 00 00", "format": "kwp", "clear": ["14 00 00"]},
+  "blocks": [{
+    "id": "08",
+    "name": {"en": "All live data (local identifier 08)", "ru": "Все параметры (локальный идентификатор 08)"},
+    "request": "21 08",
+    "skip": 2,
+    "min_len": 41,
+    "params": [
+      {"id": "speed", "name": {"en": "Vehicle speed", "ru": "Скорость"}, "offset": 10, "expr": "x*2", "unit": "km/h", "min": 0, "max": 300, "group": "vehicle", "obd": "0D"},
+      {"id": "rpm", "name": {"en": "Engine speed", "ru": "Обороты двигателя"}, "offset": 11, "type": "u16be", "expr": "x*100/255", "unit": "rpm", "min": 0, "max": 16000, "group": "engine", "obd": "0C"},
+      {"id": "tps", "name": {"en": "Throttle position", "ru": "Положение дроссельной заслонки"}, "offset": 13, "expr": "max(0, (x-55)*125/201)", "unit": "%", "min": 0, "max": 100, "digits": 1, "group": "air", "obd": "11"},
+      {"id": "ect", "name": {"en": "Coolant temperature", "ru": "Температура охлаждающей жидкости"}, "offset": 15, "expr": "(x-48)/1.6", "unit": "°C", "min": -30, "max": 130, "digits": 1, "group": "temperature", "obd": "05"},
+      {"id": "iat", "name": {"en": "Intake air temperature", "ru": "Температура воздуха на впуске"}, "offset": 16, "expr": "(x-48)/1.6", "unit": "°C", "min": -30, "max": 80, "digits": 1, "group": "temperature", "obd": "0F"},
+      {"id": "ubat", "name": {"en": "Battery voltage", "ru": "Напряжение бортсети"}, "offset": 18, "expr": "x*20/255", "unit": "V", "min": 8, "max": 16, "digits": 1, "group": "electrical", "obd": "42"},
+      {"id": "gear", "name": {"en": "Gear (0 = neutral)", "ru": "Передача (0 — нейтраль)"}, "offset": 20, "min": 0, "max": 6, "group": "vehicle"},
+      {"id": "stps", "name": {"en": "Secondary throttle valve", "ru": "Вторичная дроссельная заслонка"}, "offset": 40, "expr": "x/2.55", "unit": "%", "min": 0, "max": 100, "digits": 1, "group": "air"}
+    ]
+  }]
+}

@@ -3,7 +3,7 @@ import { t, tr, unitName, lang, fill } from '../i18n.js';
 import { el, clear, toast, busy, fmt, convert, statusBadge, pageHeader, icon, button, errText } from '../ui.js';
 import { sparkline, meter } from '../charts.js';
 import { store, subscribe, currentECU, autoPoll } from '../app.js';
-import { ecuSelect, ecuPath, hasCap, keyParams, limitsFor, repairHints, sevBadge } from './common.js';
+import { ecuSelect, ecuPath, hasCap, keyParams, limitsFor, repairHints, sevBadge, ecuName } from './common.js';
 
 // Codes read on the overview are kept for a minute, so going back and
 // forth between pages does not ask the control unit every time. The key
@@ -30,7 +30,7 @@ export function render(view) {
   const go = (hash, ic, label) => button(ic, label, () => { location.hash = hash; }, 'small');
   const report = button('printer', t('dtc.report'), () => window.open(`/api/report?lang=${lang()}&t=${encodeURIComponent(token)}`, '_blank'), 'small');
   view.append(
-    pageHeader(t('dash.title'), null, go('#/dtc', 'engine', t('nav.dtc')), go('#/live', 'chart', t('nav.live')),
+    pageHeader(t('dash.title'), null, go('#/dtc', 'engine', t('nav.dtc')), go('#/scan', 'scan', t('nav.scan')), go('#/live', 'chart', t('nav.live')),
       go('#/gauges', 'gauge', t('nav.gauges')), go('#/tests', 'wrench', t('nav.tests')), go('#/checks', 'checks', t('nav.checks')), report),
     ecuSelect(() => paint()), el('div.grid.two', ecuCard, codesCard), liveCard, extra);
 
@@ -41,7 +41,7 @@ export function render(view) {
     ecuCard.append(
       el('h2', t('dash.unit')),
       el('div.kv',
-        el('div', t('common.title')), el('div', e.desc.name),
+        el('div', t('common.title')), el('div', ecuName(e)),
         el('div', t('common.protocol')), el('div', e.desc.protocol),
         e.desc.address && e.desc.address !== '-' ? [el('div', t('common.address')), el('div.mono', e.desc.address)] : null,
         el('div', t('dash.status')), el('div', statusBadge(e.desc.status)),
@@ -128,10 +128,10 @@ export function render(view) {
       const v = store.live[id];
       if (!v || !v.ok) continue;
       const c = convert(v.v, tile.p.unit, store.settings.units);
-      tile.val.textContent = v.t ? v.t : fmt(c.v, tile.p.digits);
+      tile.val.textContent = v.l ? tr(v.l) : v.t ? v.t : fmt(c.v, tile.p.digits);
       tile.unit.textContent = unitName(c.unit);
       if (v.hist && v.hist.length > 1) sparkline(tile.spark, v.hist);
-      clear(tile.meterBox).append(meter(v.v, tile.p.min, tile.p.max, limitsFor(tile.p)));
+      clear(tile.meterBox).append(meter(v.v, tile.p.min, tile.p.max, limitsFor(tile.p, v.v)));
     }
   }
 
@@ -154,7 +154,7 @@ export function render(view) {
     if (store.status.simulator) {
       const act = a => api.post('/api/sim/control', { action: a }).catch(e => toast(e.message, 'bad'));
       extra.append(el('div.card', el('h2', t('dash.sim')), el('p.muted.small', t('dash.simLead')), el('div.row',
-        el('button', { type: 'button', onclick: () => act('rev') }, '⏫ ' + t('dash.rev')),
+        el('button', { type: 'button', onclick: () => act('rev') }, icon('arrow'), t('dash.rev')),
         el('button', { type: 'button', onclick: () => act('stop') }, t('dash.engineStop')),
         el('button', { type: 'button', onclick: () => act('start') }, t('dash.engineStart')),
         el('button', { type: 'button', onclick: () => act('drive') }, t('dash.drive')),

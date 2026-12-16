@@ -183,8 +183,23 @@ export function statusBadge(status) {
   return el('span.badge' + (cls ? '.' + cls : ''), t('status.' + status) || status);
 }
 
+// copyText copies to the clipboard. The asynchronous clipboard needs a
+// secure page; on a phone opening the interface by the computer's
+// address it is missing, so a hidden text field is copied instead.
 export function copyText(text) {
-  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast(t('common.copied'), 'good'));
+  const done = () => toast(t('common.copied'), 'good');
+  const fallback = () => {
+    const ta = el('textarea', { style: { position: 'fixed', top: '-1000px', opacity: '0' } });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { /* not allowed */ }
+    ta.remove();
+    if (ok) done(); else toast(t('common.copyFailed'), 'bad');
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
 }
 
 // button builds a button with an icon: button('play', t('live.start'), fn, 'primary').

@@ -119,3 +119,24 @@ type Device struct {
 
 // ErrUnsupported is returned on systems without J2534.
 var ErrUnsupported = errors.New("j2534: PassThru interfaces are only available on Windows")
+
+// kwpHeader builds the header of a K-Line request. ISO 14230 puts the
+// length in the format byte (up to 63 bytes) or, for longer requests,
+// in an extra byte after the addresses. ISO 9141-2 and J1850 headers
+// are fixed (68 6A F1).
+func kwpHeader(header []byte, n int, kwp bool) ([]byte, error) {
+	h := append([]byte(nil), header...)
+	if !kwp || len(h) == 0 {
+		return h, nil
+	}
+	switch {
+	case n > 255:
+		return nil, fmt.Errorf("j2534: a K-Line request holds at most 255 bytes, not %d", n)
+	case n <= 63:
+		h[0] = h[0]&0xC0 | byte(n)
+	default:
+		h[0] &= 0xC0
+		h = append(h, byte(n))
+	}
+	return h, nil
+}
